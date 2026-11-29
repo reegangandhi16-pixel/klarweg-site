@@ -63,6 +63,23 @@
         status.textContent = '';
       });
     }
+    const saveFields = $('.save-fields', card);
+    if (saveFields) {
+      saveFields.addEventListener('click', () => {
+        const lines = ['Question', $('h2', card).textContent.trim()];
+        for (const p of all('.lab-passage, legend', card)) lines.push(p.textContent.trim());
+        const fields = all('.lab-q', card);
+        for (const field of fields) lines.push(field.firstElementChild.textContent.trim());
+        lines.push('', 'My answer');
+        if (fields.length) {
+          for (const field of fields) lines.push(field.firstElementChild.textContent.trim() + ': ' + $('input', field).value);
+        } else {
+          lines.push($('input:checked', card)?.value || '');
+        }
+        const savedAt = new Date().toISOString().replace(/[:.]/g, '-');
+        download(lines.join('\n'), [scope.dataset.slug, card.id, 'question-and-answer', savedAt].join('-') + '.txt');
+      });
+    }
     const draft = $('textarea',card);
     if (draft) {
       const count = $('.lab-count',card);

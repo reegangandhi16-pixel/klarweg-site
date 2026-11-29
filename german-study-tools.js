@@ -67,7 +67,19 @@
       const update = () => { count.textContent = (draft.value.trim().match(/\S+/g) || []).length + ' words'; };
       draft.addEventListener('input',update);
       update();
-      $('.lab-save',card).addEventListener('click',() => download(draft.value, scope.dataset.slug + '-draft.txt'));
+      $('.lab-save', card).addEventListener('click', () => {
+        const promptRange = document.createRange();
+        promptRange.setStart(card, 0);
+        promptRange.setEndBefore(draft.closest('label') || draft);
+        const prompt = promptRange.cloneContents();
+        const lines = all('h2, h3, p, li, img[alt]', prompt).map(element => {
+          const text = (element.alt || element.textContent).trim();
+          return element.matches('li') ? '• ' + text : text;
+        }).filter(Boolean);
+        const text = ['Question', ...lines, '', 'My answer', draft.value].join('\n');
+        const task = card.id ? '-' + card.id : '';
+        download(text, scope.dataset.slug + task + '-draft.txt');
+      });
     }
   }
 

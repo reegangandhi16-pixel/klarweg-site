@@ -15,8 +15,10 @@
     const link = document.createElement('a');
     link.href = url;
     link.download = filename;
+    document.body.append(link);
     link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
   for (const card of all('.lab-card')) {
     const form = $('.lab-form', card);
@@ -77,8 +79,9 @@
           return element.matches('li') ? '• ' + text : text;
         }).filter(Boolean);
         const text = ['Question', ...lines, '', 'My answer', draft.value].join('\n');
-        const task = card.id ? '-' + card.id : '';
-        download(text, scope.dataset.slug + task + '-draft.txt');
+        const task = card.id || 'task-' + (all('.lab-card').filter(c => $('textarea', c)).indexOf(card) + 1);
+        const savedAt = new Date().toISOString().replace(/[:.]/g, '-');
+        download(text, [scope.dataset.slug, task, 'question-and-answer', savedAt].join('-') + '.txt');
       });
     }
   }

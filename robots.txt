@@ -15,4 +15,4 @@ Disallow: /audio-manifests/
 Disallow: /content/
 Disallow: /screenshots/
 
-Sitemap: https://klarweg.in/sitemap.xml
+Sitemap: https://klarweg.co/sitemap.xml

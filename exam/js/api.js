@@ -11,7 +11,7 @@ export class ExamApiError extends Error {
    /api (Cloudflare route klarweg.in/api/*, prefix stripped by the Worker), so calls stay same-origin and the
    first-party session cookie (Path=/api) is sent. Anywhere else (local dev server, tests) the API is the page's own
    origin. */
-export const SITE_HOSTS = ['klarweg.in', 'www.klarweg.in'];
+export const SITE_HOSTS = ['klarweg.co', 'www.klarweg.co', 'klarweg.in', 'www.klarweg.in'];
 export function resolveApiBase(meta, hostname) {
   if (meta) return meta;
   return SITE_HOSTS.includes(hostname) ? '/api' : '';

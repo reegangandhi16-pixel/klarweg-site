@@ -36,7 +36,7 @@
   'use strict';
   if (global.KWProgressSync) return;
 
-  var API = (global.KW_ACCESS_API || 'https://klarweg.in/api').replace(/\/+$/, '');
+  var API = (global.KW_ACCESS_API || 'https://klarweg.co/api').replace(/\/+$/, '');
   var META_KEY = 'kw-progress-meta';
   var PREFIX = 'kw-ch-';
   var DEBOUNCE_MS = 1500;

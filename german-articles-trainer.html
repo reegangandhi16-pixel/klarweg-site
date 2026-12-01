@@ -97,7 +97,7 @@
 <main class="placement" id="main" tabindex="-1">
 <section class="panel hero">
 <h1>German Articles Trainer</h1>
-<p>Choose <strong lang="de">der, die or das</strong> for 30 common A1 nouns. Every answer shows the correct article, plural and Hindi meaning. At the end, practise just the words you missed.</p>
+<p>Choose <strong lang="de">der, die or das</strong> for 30 common A1 nouns. Every answer shows the correct article, plural, and meaning in English and Hindi. At the end, practise just the words you missed.</p>
 <p lang="hi">शब्द का सही article चुनें। जो शब्द गलत हों, उनका दोबारा अभ्यास करें।</p>
 <button type="button" class="btn primary" id="articles-start" hidden>Start the quiz</button>
 <noscript><p>Enable JavaScript for the quiz, or open the word list below to study the nouns.</p></noscript>
@@ -111,7 +111,7 @@
 <button type="button" class="btn btn-secondary" data-article="die" lang="de">die</button>
 <button type="button" class="btn btn-secondary" data-article="das" lang="de">das</button>
 </div>
-<div class="outcome" role="status"><p id="articles-feedback"></p><p id="articles-meaning" lang="hi"></p></div>
+<div class="outcome" role="status"><p id="articles-feedback"></p><p id="articles-meaning"></p><p id="articles-hindi" lang="hi"></p><p id="articles-cue"></p></div>
 <button type="button" class="btn primary" id="articles-next" hidden>Next word</button>
 </section>
 <section class="panel" id="articles-results" aria-labelledby="articles-result-title" hidden>
@@ -122,38 +122,39 @@
 <section class="panel">
 <h2>How to remember der, die and das</h2>
 <p>Learn each noun with its article and plural. For example, say <span lang="de">das Buch, die Bücher</span> as a pair. The quiz asks for the definite article of the singular noun in the nominative case.</p>
+<p>Start with two cues from this round: <span lang="de">-ung</span> in <span lang="de">die Zeitung</span>, and the final noun <span lang="de">das Rad</span> in <span lang="de">das Fahrrad</span>. Where there is no dependable clue, say the article and noun together three times, then try to recall the phrase.</p>
 <details><summary>Open the A1 noun list (30 words)</summary>
-<table id="articles-words"><thead><tr><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Hindi</th></tr></thead><tbody>
-<tr><th scope="row" lang="de">der Tisch</th><td lang="de">die Tische</td><td lang="hi">मेज़</td></tr>
-<tr><th scope="row" lang="de">der Stuhl</th><td lang="de">die Stühle</td><td lang="hi">कुर्सी</td></tr>
-<tr><th scope="row" lang="de">der Apfel</th><td lang="de">die Äpfel</td><td lang="hi">सेब</td></tr>
-<tr><th scope="row" lang="de">der Hund</th><td lang="de">die Hunde</td><td lang="hi">कुत्ता</td></tr>
-<tr><th scope="row" lang="de">der Bahnhof</th><td lang="de">die Bahnhöfe</td><td lang="hi">रेलवे स्टेशन</td></tr>
-<tr><th scope="row" lang="de">der Schlüssel</th><td lang="de">die Schlüssel</td><td lang="hi">चाबी</td></tr>
-<tr><th scope="row" lang="de">der Bus</th><td lang="de">die Busse</td><td lang="hi">बस</td></tr>
-<tr><th scope="row" lang="de">der Schuh</th><td lang="de">die Schuhe</td><td lang="hi">जूता</td></tr>
-<tr><th scope="row" lang="de">der Teller</th><td lang="de">die Teller</td><td lang="hi">प्लेट</td></tr>
-<tr><th scope="row" lang="de">der Garten</th><td lang="de">die Gärten</td><td lang="hi">बगीचा</td></tr>
-<tr><th scope="row" lang="de">die Tasche</th><td lang="de">die Taschen</td><td lang="hi">बैग</td></tr>
-<tr><th scope="row" lang="de">die Lampe</th><td lang="de">die Lampen</td><td lang="hi">लैंप</td></tr>
-<tr><th scope="row" lang="de">die Tür</th><td lang="de">die Türen</td><td lang="hi">दरवाज़ा</td></tr>
-<tr><th scope="row" lang="de">die Flasche</th><td lang="de">die Flaschen</td><td lang="hi">बोतल</td></tr>
-<tr><th scope="row" lang="de">die Schule</th><td lang="de">die Schulen</td><td lang="hi">स्कूल</td></tr>
-<tr><th scope="row" lang="de">die Straße</th><td lang="de">die Straßen</td><td lang="hi">सड़क</td></tr>
-<tr><th scope="row" lang="de">die Zeitung</th><td lang="de">die Zeitungen</td><td lang="hi">अख़बार</td></tr>
-<tr><th scope="row" lang="de">die Uhr</th><td lang="de">die Uhren</td><td lang="hi">घड़ी</td></tr>
-<tr><th scope="row" lang="de">die Katze</th><td lang="de">die Katzen</td><td lang="hi">बिल्ली</td></tr>
-<tr><th scope="row" lang="de">die Zitrone</th><td lang="de">die Zitronen</td><td lang="hi">नींबू</td></tr>
-<tr><th scope="row" lang="de">das Buch</th><td lang="de">die Bücher</td><td lang="hi">किताब</td></tr>
-<tr><th scope="row" lang="de">das Fenster</th><td lang="de">die Fenster</td><td lang="hi">खिड़की</td></tr>
-<tr><th scope="row" lang="de">das Kind</th><td lang="de">die Kinder</td><td lang="hi">बच्चा</td></tr>
-<tr><th scope="row" lang="de">das Haus</th><td lang="de">die Häuser</td><td lang="hi">घर</td></tr>
-<tr><th scope="row" lang="de">das Auto</th><td lang="de">die Autos</td><td lang="hi">कार</td></tr>
-<tr><th scope="row" lang="de">das Ei</th><td lang="de">die Eier</td><td lang="hi">अंडा</td></tr>
-<tr><th scope="row" lang="de">das Bild</th><td lang="de">die Bilder</td><td lang="hi">तस्वीर</td></tr>
-<tr><th scope="row" lang="de">das Fahrrad</th><td lang="de">die Fahrräder</td><td lang="hi">साइकिल</td></tr>
-<tr><th scope="row" lang="de">das Hemd</th><td lang="de">die Hemden</td><td lang="hi">कमीज़</td></tr>
-<tr><th scope="row" lang="de">das Bett</th><td lang="de">die Betten</td><td lang="hi">बिस्तर</td></tr>
+<table id="articles-words"><thead><tr><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">English</th><th scope="col">Hindi</th></tr></thead><tbody>
+<tr><th scope="row" lang="de">der Tisch</th><td lang="de">die Tische</td><td>Table</td><td lang="hi">मेज़</td></tr>
+<tr><th scope="row" lang="de">der Stuhl</th><td lang="de">die Stühle</td><td>Chair</td><td lang="hi">कुर्सी</td></tr>
+<tr><th scope="row" lang="de">der Apfel</th><td lang="de">die Äpfel</td><td>Apple</td><td lang="hi">सेब</td></tr>
+<tr><th scope="row" lang="de">der Hund</th><td lang="de">die Hunde</td><td>Dog</td><td lang="hi">कुत्ता</td></tr>
+<tr data-cue="The last noun in the compound gives Bahnhof its article: der Hof → der Bahnhof."><th scope="row" lang="de">der Bahnhof</th><td lang="de">die Bahnhöfe</td><td>Train station</td><td lang="hi">रेलवे स्टेशन</td></tr>
+<tr><th scope="row" lang="de">der Schlüssel</th><td lang="de">die Schlüssel</td><td>Key</td><td lang="hi">चाबी</td></tr>
+<tr><th scope="row" lang="de">der Bus</th><td lang="de">die Busse</td><td>Bus</td><td lang="hi">बस</td></tr>
+<tr><th scope="row" lang="de">der Schuh</th><td lang="de">die Schuhe</td><td>Shoe</td><td lang="hi">जूता</td></tr>
+<tr><th scope="row" lang="de">der Teller</th><td lang="de">die Teller</td><td>Plate</td><td lang="hi">प्लेट</td></tr>
+<tr><th scope="row" lang="de">der Garten</th><td lang="de">die Gärten</td><td>Garden</td><td lang="hi">बगीचा</td></tr>
+<tr><th scope="row" lang="de">die Tasche</th><td lang="de">die Taschen</td><td>Bag</td><td lang="hi">बैग</td></tr>
+<tr><th scope="row" lang="de">die Lampe</th><td lang="de">die Lampen</td><td>Lamp</td><td lang="hi">लैंप</td></tr>
+<tr><th scope="row" lang="de">die Tür</th><td lang="de">die Türen</td><td>Door</td><td lang="hi">दरवाज़ा</td></tr>
+<tr><th scope="row" lang="de">die Flasche</th><td lang="de">die Flaschen</td><td>Bottle</td><td lang="hi">बोतल</td></tr>
+<tr><th scope="row" lang="de">die Schule</th><td lang="de">die Schulen</td><td>School</td><td lang="hi">स्कूल</td></tr>
+<tr><th scope="row" lang="de">die Straße</th><td lang="de">die Straßen</td><td>Street</td><td lang="hi">सड़क</td></tr>
+<tr data-cue="The noun-forming ending -ung is feminine here: die Zeitung."><th scope="row" lang="de">die Zeitung</th><td lang="de">die Zeitungen</td><td>Newspaper</td><td lang="hi">अख़बार</td></tr>
+<tr><th scope="row" lang="de">die Uhr</th><td lang="de">die Uhren</td><td>Clock or watch</td><td lang="hi">घड़ी</td></tr>
+<tr><th scope="row" lang="de">die Katze</th><td lang="de">die Katzen</td><td>Cat</td><td lang="hi">बिल्ली</td></tr>
+<tr><th scope="row" lang="de">die Zitrone</th><td lang="de">die Zitronen</td><td>Lemon</td><td lang="hi">नींबू</td></tr>
+<tr><th scope="row" lang="de">das Buch</th><td lang="de">die Bücher</td><td>Book</td><td lang="hi">किताब</td></tr>
+<tr><th scope="row" lang="de">das Fenster</th><td lang="de">die Fenster</td><td>Window</td><td lang="hi">खिड़की</td></tr>
+<tr><th scope="row" lang="de">das Kind</th><td lang="de">die Kinder</td><td>Child</td><td lang="hi">बच्चा</td></tr>
+<tr><th scope="row" lang="de">das Haus</th><td lang="de">die Häuser</td><td>House</td><td lang="hi">घर</td></tr>
+<tr><th scope="row" lang="de">das Auto</th><td lang="de">die Autos</td><td>Car</td><td lang="hi">कार</td></tr>
+<tr><th scope="row" lang="de">das Ei</th><td lang="de">die Eier</td><td>Egg</td><td lang="hi">अंडा</td></tr>
+<tr><th scope="row" lang="de">das Bild</th><td lang="de">die Bilder</td><td>Picture</td><td lang="hi">तस्वीर</td></tr>
+<tr data-cue="The last noun in the compound gives Fahrrad its article: das Rad → das Fahrrad."><th scope="row" lang="de">das Fahrrad</th><td lang="de">die Fahrräder</td><td>Bicycle</td><td lang="hi">साइकिल</td></tr>
+<tr><th scope="row" lang="de">das Hemd</th><td lang="de">die Hemden</td><td>Shirt</td><td lang="hi">कमीज़</td></tr>
+<tr><th scope="row" lang="de">das Bett</th><td lang="de">die Betten</td><td>Bed</td><td lang="hi">बिस्तर</td></tr>
 </tbody></table></details>
 <p>Review the <a href="grammar/der-die-das">der, die, das rules</a> or practise articles in sentences with the <a href="practice/a1-der-die-das-exercises">A1 articles exercises</a>.</p>
 </section>

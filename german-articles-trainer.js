@@ -2,8 +2,8 @@
   'use strict';
   const byId = suffix => document.getElementById('articles-' + suffix);
   const words = Array.from(document.querySelectorAll('#articles-words tbody tr'), row => {
-    const [singular, plural, meaning] = Array.from(row.cells, cell => cell.textContent);
-    return { singular, plural, meaning, article: singular.split(' ')[0], noun: singular.slice(4) };
+    const [singular, plural, meaning, hindi] = Array.from(row.cells, cell => cell.textContent);
+    return { singular, plural, meaning, hindi, cue: row.dataset.cue, article: singular.split(' ')[0], noun: singular.slice(4) };
   });
   const choices = Array.from(document.querySelectorAll('[data-article]'));
   const next = byId('next');
@@ -29,6 +29,8 @@
     byId('noun').textContent = round[position].noun;
     byId('feedback').textContent = '';
     byId('meaning').textContent = '';
+    byId('hindi').textContent = '';
+    byId('cue').textContent = '';
     next.hidden = true;
     choices.forEach(choice => { choice.disabled = false; });
     byId('noun').focus();
@@ -41,6 +43,8 @@
     if (!correct) missed.push(word);
     byId('feedback').textContent = (correct ? 'Correct. ' : 'Correct answer: ') + word.singular + '. Plural: ' + word.plural + '.';
     byId('meaning').textContent = word.meaning;
+    byId('hindi').textContent = word.hindi;
+    byId('cue').textContent = word.cue || (correct ? '' : 'Say the article and noun together before continuing.');
     next.textContent = position + 1 === round.length ? 'See my score' : 'Next word';
     next.hidden = false;
     next.focus();

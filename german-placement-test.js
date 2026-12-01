@@ -34,6 +34,15 @@
   const groupSize = questions.length / levels.length;
   let position = 0;
 
+  const practice = {
+    A1: ['german-a1-reading-comprehension', 'Try a short A1 reading exercise', 'Read the meeting message and find the correct time.', '#a1-reading-meeting'],
+    A2: ['german-a2-listening-practice', 'Try an A2 listening exercise', 'Listen for the appointment detail that changed.'],
+    B1: ['german-b1-reading-comprehension', 'Try a B1 reading exercise', 'Read a short text and explain the clue that supports your answer.'],
+    B2: ['german-b2-reading-comprehension', 'Try a B2 reading exercise', 'Identify the writer’s reservation and find the sentence that supports it.'],
+    C1: ['chapter/chapter-c1-01-tempusgebrauch-stilistische-tempuswahl', 'Try a C1 lesson on tense and style', 'Compare tense choices and explain how they affect the style.'],
+    C2: ['chapter/chapter-c2-01-zeitformen-der-verben', 'Try a C2 lesson on verb tenses', 'Try the chapter practice and see how precisely you can explain a tense choice.'],
+  };
+
   function showQuestion(focusHeading = true) {
     const [prompt, choices, , , passage] = questions[position];
     heading.textContent = 'Question ' + (position + 1) + ' of ' + questions.length;
@@ -104,8 +113,14 @@
     byId('result-summary').textContent = total + '/' + questions.length + ' correct. ' +
       (firstGap === -1 ? 'You reached the target in every question group. Try a C2 lesson to see how it feels.' :
         'Start with ' + level + ' material to work on the first group that needs more practice.');
+    const [practicePath, practiceLabel, practiceNote, practiceAnchor = ''] = practice[level];
+    byId('practice-note').textContent = practiceNote;
+    const practiceLink = byId('practice-link');
+    const extension = location.pathname.endsWith('.html') || location.protocol === 'file:' ? '.html' : '';
+    practiceLink.href = practicePath + extension + practiceAnchor;
+    practiceLink.textContent = practiceLabel;
     const courseLink = byId('course-link');
-    courseLink.href = level.toLowerCase() + (location.pathname.endsWith('.html') || location.protocol === 'file:' ? '.html' : '');
+    courseLink.href = level.toLowerCase() + extension;
     courseLink.textContent = 'Explore the ' + level + ' course';
     quiz.hidden = true;
     result.hidden = false;

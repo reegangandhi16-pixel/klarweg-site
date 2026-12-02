@@ -16,6 +16,7 @@
 }
 .pdf-preview {
   margin: 2rem 0 0;
+  scroll-margin-top: 92px;
 }
 .pdf-preview figcaption {
   margin-bottom: .75rem;
@@ -42,4 +43,67 @@
 .pdf-chapters .btn {
   justify-content: center;
   text-align: center;
+}
+.kg .pdf-size {
+  margin: 0;
+  font-size: .875rem;
+}
+.pdf-study-guide {
+  scroll-margin-top: 92px;
+}
+.pdf-study-jump {
+  display: flex;
+  gap: 0 1.25rem;
+  flex-wrap: wrap;
+  margin-top: .5rem;
+}
+.pdf-study-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.kg .pdf-study-guide h2 {
+  margin-top: 1.75rem;
+}
+.pdf-study-exercise {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  background: var(--bg-surface);
+}
+.kg .pdf-study-exercise h3 {
+  margin-top: 0;
+}
+.pdf-study-exercise summary {
+  display: list-item;
+  align-content: center;
+  min-height: 44px;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+.pdf-study-exercise summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.kg .pdf-study-answer {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+.pdf-study-exercise details p:last-child {
+  margin-bottom: 0;
+}
+.pdf-study-next {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+}
+.pdf-study-next .btn {
+  min-height: 44px;
+}
+.kg .pdf-study-source {
+  margin: 1rem 0 0;
+  font-size: .875rem;
 }

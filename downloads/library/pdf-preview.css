@@ -3,7 +3,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: .75rem 1.25rem;
-  margin-top: 1.25rem;
+  margin-top: .5rem;
 }
 .pdf-actions .pdf-download {
   color: #102719;
@@ -45,7 +45,7 @@
   text-align: center;
 }
 .kg .pdf-size {
-  margin: 0;
+  margin: .75rem 0 0;
   font-size: .875rem;
 }
 .pdf-study-guide {

@@ -423,7 +423,14 @@
     return paypalCfg;
   }
 
+  /* Wait for the IP-country lookup (cached per visit) before choosing. */
   function confirmPurchase(product, ctx) {
+    var C = global.KWCurrency;
+    var ready = C && C.ready ? C.ready().then(null, function () {}) : Promise.resolve();
+    return ready.then(function () { return chooseGateway(product, ctx); });
+  }
+
+  function chooseGateway(product, ctx) {
     if (!wantsUsd(product)) return confirmCashfree(product, ctx);
     render({
       eyebrow: product.tier,

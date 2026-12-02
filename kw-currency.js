@@ -10,8 +10,11 @@
      charged in INR) keeps its ₹ and gets "≈ $NN" after it.
    Anything inside [data-kw-inr] is left alone (an INR checkout).
 
-   India is decided by the browser time zone (Asia/Kolkata or
-   Asia/Calcutta): no network call, no geolocation prompt.
+   India is decided by the visitor's IP country, read from Cloudflare's
+   own same-origin /cdn-cgi/trace (loc=XX) — so a VPN counts as abroad.
+   If that is unavailable or slow (>1.5s), the browser time zone
+   decides (Asia/Kolkata / Asia/Calcutta = India). The answer is kept
+   for the visit in sessionStorage. No geolocation prompt.
    Override for testing: ?currency=usd or ?currency=inr
    (remembered for the visit when storage is available).
 
@@ -27,6 +30,8 @@
   /* rupee course price → fixed USD price charged through PayPal */
   var FIXED = { 1999: 23, 2999: 35, 3999: 45, 4999: 55, 7999: 89, 8999: 99, 30994: 346 };
   var KEY = 'kw-currency';
+  var GEO_KEY = 'kw-geo';           // 'IN' | other ISO country, per visit
+  var GEO_TIMEOUT = 1500;
   var EXACT = /^₹\s?(\d{1,3}(?:,\d{2,3})*|\d+)$/;
   /* Any rupee amount inside running text: ₹499, ₹1,999, ₹ 16,000, ₹1,00,000.
      Not followed by another digit or a decimal part we would cut off. */
@@ -49,9 +54,33 @@
     } catch (e) { return true; } // unknown → keep the page as it is
   }
 
+  function cachedCountry() {
+    try { return global.sessionStorage.getItem(GEO_KEY) || ''; } catch (e) { return ''; }
+  }
+
+  /* Resolves with an ISO country code, or '' when unknown. */
+  function lookupCountry() {
+    var c = cachedCountry();
+    if (c) return Promise.resolve(c);
+    if (typeof global.fetch !== 'function') return Promise.resolve('');
+    var timer;
+    var timeout = new Promise(function (resolve) { timer = global.setTimeout(function () { resolve(''); }, GEO_TIMEOUT); });
+    var req = global.fetch('/cdn-cgi/trace', { credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) {
+        var m = /^loc=([A-Z]{2})$/m.exec(t || '');
+        var code = m && m[1] !== 'XX' && m[1] !== 'T1' ? m[1] : '';
+        if (code) { try { global.sessionStorage.setItem(GEO_KEY, code); } catch (e) {} }
+        return code;
+      }, function () { return ''; });
+    return Promise.race([req, timeout]).then(function (v) { global.clearTimeout(timer); return v; });
+  }
+
   function showUsd() {
     var o = override();
     if (o) return o === 'usd';
+    var c = cachedCountry();
+    if (c) return c !== 'IN';
     return !inIndia();
   }
 
@@ -135,6 +164,11 @@
   }
 
   function start() {
+    if (override() || cachedCountry()) return apply();
+    lookupCountry().then(apply, apply);
+  }
+
+  function apply() {
     if (!showUsd()) return;
     var doc = global.document;
     injectStyle(doc);
@@ -148,7 +182,7 @@
     }
   }
 
-  global.KWCurrency = { RATE: RATE, FIXED: FIXED, fixedUsd: fixedUsd, usdLabel: usdLabel, showUsd: showUsd, annotate: annotate };
+  global.KWCurrency = { RATE: RATE, FIXED: FIXED, fixedUsd: fixedUsd, usdLabel: usdLabel, showUsd: showUsd, annotate: annotate, ready: function () { return lookupCountry(); } };
 
   if (global.document.readyState === 'loading') global.document.addEventListener('DOMContentLoaded', start);
   else start();

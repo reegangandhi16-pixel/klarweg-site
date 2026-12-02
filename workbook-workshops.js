@@ -51,10 +51,13 @@
   const speech = window.speechSynthesis;
   if (clips.length && speechStatus && speech && window.SpeechSynthesisUtterance) {
     let voice;
+    const fallback = speechStatus.dataset.kwSpeechFallback === 'transcript'
+      ? 'Open the transcript to continue.'
+      : 'You can still read the examples.';
     const loadVoice = () => {
       voice = speech.getVoices().find(candidate => candidate.lang.toLowerCase().startsWith('de') && candidate.localService);
       for (const clip of clips) clip.hidden = !voice;
-      speechStatus.textContent = voice ? '' : 'No on-device German voice was found. You can still read the examples.';
+      speechStatus.textContent = voice ? '' : 'No on-device German voice was found. ' + fallback;
     };
     speech.addEventListener('voiceschanged', loadVoice);
     for (const clip of clips) {
@@ -67,7 +70,7 @@
         words.rate = 0.8;
         words.onerror = event => {
           if (!['canceled', 'interrupted'].includes(event.error)) {
-            speechStatus.textContent = 'Playback was unavailable. Read the pairs or try another device.';
+            speechStatus.textContent = 'Playback was unavailable. ' + fallback;
           }
         };
         speech.speak(words);

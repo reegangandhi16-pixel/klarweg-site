@@ -94,6 +94,9 @@
 .pdf-study-exercise details p:last-child {
   margin-bottom: 0;
 }
+.kg .pdf-study-worked > details + p {
+  margin-block: 1rem 0;
+}
 .pdf-study-next {
   display: flex;
   align-items: center;

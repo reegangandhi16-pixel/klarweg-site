@@ -2,12 +2,23 @@
    KLARWEG · CHECKOUT ADAPTER + PAYMENT UI (kw-checkout.js)
    ------------------------------------------------------------
    One isolated payment adapter. Every "buy" button on the site
-   ends up here, and this is the only file that knows Cashfree
-   exists at all.
+   ends up here, and this is the only file that knows Cashfree and
+   PayPal exist at all.
+
+   Which gateway:
+     · visitors in India (KWCurrency.showUsd() false) → Cashfree, INR
+     · visitors outside India → PayPal, fixed USD price, when the
+       Worker reports PayPal enabled (GET /paypal/config). If it is
+       off or unreachable they get Cashfree exactly as before. They
+       can always choose "Pay in ₹" (Indian cards / UPI) instead.
 
    Endpoints (Access Worker · klarweg-access):
      POST /orders            { product_id }  → order + payment_session_id
      GET  /orders/:id                        → server-verified order status
+     GET  /paypal/config                     → { enabled, clientId, mode }
+     POST /paypal/orders     { product_id }  → { paypalOrderId, order }
+     POST /paypal/orders/:id/capture         → server captures, verifies
+                                               amount, grants, returns
 
    RESPONSE SHAPES
      The deployed Worker's exact JSON keys were not available when this
@@ -34,6 +45,7 @@
   if (global.KWCheckout) return;
 
   var SDK_URL = 'https://sdk.cashfree.com/js/v3/cashfree.js';
+  var PAYPAL_SDK = 'https://www.paypal.com/sdk/js';
   var POLL_MS = 2500;
   var POLL_TRIES = 24;              // ≈ 60s of server-side reconciliation
   var doc = document;
@@ -88,6 +100,10 @@
     '.kwco-mark.ok{background:rgba(31,78,74,.10);color:var(--accent,#1F4E4A)}',
     '.kwco-mark.warn{background:rgba(229,90,63,.10);color:var(--coral,#E55A3F)}',
     '.kwco-note{font-size:13px;line-height:1.55;color:var(--ink-tertiary,#9A9AA0);margin:20px 0 0}',
+    '.kwco-slot{margin-top:24px;min-height:52px}',
+    '.kwco-link{display:block;width:100%;margin-top:12px;min-height:44px;background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--ink-secondary,#5A5A60);text-decoration:underline;text-underline-offset:3px;cursor:pointer}',
+    '.kwco-link:hover{color:var(--ink-primary,#0E0E10)}',
+    '.kwco-link:focus-visible{outline:2px solid var(--ink-primary,#0E0E10);outline-offset:3px;border-radius:4px}',
     '.kwco-err{font-size:14px;line-height:1.55;color:#B3311B;background:rgba(229,90,63,.07);border:1px solid rgba(229,90,63,.22);border-radius:10px;padding:12px 14px;margin:20px 0 0}',
     '@media (max-width:480px){.kwco-scrim{padding:12px;align-items:flex-end}.kwco-card{padding:24px 20px;border-radius:14px}.kwco-title{font-size:22px}.kwco-actions .kwco-btn{width:100%}}',
     '@media (prefers-reduced-motion:reduce){.kwco-scrim,.kwco-card,.kwco-btn{transition:none}.kwco-btn:hover{transform:none}.kwco-spinner{animation-duration:2s}}'
@@ -159,7 +175,9 @@
     setTimeout(function () { if (d === dlg) d.destroy(); else d.scrim.remove(); }, 200);
   }
 
-  /* view: { eyebrow, title, body, mark, amount, amountLabel, error, note,
+  /* view: { eyebrow, title, body, mark, amount, amountLabel, inr, error, note,
+            slot (id of an empty box for a gateway's own buttons),
+            link:{label,onClick} (quiet text button under the slot),
             field:{id,label,type,placeholder,autocomplete,value},
             actions:[{label, kind, onClick, href}], busy, dismissible } */
   function render(view) {
@@ -172,7 +190,7 @@
     if (view.body) html += '<p class="kwco-body">' + esc(view.body) + '</p>';
     if (view.amountLabel) {
       html += '<div class="kwco-line"><span>' + esc(view.amountFor || 'One-time payment') + '</span>' +
-              '<span class="kwco-amount">' + esc(view.amountLabel) + '</span></div>';
+              '<span class="kwco-amount"' + (view.inr ? ' data-kw-inr' : '') + '>' + esc(view.amountLabel) + '</span></div>';
     }
     if (view.field) {
       html += '<div class="kwco-field"><label for="' + esc(view.field.id) + '">' + esc(view.field.label) + '</label>' +
@@ -186,6 +204,8 @@
       html += '<div class="kwco-status" role="status" aria-live="polite">' +
               '<span class="kwco-spinner" aria-hidden="true"></span><span>' + esc(view.busy) + '</span></div>';
     }
+    if (view.slot) html += '<div class="kwco-slot" id="' + esc(view.slot) + '"></div>';
+    if (view.link) html += '<button type="button" class="kwco-link" data-link data-kw-inr>' + esc(view.link.label) + '</button>';
     if (view.actions && view.actions.length) {
       html += '<div class="kwco-actions">' + view.actions.map(function (a, i) {
         var cls = 'kwco-btn ' + (a.kind === 'primary' ? 'kwco-btn-primary' : 'kwco-btn-quiet');
@@ -196,6 +216,7 @@
     }
     if (view.note) html += '<p class="kwco-note">' + esc(view.note) + '</p>';
     d.card.innerHTML = html;
+    if (view.link) d.card.querySelector('[data-link]').addEventListener('click', view.link.onClick);
     (view.actions || []).forEach(function (a, i) {
       var btn = d.card.querySelector('[data-act="' + i + '"]');
       if (btn && a.onClick) btn.addEventListener('click', a.onClick);
@@ -381,7 +402,47 @@
     if (global.KWAccess) global.KWAccess.refresh();
   }
 
+  /* ============================================================
+     GATEWAY CHOICE
+     ============================================================ */
+  var preferInr = false;           // learner chose "Pay in ₹" this visit
+  var paypalCfg = null;
+
+  function wantsUsd(product) {
+    var C = global.KWCurrency;
+    return !preferInr && !!product.usdLabel && !!(C && C.showUsd && C.showUsd());
+  }
+
+  /* The Worker decides whether PayPal is on. Unreachable = off. */
+  function paypalConfig() {
+    if (!paypalCfg) {
+      paypalCfg = auth().request('/paypal/config').then(function (d) {
+        return d && d.enabled && d.clientId ? d : null;
+      }, function () { paypalCfg = null; return null; });
+    }
+    return paypalCfg;
+  }
+
   function confirmPurchase(product, ctx) {
+    if (!wantsUsd(product)) return confirmCashfree(product, ctx);
+    render({
+      eyebrow: product.tier,
+      title: product.name,
+      body: 'Preparing checkout.',
+      busy: 'One moment',
+      dismissible: false
+    });
+    return paypalConfig().then(function (cfg) {
+      return cfg ? confirmPaypal(product, ctx, cfg) : confirmCashfree(product, ctx);
+    });
+  }
+
+  function payInInr(product, ctx) {
+    preferInr = true;
+    confirmCashfree(product, ctx);
+  }
+
+  function confirmCashfree(product, ctx) {
     render({
       eyebrow: product.tier,
       title: product.name,
@@ -390,10 +451,139 @@
         : 'One payment opens every chapter of ' + product.id + '. No subscription, no renewal.',
       amountFor: product.blurb,
       amountLabel: product.label,
-      note: 'Payment is handled by Cashfree. Klarweg never sees your card details.',
+      inr: true,
+      note: 'Payment is handled by Cashfree, in Indian rupees (Indian cards, UPI, netbanking). Klarweg never sees your card details.',
       actions: [
         { label: 'Continue to payment', kind: 'primary', onClick: function () { begin(product, ctx); } },
         { label: 'Cancel', onClick: close }
+      ]
+    });
+  }
+
+  /* ============================================================
+     PAYPAL — buyers outside India, fixed USD price
+     The browser never sends an amount and never decides success:
+     the Worker prices the order, captures it, checks the captured
+     amount and currency, and only then grants access.
+     ============================================================ */
+  var paypalSdk = null;
+  function loadPaypal(cfg) {
+    if (paypalSdk) return paypalSdk;
+    if (global.paypal && global.paypal.Buttons) return (paypalSdk = Promise.resolve(global.paypal));
+    paypalSdk = new Promise(function (resolve, reject) {
+      var s = doc.createElement('script');
+      s.src = PAYPAL_SDK + '?client-id=' + encodeURIComponent(cfg.clientId) +
+              '&currency=USD&intent=capture&components=buttons&disable-funding=paylater,credit';
+      s.async = true;
+      s.setAttribute('data-page-type', 'checkout');
+      s.onload = function () { global.paypal ? resolve(global.paypal) : reject(new Error('sdk')); };
+      s.onerror = function () { paypalSdk = null; s.remove(); reject(new Error('sdk')); };
+      (doc.head || doc.documentElement).appendChild(s);
+    });
+    return paypalSdk;
+  }
+
+  function confirmPaypal(product, ctx, cfg) {
+    render({
+      eyebrow: product.tier,
+      title: product.name,
+      body: product.kind === 'bundle'
+        ? 'One payment opens every chapter of A1, A2, B1, B2, C1 and C2, including chapters added later.'
+        : 'One payment opens every chapter of ' + product.id + '. No subscription, no renewal.',
+      amountFor: product.blurb,
+      amountLabel: product.usdLabel,
+      slot: 'kwco-paypal',
+      link: {
+        label: 'Paying with an Indian card or UPI? Pay ' + product.label + ' instead',
+        onClick: function () { payInInr(product, ctx); }
+      },
+      note: 'Pay with PayPal or any debit or credit card. Charged in US dollars by PayPal; Klarweg never sees your card details.'
+    });
+
+    var handled = false;            // a view other than the buttons is showing
+    var localId = null;
+    return loadPaypal(cfg).then(function (paypal) {
+      var slot = doc.getElementById('kwco-paypal');
+      if (!slot) return;            // the learner already left this view
+      return paypal.Buttons({
+        style: { layout: 'vertical', color: 'black', shape: 'rect', label: 'pay', height: 48 },
+        createOrder: function () {
+          return auth().request('/paypal/orders', { method: 'POST', body: { product_id: product.id } })
+            .then(function (d) {
+              localId = d.order && d.order.id;
+              if (!d.paypalOrderId) throw new Error('no-order');
+              return d.paypalOrderId;
+            }, function (e) {
+              handled = true;
+              if (e && e.code === 'unauthorized') sessionExpired(product);
+              else if (e && e.status === 409) showOwned(product);
+              else failedToStart(product, e);
+              throw e;
+            });
+        },
+        onApprove: function (data) {
+          handled = true;
+          return capturePaypal(product, data.orderID, localId, ctx);
+        },
+        onCancel: function () { handled = true; cancelled(product); },
+        onError: function (e) {
+          if (handled) return;
+          handled = true;
+          failedToStart(product, e);
+        }
+      }).render(slot);
+    }).catch(function (e) {
+      if (handled) return;
+      failedToStart(product, e && e.message === 'sdk'
+        ? { message: 'PayPal could not be loaded. Check your connection, or pay in rupees instead.' }
+        : e);
+    });
+  }
+
+  function capturePaypal(product, paypalOrderId, localId, ctx) {
+    var ref = localId || paypalOrderId;
+    render({
+      eyebrow: product.tier,
+      title: 'Confirming your payment',
+      body: 'PayPal approved the payment. Klarweg is confirming it now — please keep this window open.',
+      busy: 'Verifying with Klarweg',
+      dismissible: false
+    });
+    return auth().request('/paypal/orders/' + encodeURIComponent(paypalOrderId) + '/capture', { method: 'POST' })
+      .then(function () {
+        return succeeded(product, ref, ctx, function () { paypalPending(product, paypalOrderId, localId, ctx); });
+      }, function (e) {
+        if (e && e.code === 'unauthorized') return sessionExpired(product);
+        if (e && e.status === 402) return paypalDeclined(product, ctx);
+        paypalPending(product, paypalOrderId, localId, ctx);
+      });
+  }
+
+  /* Capturing again is safe: the Worker settles an order once. */
+  function paypalPending(product, paypalOrderId, localId, ctx) {
+    var ref = localId || paypalOrderId;
+    render({
+      mark: 'clock',
+      eyebrow: 'Payment pending',
+      title: 'We have not confirmed this payment yet',
+      body: 'PayPal approved it, but Klarweg could not finish confirming it just now. Nothing is lost — check again in a moment.',
+      actions: [
+        { label: 'Check again', kind: 'primary', onClick: function () { capturePaypal(product, paypalOrderId, localId, ctx); } },
+        { label: 'Close', onClick: close }
+      ],
+      note: 'If you were charged and access has not opened within an hour, write to us with the order reference ' + ref + '.'
+    });
+  }
+
+  function paypalDeclined(product, ctx) {
+    render({
+      mark: 'alert', markTone: 'warn',
+      eyebrow: 'Payment not completed',
+      title: 'That card was declined',
+      body: 'PayPal could not charge it, so nothing was charged and no access was granted. You can try another card or your PayPal balance.',
+      actions: [
+        { label: 'Try again', kind: 'primary', onClick: function () { confirmPurchase(product, ctx); } },
+        { label: 'Close', onClick: close }
       ]
     });
   }
@@ -516,9 +706,9 @@
   /* The ONLY place that declares success, and it does so only when
      /auth/me actually reports the entitlement. A paid order row or a
      paid gateway status is not enough on its own. */
-  function succeeded(product, orderId, ctx) {
+  function succeeded(product, orderId, ctx, onPending) {
     return auth().refresh({ force: true }).then(function (s) {
-      if (!alreadyOwns(product, s)) return pending(product, orderId);
+      if (!alreadyOwns(product, s)) return (onPending || pending)(product, orderId);
       if (global.KWAccess) global.KWAccess.refresh();
       var startLearning = isOwnRoadmapPageLevelPurchase(product, ctx)
         ? { label: 'Start learning', kind: 'primary', href: product.firstChapterHref }

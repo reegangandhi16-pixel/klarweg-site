@@ -1467,7 +1467,111 @@
     "Wir sind eine Familie.": "/audio/sentences/0615de1d71a4590d.mp3",
     "Wo ist meine Brille?": "/audio/sentences/cfdb27974402e064.mp3",
     "Woher kommen Sie?": "/audio/sentences/fec17b90a93577c6.mp3",
-    "zuhause": "/audio/words/6c4cee2ed42308c1.mp3"
+    "zuhause": "/audio/words/6c4cee2ed42308c1.mp3",
+    "Das Buch ist neu.": {
+      "id": "A1_001_V002",
+      "kind": "vocab-example",
+      "level": "A1",
+      "chapter": "a1-1-alphabet",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A1_001_V002.mp3"
+    },
+    "Das Eis ist kalt.": {
+      "id": "A1_001_V003",
+      "kind": "vocab-example",
+      "level": "A1",
+      "chapter": "a1-1-alphabet",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A1_001_V003.mp3"
+    },
+    "Der Hund ist groß.": {
+      "id": "A1_001_V004",
+      "kind": "vocab-example",
+      "level": "A1",
+      "chapter": "a1-1-alphabet",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A1_001_V004.mp3"
+    },
+    "Das Jahr ist lang.": {
+      "id": "A1_001_V005",
+      "kind": "vocab-example",
+      "level": "A1",
+      "chapter": "a1-1-alphabet",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A1_001_V005.mp3"
+    },
+    "Der Käse ist gut.": {
+      "id": "A1_001_V006",
+      "kind": "vocab-example",
+      "level": "A1",
+      "chapter": "a1-1-alphabet",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A1_001_V006.mp3"
+    },
+    "Die Schule ist offen.": {
+      "id": "A1_001_V007",
+      "kind": "vocab-example",
+      "level": "A1",
+      "chapter": "a1-1-alphabet",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A1_001_V007.mp3"
+    },
+    "Der Vater liest.": {
+      "id": "A1_001_V008",
+      "kind": "vocab-example",
+      "level": "A1",
+      "chapter": "a1-1-alphabet",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A1_001_V008.mp3"
+    },
+    "Das Wasser ist kalt.": {
+      "id": "A1_001_V009",
+      "kind": "vocab-example",
+      "level": "A1",
+      "chapter": "a1-1-alphabet",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A1_001_V009.mp3"
+    },
+    "Die Zeit ist da.": {
+      "id": "A1_001_V010",
+      "kind": "vocab-example",
+      "level": "A1",
+      "chapter": "a1-1-alphabet",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A1_001_V010.mp3"
+    },
+    "Das Mädchen singt.": {
+      "id": "A1_001_V011",
+      "kind": "vocab-example",
+      "level": "A1",
+      "chapter": "a1-1-alphabet",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A1_001_V011.mp3"
+    },
+    "Die Straße ist lang.": {
+      "id": "A1_001_V012",
+      "kind": "vocab-example",
+      "level": "A1",
+      "chapter": "a1-1-alphabet",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A1_001_V012.mp3",
+      "alsoChapters": [
+        "a1-10-artikel",
+        "a1-13-adjektive"
+      ]
+    }
   },
+  "vocabExampleNote": "A1 vocabulary example sentences (vocab[].ex), 2026-12-03: de-DE-Neural2-F at the A1 rate 0.85 (voice-policy vocabulary-example.ifAControlIsAdded). Files live under reading/ so the access Worker lesson rule (media.js) serves them per chapter; alsoChapters = other chapters that use the same sentence.",
   "publicSubset": "Free Chapter 1, homepage and legacy entries only. Paid chapter lines are delivered with each chapter by the Access Worker (scripts/chapter-lock.mjs)."
 }

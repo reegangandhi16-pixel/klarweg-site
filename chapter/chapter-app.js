@@ -430,9 +430,10 @@
      Used by Speaking (Hear Question / Hear & Repeat Aloud), Story lines and the
      popup word speaker on every chapter; all of them play existing recordings.
      window.KW_SENTENCE_PLAY = false (set before this script) turns it off and the
-     renderers fall back to their original markup and handlers. Vocabulary and
-     grammar example sentences stay an A1·01 pilot (EXAMPLE_AUDIO_PILOT below):
-     those sentences mostly have no recording. */
+     renderers fall back to their original markup and handlers. Vocabulary
+     example sentences get the control on every A1 chapter (VOCAB_EXAMPLE_AUDIO
+     below: all A1 examples are recorded); grammar example lines stay an A1·01
+     pilot (EXAMPLE_AUDIO_PILOT): those lines mostly have no recording. */
   const SentencePlay = (function () {
     const enabled = window.KW_SENTENCE_PLAY !== false;
     const GLYPH = '<span class="kw-sb-glyph" aria-hidden="true">' +
@@ -545,6 +546,9 @@
   // Almost none of these sentences has a recording (35 of 9,200 vocabulary
   // examples, 1 of 115 grammar lines), so elsewhere they keep their original form.
   const EXAMPLE_AUDIO_PILOT = SentencePlay.enabled && C.id === 'a1-1-alphabet';
+  // Vocabulary example sentences: recorded for every A1 chapter
+  // (reading/A1_<NNN>_V<entry>.mp3, de-DE-Neural2-F at the A1 rate 0.85).
+  const VOCAB_EXAMPLE_AUDIO = SentencePlay.enabled && /^a1-/.test(String(C.id));
 
   /* ---------- popup word speaker state (all chapters) ----------------------
      Word-level, separate from SentencePlay. The popup's speaker keeps its
@@ -1953,8 +1957,8 @@
         }
         if (vocabImages && fig && w.img && w.img.hl) highlightExample(box, w.img.hl);
         else if (vocabImages && fig && w.vis && w.vis.kind === 'grammar' && (w.ex || '').trim() === String(w.vis.de || '').trim()) highlightExample(box, w.vis.hl);
-        if (EXAMPLE_AUDIO_PILOT && (w.ex || '').trim()) {
-          // A1·01 pilot: the example sentence gets the sentence audio control.
+        if (VOCAB_EXAMPLE_AUDIO && (w.ex || '').trim()) {
+          // Every A1 chapter: the example sentence gets the sentence audio control.
           const body = el('span', {}); body.append(...box.childNodes); box.append(body);
           SentencePlay.row(box, SentencePlay.button(w.ex.trim()), body);
         }

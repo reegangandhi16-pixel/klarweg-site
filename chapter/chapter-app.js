@@ -6349,6 +6349,10 @@
   ============================================================ */
   function mountSections() {
     const host = $('#dash-sections');
+    // Free chapters ship a static, readable copy of the lesson for crawlers
+    // and no-JS readers (scripts/chapter-static-preview.mjs). The live
+    // sections replace it.
+    host.querySelectorAll('[data-static-preview]').forEach((n) => n.remove());
     const bodies = {
       overview: bodyOverview, story: bodyStory, vocabulary: bodyVocabulary, grammar: bodyGrammar,
       reading: bodyReading, listening: bodyListening, speaking: bodySpeaking,

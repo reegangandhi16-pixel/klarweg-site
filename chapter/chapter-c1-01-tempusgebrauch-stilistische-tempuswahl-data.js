@@ -200,21 +200,21 @@ const CHAPTER = {
   vocab: [
     { de: 'das historische Präsens', ipa: '[hɪsˈtoːʁɪʃə ˈpʁɛːzɛns]', en: 'historic present', hi: 'aitihaasik vartamaan kaal', pos: 'Noun · neut.', register: 'C1 · literary/journalistic',
       note: 'Using present tense to narrate a past event for vividness and immediacy.',
-      ex: 'Der Roman beginnt im historischen Präsens, um Spannung zu erzeugen.', exEn: 'The novel begins in the historic present to create suspense.', exHi: 'Upanyaas tanaav paida karne ke liye aitihaasik vartamaan mein shuru hota hai.',
+      ex: 'Der Roman beginnt im historischen Präsens, um Spannung zu erzeugen.', exEn: 'The novel begins in the historic present to create suspense.', exHi: 'Romaanch paida karne ke liye novel historic present mein shuru hota hai.',
       ex2: 'Journalisten nutzen oft das historische Präsens in Schlagzeilen.', ex2En: 'Journalists often use the historic present in headlines.', ex2Hi: 'Patrakaar aksar sheershakon (headlines) mein aitihaasik vartamaan ka istemaal karte hain.',
       collocations: ['im historischen Präsens erzählen', 'das historische Präsens nutzen'],
       vis: { kind: 'grammar', de: 'Im Jahr 1789 beginnt in Paris die Revolution.', hl: 'beginnt', role: 'verb', cap: 'Using present tense to narrate past historical events vividly' }
     },
     { de: 'die Tempuswahl', ipa: '[ˈtɛmpuːsˌvaːl]', en: 'tense choice', hi: 'kaal chunaav', pos: 'Noun · fem.', register: 'C1 · academic',
       note: 'The deliberate selection of a tense for stylistic or rhetorical effect.',
-      ex: 'Die Tempuswahl beeinflusst den Ton des gesamten Textes.', exEn: 'The tense choice influences the tone of the entire text.', exHi: 'Kaal chunaav poore text ke tone ko prabhavit karta hai.',
+      ex: 'Die Tempuswahl beeinflusst den Ton des gesamten Textes.', exEn: 'The tense choice influences the tone of the entire text.', exHi: 'Tense ka chunaav poore text ka lehja tay karta hai.',
       ex2: 'Eine bewusste Tempuswahl macht den Stil eleganter.', ex2En: 'A deliberate tense choice makes the style more elegant.', ex2Hi: 'Soch-samajhkar kiya gaya kaal ka chunaav style ko zyaada elegant banaata hai.',
       collocations: ['bewusste Tempuswahl', 'stilistische Tempuswahl'],
       vis: { kind: 'grammar', de: 'Die richtige Tempuswahl sorgt für Klarheit in der Erzählung.', hl: 'Tempuswahl', role: 'subject', cap: 'Grammar term: choosing the appropriate grammatical tense' }
     },
     { de: 'die Zeitschichtung', ipa: '[ˈtsaɪtˌʃɪçtʊŋ]', en: 'temporal layering', hi: 'samay parat', pos: 'Noun · fem.', register: 'C1 · literary/academic',
       note: 'The narrative technique of layering multiple time levels (background, main narrative, commentary).',
-      ex: 'Die Zeitschichtung im Roman verwirrt manche Leser zunächst.', exEn: 'The temporal layering in the novel confuses some readers at first.', exHi: 'Upanyaas mein samay ki parten shuru mein kuch pathakon ko uljha deti hain.',
+      ex: 'Die Zeitschichtung im Roman verwirrt manche Leser zunächst.', exEn: 'The temporal layering in the novel confuses some readers at first.', exHi: 'Novel mein alag-alag samay ki parten shuru mein kuch paathakon ko uljha deti hain.',
       ex2: 'Das Plusquamperfekt ermöglicht eine klare Zeitschichtung.', ex2En: 'The Plusquamperfekt enables clear temporal layering.', ex2Hi: 'Plusquamperfekt se samay ki parten saaf-saaf dikhaayi jaa sakti hain.',
       collocations: ['narrative Zeitschichtung', 'Zeitschichtung ermöglichen'],
       img: { src: '../public/vocab-img/833cb5ba0786dc863a7e', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'A cutaway of earth revealing historical objects in three distinct layers.' }
@@ -228,7 +228,7 @@ const CHAPTER = {
     },
     { de: 'die Schlussfolgerung', ipa: '[ˈʃlʊsˌfɔlɡəʁʊŋ]', en: 'conclusion', hi: 'nishkarsh', pos: 'Noun · fem.', register: 'C1 · academic',
       note: 'The concluding section of an academic text, often using Futur I for predictions.',
-      ex: 'In der Schlussfolgerung formulieren die Autoren Vermutungen im Futur I.', exEn: 'In the conclusion, the authors formulate assumptions in the Futur I.', exHi: 'Nishkarsh mein, lekhak Futur I mein anumaan formulate karte hain.',
+      ex: 'In der Schlussfolgerung formulieren die Autoren Vermutungen im Futur I.', exEn: 'In the conclusion, the authors formulate assumptions in the Futur I.', exHi: 'Nishkarsh mein lekhak apne anumaan Futur I mein likhte hain.',
       ex2: 'Eine überzeugende Schlussfolgerung fasst die Ergebnisse präzise zusammen.', ex2En: 'A convincing conclusion summarizes the results precisely.', ex2Hi: 'Ek prabhaavshaali nishkarsh parinaamon ka sateek saaraansh deta hai.',
       collocations: ['eine Schlussfolgerung ziehen', 'in der Schlussfolgerung'],
       img: { src: '../public/vocab-img/5679165f5c1d1d79fc5e', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'person at a cork board connecting photos with strings, reaching a conclusion' }

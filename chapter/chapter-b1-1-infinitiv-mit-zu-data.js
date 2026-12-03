@@ -218,131 +218,131 @@ const CHAPTER = {
   // ---------- Vocabulary (31 items — full chapter-01 upload list, plus the grammar marker) ----------
   vocab: [
     { de: 'Erlebnis', art: 'das', gender: 'n', plural: 'Erlebnisse', pos: 'noun', en: 'experience', hi: 'अनुभव',
-      ex: 'Es war ein tolles Erlebnis, in Deutschland zu leben.', exEn: 'It was a great experience to live in Germany.',
+      ex: 'Es war ein tolles Erlebnis, in Deutschland zu leben.', exEn: 'It was a great experience to live in Germany.', exHi: 'Germany mein rehna ek zabardast anubhav tha.',
       img: { src: '../public/vocab-img/7fc09e45b96f0000f712', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'A joyful person on a mountain summit celebrating an unforgettable view.' }
     },
     { de: 'erfahren', pos: 'verb', en: 'to learn, find out', hi: 'पता चलना',
-      ex: 'Ich hoffe, mehr über die Kultur zu erfahren.', exEn: 'I hope to learn more about the culture.',
+      ex: 'Ich hoffe, mehr über die Kultur zu erfahren.', exEn: 'I hope to learn more about the culture.', exHi: 'Mujhe ummeed hai ki main sanskriti ke baare mein aur jaanunga.',
       conj: { praesens: 'erfährt', praeteritum: 'erfuhr', perfekt: 'hat erfahren' },
       img: { src: '../public/vocab-img/6e132768bc5b7098382f', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'person reading a travel guidebook with interest, a small globe beside them' }
     },
     { de: 'angenehm', pos: 'adjective', en: 'pleasant', hi: 'सुखद',
-      ex: 'Es ist angenehm, im Freien zu sitzen.', exEn: 'It\'s pleasant to sit outdoors.',
+      ex: 'Es ist angenehm, im Freien zu sitzen.', exEn: 'It\'s pleasant to sit outdoors.', exHi: 'Khuli hawa mein baithna achha lagta hai.',
       img: { src: '../public/vocab-img/5606963c84e864826f4a', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'person relaxing on a garden chair outdoors in mild sunshine, content' }
     },
     { de: 'dabei sein', pos: 'verb', en: 'to be there, to take part', hi: 'साथ होना',
-      ex: 'Ich habe vor, beim Fest dabei zu sein.', exEn: 'I\'m planning to be there for the festival.',
+      ex: 'Ich habe vor, beim Fest dabei zu sein.', exEn: 'I\'m planning to be there for the festival.', exHi: 'Mera tyohaar mein shaamil hone ka plan hai.',
       img: { src: '../public/vocab-img/3e31ee4a268dd1f4be9b', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'person happily joining a small group at an outdoor town festival with string lights' }
     },
     { de: 'Urlaubsplanung', art: 'die', gender: 'f', plural: 'Urlaubsplanungen', pos: 'noun', en: 'holiday planning', hi: 'छुट्टी की योजना',
-      ex: 'Es ist Zeit, mit der Urlaubsplanung anzufangen.', exEn: 'It is time to start the holiday planning.',
+      ex: 'Es ist Zeit, mit der Urlaubsplanung anzufangen.', exEn: 'It is time to start the holiday planning.', exHi: 'Chhuttiyon ki planning shuru karne ka samay aa gaya hai.',
       img: { src: '../public/vocab-img/8f1a0d104671e5b07734', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'open map, a small suitcase, sunglasses and a blank calendar on a table, ready for holiday planning' }
     },
     { de: 'drüben', pos: 'adverb', en: 'over there', hi: 'उस पार',
-      ex: 'Es ist schön, drüben am Meer zu wohnen.', exEn: 'It\'s nice to live over there by the sea.',
+      ex: 'Es ist schön, drüben am Meer zu wohnen.', exEn: 'It\'s nice to live over there by the sea.', exHi: 'Udhar samundar ke paas rehna achha hai.',
       img: { src: '../public/vocab-img/241ef11d9c5c62e1c9ab', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'person on a lakeshore pointing across the water to a small house on the other side' }
     },
     { de: 'entspannend', pos: 'adjective', en: 'relaxing', hi: 'आरामदायक',
-      ex: 'Es ist entspannend, am Strand zu liegen.', exEn: 'It\'s relaxing to lie on the beach.',
+      ex: 'Es ist entspannend, am Strand zu liegen.', exEn: 'It\'s relaxing to lie on the beach.', exHi: 'Beach par letna aaraamdeh hota hai.',
       img: { src: '../public/vocab-img/1c40b89166130ab09d6f', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'person lying on a beach towel on the sand under a parasol, eyes closed, relaxed' }
     },
     { de: 'faulenzen', pos: 'verb', en: 'to lounge around', hi: 'आलस करना',
-      ex: 'Ich habe Lust, den ganzen Tag zu faulenzen.', exEn: 'I feel like lounging around all day.',
+      ex: 'Ich habe Lust, den ganzen Tag zu faulenzen.', exEn: 'I feel like lounging around all day.', exHi: 'Mera poora din aaraam se pade rehne ka mann hai.',
       conj: { praesens: 'faulenzt', praeteritum: 'faulenzte', perfekt: 'hat gefaulenzt' },
       img: { src: '../public/vocab-img/1038acceef4be36e1b48', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'person lazily lounging in a hammock between two trees' }
     },
     { de: 'herrlich', pos: 'adjective', en: 'glorious, wonderful', hi: 'शानदार',
-      ex: 'Es muss herrlich sein, dort zu zelten.', exEn: 'It must be glorious to camp there.',
+      ex: 'Es muss herrlich sein, dort zu zelten.', exEn: 'It must be glorious to camp there.', exHi: 'Wahaan tent lagaakar rehna shaandaar hoga.',
       img: { src: '../public/vocab-img/d13f7f481f27bfb9000f', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'A camper with outstretched arms admiring a glorious mountain sunrise.' }
     },
     { de: 'im Freien', pos: 'adverb', en: 'outdoors, in the open air', hi: 'खुले में',
-      ex: 'Wir planen, im Freien zu übernachten.', exEn: 'We\'re planning to sleep outdoors.',
+      ex: 'Wir planen, im Freien zu übernachten.', exEn: 'We\'re planning to sleep outdoors.', exHi: 'Hum khuli hawa mein raat bitaane ka plan bana rahe hain.',
       img: { src: '../public/vocab-img/ffaf72c9007ff0103dfa', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'picnic blanket with a basket on a green meadow under trees, open air' }
     },
     { de: 'meinetwegen', pos: 'adverb', en: 'fine with me, for my sake', hi: 'मेरी वजह से / ठीक है',
-      ex: 'Meinetwegen brauchst du nicht früh aufzustehen.', exEn: 'As far as I\'m concerned, you don\'t need to get up early.',
+      ex: 'Meinetwegen brauchst du nicht früh aufzustehen.', exEn: 'As far as I\'m concerned, you don\'t need to get up early.', exHi: 'Mere liye tumhe jaldi uthne ki zaroorat nahi hai.',
       vis: { kind: 'grammar', de: 'Meinetwegen brauchst du nicht früh aufzustehen.', hl: 'Meinetwegen', role: 'focus', cap: 'meinetwegen = fine with me, for my sake' }
     },
     { de: 'sich erholen', pos: 'verb', en: 'to relax, recover', hi: 'आराम करना',
-      ex: 'Es ist wichtig, sich im Urlaub zu erholen.', exEn: 'It\'s important to relax on holiday.',
+      ex: 'Es ist wichtig, sich im Urlaub zu erholen.', exEn: 'It\'s important to relax on holiday.', exHi: 'Chhuttiyon mein aaraam karna zaroori hai.',
       conj: { praesens: 'erholt sich', praeteritum: 'erholte sich', perfekt: 'hat sich erholt' },
       img: { src: '../public/vocab-img/a8986826c5bb1ae324f6', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'person resting in a deck chair on holiday with a cool drink, recovering and relaxed' }
     },
     { de: 'sorry', pos: 'interjection', en: 'sorry', hi: 'माफ़ करना',
-      ex: 'Sorry, ich vergesse immer, rechtzeitig anzurufen.', exEn: 'Sorry, I always forget to call in time.',
+      ex: 'Sorry, ich vergesse immer, rechtzeitig anzurufen.', exEn: 'Sorry, I always forget to call in time.', exHi: 'Sorry, main hamesha samay par call karna bhool jaata hoon.',
       img: { src: '../public/vocab-img/ace3906bf5f52fee5fd2', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'person with an apologetic expression, hand on chest, saying sorry to a friend' }
     },
     { de: 'wieso', pos: 'adverb', en: 'why', hi: 'क्यों',
-      ex: 'Wieso hast du aufgehört, Deutsch zu lernen?', exEn: 'Why did you stop learning German?',
+      ex: 'Wieso hast du aufgehört, Deutsch zu lernen?', exEn: 'Why did you stop learning German?', exHi: 'Tumne German seekhna kyun chhod diya?',
       vis: { kind: 'grammar', de: 'Wieso hast du aufgehört, Deutsch zu lernen?', hl: 'Wieso', role: 'focus', cap: 'wieso = why (= warum)' }
     },
     { de: 'zelten', pos: 'verb', en: 'to camp', hi: 'कैंपिंग करना',
-      ex: 'Wir haben vor, an der Küste zu zelten.', exEn: 'We\'re planning to camp on the coast.',
+      ex: 'Wir haben vor, an der Küste zu zelten.', exEn: 'We\'re planning to camp on the coast.', exHi: 'Hamaara samundar ke kinaare camping ka plan hai.',
       conj: { praesens: 'zeltet', praeteritum: 'zeltete', perfekt: 'hat gezeltet' },
       img: { src: '../public/vocab-img/9dab6ac849fcfa9ff5b6', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'person pitching a tent near the coast' }
     },
     { de: 'zu (+ Infinitiv)', pos: 'grammar', en: 'to (infinitive marker)', hi: 'को (इनफिनिटिव चिह्न)',
-      ex: 'Ich versuche, pünktlich zu kommen.', exEn: 'I try to arrive on time.',
+      ex: 'Ich versuche, pünktlich zu kommen.', exEn: 'I try to arrive on time.', exHi: 'Main samay par aane ki koshish karta hoon.',
       vis: { kind: 'grammar', de: 'Ich versuche, pünktlich zu kommen.', hl: 'zu kommen', role: 'verb', cap: '\'zu\' combines with the infinitive verb at the end of the clause' }
     },
     { de: 'Insekt', art: 'das', gender: 'n', plural: 'Insekten', pos: 'noun', en: 'insect', hi: 'कीड़ा',
-      ex: 'Vergiss nicht, Insektenschutz mitzubringen.', exEn: 'Don\'t forget to bring insect repellent.',
+      ex: 'Vergiss nicht, Insektenschutz mitzubringen.', exEn: 'Don\'t forget to bring insect repellent.', exHi: 'Machhar bhagaane ki dawa laana mat bhoolna.',
       img: { src: '../public/vocab-img/9ba1614457e410cf3de6', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'friendly-looking beetle on a green leaf' }
     },
     { de: 'Netz', art: 'das', gender: 'n', plural: 'Netze', pos: 'noun', en: 'net', hi: 'जाल',
-      ex: 'Es ist sinnvoll, ein Netz gegen Insekten mitzunehmen.', exEn: 'It\'s sensible to bring a net against insects.',
+      ex: 'Es ist sinnvoll, ein Netz gegen Insekten mitzunehmen.', exEn: 'It\'s sensible to bring a net against insects.', exHi: 'Keedon se bachne ke liye jaali le jaana samajhdaari hai.',
       img: { src: '../public/vocab-img/8f09ada41029b3a5074c', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'white mosquito net hanging over a bed' }
     },
     { de: 'Chat', art: 'der', gender: 'm', plural: 'Chats', pos: 'noun', en: 'chat', hi: 'चैट',
-      ex: 'Ich verspreche, dir im Chat zu schreiben.', exEn: 'I promise to write to you in the chat.',
+      ex: 'Ich verspreche, dir im Chat zu schreiben.', exEn: 'I promise to write to you in the chat.', exHi: 'Main waada karta hoon ki tumhe chat mein likhunga.',
       img: { src: '../public/vocab-img/23eeb13da22d05dd9364', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'smartphone with several blank chat speech bubbles on its screen, no letters' }
     },
     { de: 'Genuss', art: 'der', gender: 'm', plural: '—', pos: 'noun', en: 'treat, enjoyment', hi: 'आनंद',
-      ex: 'Es ist ein Genuss, am Meer zu sitzen.', exEn: 'It\'s a treat to sit by the sea.',
+      ex: 'Es ist ein Genuss, am Meer zu sitzen.', exEn: 'It\'s a treat to sit by the sea.', exHi: 'Samundar ke kinaare baithna ek alag hi mazaa hai.',
       img: { src: '../public/vocab-img/e63ccd2f3f077f0d5b16', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'person enjoying a cup of coffee and a slice of cake at a café table by the sea' }
     },
     { de: 'Himmel', art: 'der', gender: 'm', plural: 'Himmel', pos: 'noun', en: 'sky', hi: 'आकाश',
-      ex: 'Es ist schön, abends den Himmel zu beobachten.', exEn: 'It\'s nice to watch the sky in the evenings.',
+      ex: 'Es ist schön, abends den Himmel zu beobachten.', exEn: 'It\'s nice to watch the sky in the evenings.', exHi: 'Shaam ko aasmaan dekhna achha lagta hai.',
       img: { src: '../public/vocab-img/56883bd6378b38f12675', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'Person sitting on grass gazing up at the sky' }
     },
     { de: 'Kompromiss', art: 'der', gender: 'm', plural: 'Kompromisse', pos: 'noun', en: 'compromise', hi: 'समझौता',
-      ex: 'Wir versuchen, einen Kompromiss zu finden.', exEn: 'We\'re trying to find a compromise.',
+      ex: 'Wir versuchen, einen Kompromiss zu finden.', exEn: 'We\'re trying to find a compromise.', exHi: 'Hum beech ka raasta nikaalne ki koshish kar rahe hain.',
       img: { src: '../public/vocab-img/2fc315a621d48eeb1848', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'people each holding one half of the same cake, both content' }
     },
     { de: 'Pilz', art: 'der', gender: 'm', plural: 'Pilze', pos: 'noun', en: 'mushroom', hi: 'मशरूम',
-      ex: 'Pass auf, keine giftigen Pilze zu sammeln.', exEn: 'Be careful not to collect poisonous mushrooms.',
+      ex: 'Pass auf, keine giftigen Pilze zu sammeln.', exEn: 'Be careful not to collect poisonous mushrooms.', exHi: 'Dhyaan rakhna ki zehreele mushroom na todo.',
       img: { src: '../public/vocab-img/6d3b752a8dfed717a1a5', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'brown forest mushroom growing in moss' }
     },
     { de: 'Sand', art: 'der', gender: 'm', plural: '—', pos: 'noun', en: 'sand', hi: 'रेत',
-      ex: 'Es ist angenehm, im Sand zu liegen.', exEn: 'It\'s pleasant to lie in the sand.',
+      ex: 'Es ist angenehm, im Sand zu liegen.', exEn: 'It\'s pleasant to lie in the sand.', exHi: 'Ret par letna achha lagta hai.',
       img: { src: '../public/vocab-img/4c71121d357043708475', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'small mound of fine pale beach sand with a seashell' }
     },
     { de: 'Schutz', art: 'der', gender: 'm', plural: '—', pos: 'noun', en: 'protection', hi: 'सुरक्षा',
-      ex: 'Es ist wichtig, Schutz vor der Sonne zu haben.', exEn: 'It\'s important to have protection from the sun.',
+      ex: 'Es ist wichtig, Schutz vor der Sonne zu haben.', exEn: 'It\'s important to have protection from the sun.', exHi: 'Dhoop se bachaav hona zaroori hai.',
       img: { src: '../public/vocab-img/3a208cbc814342a89238', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'beach parasol shading a towel, with a bottle of sunscreen and a sun hat' }
     },
     { de: 'Urlaubsgruß', art: 'der', gender: 'm', plural: 'Urlaubsgrüße', pos: 'noun', en: 'greetings from abroad', hi: 'छुट्टी की शुभकामना',
-      ex: 'Ich habe vor, dir einen Urlaubsgruß zu schicken.', exEn: 'I\'m planning to send you greetings from my holiday.',
+      ex: 'Ich habe vor, dir einen Urlaubsgruß zu schicken.', exEn: 'I\'m planning to send you greetings from my holiday.', exHi: 'Main tumhe chhuttiyon se shubhkaamnaayein bhejne ka soch raha hoon.',
       img: { src: '../public/vocab-img/7de3a371a13d231541df', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'picture postcard of a beach lying next to a pair of sunglasses, the back of the card blank' }
     },
     { de: 'Aussicht', art: 'die', gender: 'f', plural: 'Aussichten', pos: 'noun', en: 'view', hi: 'नज़ारा',
-      ex: 'Es lohnt sich, die Aussicht zu genießen.', exEn: 'It\'s worth enjoying the view.',
+      ex: 'Es lohnt sich, die Aussicht zu genießen.', exEn: 'It\'s worth enjoying the view.', exHi: 'Nazaare ka mazaa lena saarthak hai.',
       img: { src: '../public/vocab-img/11fd251742f1bade99db', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'person standing on a hilltop looking out over a valley with a river' }
     },
     { de: 'Küste', art: 'die', gender: 'f', plural: 'Küsten', pos: 'noun', en: 'coast', hi: 'तट',
-      ex: 'Wir haben entschieden, an der Küste zu bleiben.', exEn: 'We\'ve decided to stay on the coast.',
+      ex: 'Wir haben entschieden, an der Küste zu bleiben.', exEn: 'We\'ve decided to stay on the coast.', exHi: 'Humne samundar ke kinaare rukne ka faisla kiya hai.',
       img: { src: '../public/vocab-img/c969a07e1a87bd0d9e44', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'rocky green coastline meeting a calm blue sea' }
     },
     { de: 'Traube', art: 'die', gender: 'f', plural: 'Trauben', pos: 'noun', en: 'grape', hi: 'अंगूर',
-      ex: 'Ich habe gelernt, nur reife Trauben zu probieren.', exEn: 'I\'ve learned to only try ripe grapes.',
+      ex: 'Ich habe gelernt, nur reife Trauben zu probieren.', exEn: 'I\'ve learned to only try ripe grapes.', exHi: 'Maine seekha hai ki sirf pake hue angoor hi chakhne chahiye.',
       img: { src: '../public/vocab-img/e88479f9109a30d80c9d', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'bunch of green grapes with a vine leaf' }
     },
     { de: 'giftig', pos: 'adjective', en: 'poisonous', hi: 'ज़हरीला',
-      ex: 'Es ist wichtig, giftige Pilze zu erkennen.', exEn: 'It\'s important to recognise poisonous mushrooms.',
+      ex: 'Es ist wichtig, giftige Pilze zu erkennen.', exEn: 'It\'s important to recognise poisonous mushrooms.', exHi: 'Zehreele mushroom pehchaanna zaroori hai.',
       img: { src: '../public/vocab-img/bbd5c92d836037f7aad7', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'red fly agaric mushroom with white spots and a small warning gesture: a hand stopping before picking it' }
     },
     { de: 'reif', pos: 'adjective', en: 'ripe', hi: 'पका हुआ',
-      ex: 'Es ist leicht, reife von unreifen Trauben zu unterscheiden.', exEn: 'It\'s easy to tell ripe grapes from unripe ones.',
+      ex: 'Es ist leicht, reife von unreifen Trauben zu unterscheiden.', exEn: 'It\'s easy to tell ripe grapes from unripe ones.', exHi: 'Pake aur kachche angooron mein fark karna aasaan hai.',
       img: { src: '../public/vocab-img/16705c624becbb061941', formats: ['avif', 'webp'], widths: [400, 800], w: 4, h: 3, alt: 'A bright yellow ripe banana beside an unripe green banana.' }
     }
   ],

@@ -307,6 +307,9 @@
         var ended = false;
         var fin = function () { if (ended) return; ended = true; onend && onend(); };
         fn(text, Object.assign({ rate: rate, onEnded: fin }, extra)).then(function (src) {
+          // recordedOnly (sentence buttons with a recording): a failed clip is
+          // reported to the caller — never replaced by browser speech.
+          if (src === 'recorded-error') { if (extra && extra.onError) extra.onError(); return; }
           if (src === 'error') speakTTS(text, rate, onend);
         });
         return;
@@ -441,29 +444,50 @@
       '<svg class="kw-sb-pause" viewBox="0 0 11 11" fill="currentColor"><rect x="2" y="1.5" width="2.4" height="8" rx="0.6"/><rect x="6.6" y="1.5" width="2.4" height="8" rx="0.6"/></svg>' +
       '<svg class="kw-sb-stop" viewBox="0 0 11 11" fill="currentColor"><rect x="2" y="2" width="7" height="7" rx="1.2"/></svg>' +
       '<span class="kw-sb-spin"></span>' +
+      '<svg class="kw-sb-retry" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6a4 4 0 1 1-1.2-2.85"/><path d="M10 1.8v2.6H7.4"/></svg>' +
       '</span>';
-    const VERB = { idle: 'Play', loading: 'Stop', playing: 'Pause', paused: 'Resume', speaking: 'Stop' };
-    let active = null, ownRequest = false;   // active: { btn, text, audio, cancelSync }
+    const VERB = { idle: 'Play', loading: 'Stop', playing: 'Pause', paused: 'Resume', speaking: 'Stop', error: 'Retry' };
+    // A recorded clip that has not started after LOAD_TIMEOUT_MS (or stalls
+    // that long mid-play) is abandoned: the button shows Retry, never a
+    // spinner that spins forever and never browser speech instead.
+    const LOAD_TIMEOUT_MS = 12000;
+    let active = null, ownRequest = false;   // active: { btn, text, audio, cancelSync, timer }
 
     // Circle: "Play sentence" … ; pill: "Hear model, play" … — the accessible
     // name always contains the visible label (WCAG 2.5.3 Label in Name).
     function setState(btn, s) {
       btn.dataset.state = s;
       const label = btn.dataset.label;
-      btn.setAttribute('aria-label', label ? label + ', ' + VERB[s].toLowerCase() : VERB[s] + ' ' + btn.dataset.noun);
+      btn.setAttribute('aria-label', label ? label + ', ' + VERB[s].toLowerCase()
+        : s === 'error' ? 'Audio did not load. Retry ' + btn.dataset.noun : VERB[s] + ' ' + btn.dataset.noun);
+      if (s === 'error') btn.title = 'Audio did not load. Tap to try again.'; else btn.removeAttribute('title');
     }
     function reset() {
       const a = active; active = null;
       if (!a) return;
+      clearTimeout(a.timer);
       if (a.cancelSync) a.cancelSync();
       setState(a.btn, 'idle');
       const o = a.btn._kwOpts; if (o && o.onIdle) o.onIdle();
+    }
+    // The recording could not be played: stop everything, offer Retry.
+    function fail(run) {
+      if (active !== run) return;
+      if (run.audio) { try { run.audio.pause(); } catch (_) {} }
+      reset();
+      try { Audio.stop(); } catch (_) {}
+      setState(run.btn, 'error');
+    }
+    function watchdog(run) {
+      clearTimeout(run.timer);
+      run.timer = setTimeout(function () { fail(run); }, LOAD_TIMEOUT_MS);
     }
     if (enabled && window.KW_onAudioEvent) {
       window.KW_onAudioEvent(function (ev) {
         const run = active;
         if (!ev || !run) return;
-        if (ev.type === 'play-start' && ev.source === 'browser-tts' && !run.audio) { setState(run.btn, 'speaking'); return; }
+        if (ev.type === 'play-start' && ev.source === 'browser-tts' && !run.audio) { clearTimeout(run.timer); setState(run.btn, 'speaking'); return; }
+        if (ev.type === 'all-failed') { fail(run); return; }   // nothing could play: Retry, not an endless spinner
         if (ev.type === 'stop' || (ev.type === 'request' && !ownRequest)) {
           if (run.audio) { try { run.audio.pause(); } catch (_) {} }   // never left playing under another source
           reset();
@@ -476,18 +500,28 @@
       // browser-TTS path does not stop an <audio> that is still playing.
       try { Audio.stop(); } catch (_) {}
       const opts = btn._kwOpts || {};
-      const run = active = { btn: btn, text: text, audio: null, cancelSync: null };
+      const run = active = { btn: btn, text: text, audio: null, cancelSync: null, timer: 0 };
       setState(btn, 'loading');
+      // recordedOnly: a sentence that HAS a recording plays only that recording;
+      // if it fails the button offers Retry instead of robotic browser speech.
+      const recorded = !!(opts.recordedOnly && window.audioUrl && window.audioUrl(text));
+      if (recorded) watchdog(run);
       ownRequest = true;   // the engine emits `request` synchronously inside speak()
       try {
         Audio.speak(text, opts.rate || 1, function () { if (active === run) reset(); },
-          { onAudio: function (a) {
+          { recordedOnly: recorded, onError: function () { fail(run); },
+            onAudio: function (a) {
             if (active !== run) return;
             run.audio = a;
             if (opts.sync) run.cancelSync = opts.sync(a);    // the caller's own word sync (Reading)
             if (opts.onAudio) opts.onAudio(a);             // e.g. a seek bar following this <audio>
+            if (recorded) {
+              // A clip that stalls mid-play (network gone) gets the same timeout.
+              a.addEventListener('waiting', function () { if (active === run) watchdog(run); });
+              a.addEventListener('playing', function () { if (active === run) clearTimeout(run.timer); });
+            }
             // ❚❚ only once sound can flow: a cold MP3 still downloading stays "loading".
-            if (a.readyState >= 3) { setState(btn, 'playing'); return; }
+            if (a.readyState >= 3) { clearTimeout(run.timer); setState(btn, 'playing'); return; }
             a.addEventListener('playing', function () { if (active === run && btn.dataset.state === 'loading') setState(btn, 'playing'); }, { once: true });
           } });
       } finally { ownRequest = false; }
@@ -516,7 +550,7 @@
       const btn = el('button', { class: 'kw-sb' + (opts.label ? ' kw-sb-wide' : ''), type: 'button', lang: 'en', html: GLYPH });
       if (opts.label) { btn.appendChild(el('span', { class: 'kw-sb-label', 'aria-hidden': 'true' }, opts.label)); btn.dataset.label = opts.label; }
       btn.dataset.noun = opts.noun || 'sentence';
-      btn._kwOpts = { rate: opts.rate, sync: opts.sync, onAudio: opts.onAudio, onIdle: opts.onIdle };
+      btn._kwOpts = { rate: opts.rate, sync: opts.sync, onAudio: opts.onAudio, onIdle: opts.onIdle, recordedOnly: !!opts.recordedOnly };
       setState(btn, 'idle');
       btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(btn, text); });
       return btn;
@@ -1746,6 +1780,11 @@
   const VOCAB_IMG_PREF = 'kw_vocab_images';
   let vocabImages = true;
   try { vocabImages = localStorage.getItem(VOCAB_IMG_PREF) !== 'off'; } catch (e) {}
+  // Example-sentence translations (English + Hindi): hidden by default so the
+  // learner reads the German first; the toolbar toggle shows them on every card.
+  const VOCAB_TRANS_PREF = 'kw_vocab_translations';
+  let vocabTrans = false, vocabTransSeq = 0;
+  try { vocabTrans = localStorage.getItem(VOCAB_TRANS_PREF) === 'on'; } catch (e) {}
   // Paid illustrations come from the access Worker (/api/media/vocab-img/…),
   // which re-checks the learner's level for every file. One HEAD probe per
   // page decides whether gated figures are built at all, BEFORE the grid is
@@ -1806,6 +1845,22 @@
       toolbar.appendChild(imgToggle);
     }
     const grid = el('div', { class: 'vocab-grid', id: 'vocab-grid' });
+    if (C.vocab.some(w => (w.ex || '').trim() && ((w.exEn || '').trim() || (w.exHi || '').trim()))) {
+      const trToggle = el('button', { class: 'filter-chip vocab-trans-all', type: 'button', 'aria-pressed': String(vocabTrans), 'aria-controls': 'vocab-grid' },
+        'Translations', el('span', { class: 'vocab-img-state', 'aria-hidden': 'true' }, vocabTrans ? 'On' : 'Off'));
+      trToggle.addEventListener('click', () => {
+        vocabTrans = !vocabTrans;
+        try { localStorage.setItem(VOCAB_TRANS_PREF, vocabTrans ? 'on' : 'off'); } catch (e) {}
+        trToggle.setAttribute('aria-pressed', String(vocabTrans));
+        trToggle.querySelector('.vocab-img-state').textContent = vocabTrans ? 'On' : 'Off';
+        // every card follows; no re-render, so a sentence that is playing keeps playing
+        grid.querySelectorAll('.vword-trans-toggle').forEach(b => {
+          const t = document.getElementById(b.getAttribute('aria-controls'));
+          if (t && t.hidden === vocabTrans) b.click();
+        });
+      });
+      toolbar.insertBefore(trToggle, imgToggle || null);
+    }
     const more = el('div', { class: 'vocab-more', id: 'vocab-more', hidden: true });
     wrap.append(toolbar, grid, more);
     // Images off = not even the probe is sent.
@@ -1957,10 +2012,34 @@
         }
         if (vocabImages && fig && w.img && w.img.hl) highlightExample(box, w.img.hl);
         else if (vocabImages && fig && w.vis && w.vis.kind === 'grammar' && (w.ex || '').trim() === String(w.vis.de || '').trim()) highlightExample(box, w.vis.hl);
+        const trEn = String(w.exEn || '').trim(), trHi = String(w.exHi || '').trim();
+        const hasTr = !!((w.ex || '').trim() && (trEn || trHi));
+        let body = box;
+        if ((VOCAB_EXAMPLE_AUDIO && (w.ex || '').trim()) || hasTr) {
+          // The German sentence keeps its own span, so the translation below it
+          // (and the audio button's row layout) never mixes into its text.
+          body = el('span', {});
+          const de = el('span', { class: 'vword-ex-de' }); de.append(...box.childNodes);
+          body.append(de); box.append(body);
+        }
         if (VOCAB_EXAMPLE_AUDIO && (w.ex || '').trim()) {
           // Every chapter: the example sentence gets the sentence audio control.
-          const body = el('span', {}); body.append(...box.childNodes); box.append(body);
-          SentencePlay.row(box, SentencePlay.button(w.ex.trim()), body);
+          // recordedOnly: these sentences are all recorded — a failed clip
+          // offers Retry, never browser speech.
+          SentencePlay.row(box, SentencePlay.button(w.ex.trim(), { recordedOnly: true }), body);
+        }
+        if (hasTr) {
+          // Translation stays hidden until asked for (per card, or every card
+          // via the toolbar's Translations toggle).
+          const trId = 'vt-' + (++vocabTransSeq);
+          const tr = el('span', { class: 'vword-trans', id: trId, lang: 'en' });
+          if (trEn) tr.append(el('span', { class: 'vt-en' }, trEn));
+          if (trHi) tr.append(el('span', { class: 'vt-hi', lang: 'hi-Latn' }, trHi));
+          const tb = el('button', { class: 'vword-trans-toggle', type: 'button', lang: 'en', 'aria-controls': trId });
+          const sync = (on) => { tr.hidden = !on; tb.setAttribute('aria-expanded', String(on)); tb.textContent = on ? 'Hide translation' : 'Show translation'; };
+          sync(vocabTrans);
+          tb.addEventListener('click', (e) => { e.stopPropagation(); sync(tr.hidden); });
+          body.append(tb, tr);
         }
         return box;
       })(),

@@ -1028,6 +1028,23 @@ function wordFormUrl(text) {
     emit('request', { text: key });
     var notify = function (s) { if (typeof opts.onState === 'function') opts.onState(s); };
 
+    // recordedOnly: the caller (a sentence button) wants THIS sentence's
+    // recording or nothing. A failed clip resolves 'recorded-error' so the
+    // caller can offer Retry; it never falls through to cache, hosted TTS or
+    // browser speech. Without a recording the normal chain below applies.
+    if (opts.recordedOnly) {
+      var rUrl = audioUrl(text);
+      if (rUrl) {
+        notify('playing');
+        return playUrl(rUrl, Object.assign({ _src: 'manifest' }, opts)).then(function (ok) {
+          if (ok) return 'manifest';
+          notify('error');
+          emit('recorded-failed', { text: key, url: rUrl });
+          return 'recorded-error';
+        });
+      }
+    }
+
     // 0. Exact authored conjugation-form audio.
     //    This must win over vocabulary lemma audio and generic TTS.
     var conjSync = conjugationUrl(text);

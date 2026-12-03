@@ -704,6 +704,10 @@ img { max-width: 100%; display: block; }
 .vword-vis.vword-vis--grammar, .vword-vis.vword-vis--grammar [lang="de"] { hyphens: manual; -webkit-hyphens: manual; }
 .vword-vis--grammar { font-family: var(--font-german); font-weight: 500; font-size: 20px; line-height: 1.45; color: var(--ink-primary); font-style: italic; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
 .vword-vis--focus { font-size: 36px; }
+/* A long compound (e.g. "Migrationshintergrunds") must stay inside the card: flex items
+   default to min-width:auto, so without this it overflowed the page at ~740–770px. */
+.vword-vis--grammar > * { max-width: 100%; min-width: 0; }
+.vword-vis--focus { overflow-wrap: anywhere; }
 .vword-vis--grammar mark, .vword-ex mark.vword-hl { background: transparent; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .vword-ex mark.vword-hl { color: inherit; }
 .vword-hl.r-focus { color: var(--ink-primary); }   /* neutral emphasis: grammar colours carry grammar meaning only */

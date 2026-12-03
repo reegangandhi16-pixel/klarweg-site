@@ -2326,6 +2326,51 @@
       "voice": "de-DE-Neural2-F",
       "speakingRate": 1,
       "file": "audio/reading/C2_001_V004.mp3"
+    },
+    "Der Roman beginnt im historischen Präsens, um Spannung zu erzeugen.": {
+      "id": "C1_001_V001",
+      "kind": "vocab-example",
+      "level": "C1",
+      "chapter": "c1-01-tempusgebrauch-stilistische-tempuswahl",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 1,
+      "file": "audio/reading/C1_001_V001.mp3"
+    },
+    "Die Tempuswahl beeinflusst den Ton des gesamten Textes.": {
+      "id": "C1_001_V002",
+      "kind": "vocab-example",
+      "level": "C1",
+      "chapter": "c1-01-tempusgebrauch-stilistische-tempuswahl",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 1,
+      "file": "audio/reading/C1_001_V002.mp3"
+    },
+    "Die Zeitschichtung im Roman verwirrt manche Leser zunächst.": {
+      "id": "C1_001_V003",
+      "kind": "vocab-example",
+      "level": "C1",
+      "chapter": "c1-01-tempusgebrauch-stilistische-tempuswahl",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 1,
+      "file": "audio/reading/C1_001_V003.mp3"
+    },
+    "Die Vermutung wird im Futur II ausgedrückt.": {
+      "id": "C1_001_V004",
+      "kind": "vocab-example",
+      "level": "C1",
+      "chapter": "c1-01-tempusgebrauch-stilistische-tempuswahl",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 1,
+      "file": "audio/reading/C1_001_V004.mp3"
+    },
+    "In der Schlussfolgerung formulieren die Autoren Vermutungen im Futur I.": {
+      "id": "C1_001_V005",
+      "kind": "vocab-example",
+      "level": "C1",
+      "chapter": "c1-01-tempusgebrauch-stilistische-tempuswahl",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 1,
+      "file": "audio/reading/C1_001_V005.mp3"
     }
   },
   "vocabExampleNote": "Vocabulary example sentences (vocab[].ex) of every level, 2026-12-03: de-DE-Neural2-F at speakingRateByLevel (voice-policy vocabulary-example.ifAControlIsAdded). Files live under reading/ so the access Worker lesson rule (media.js) serves them per chapter; alsoChapters = other chapters of the same level that use the same sentence. A sentence already keyed for another level gets its own clip under a canonically equal key.",

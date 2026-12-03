@@ -1,0 +1,142 @@
+.course-guide-hero {
+  background: #f4f7f3;
+}
+.course-guide-hero .container,
+.course-guide {
+  max-width: 1100px;
+}
+.course-guide-hero h1 {
+  max-width: 20ch;
+}
+.course-guide-hero .lede {
+  max-width: 65ch;
+}
+.course-guide-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.25rem;
+  color: #43544a;
+  font-size: .875rem;
+}
+.course-guide {
+  padding-block: clamp(2rem, 5vw, 5rem);
+}
+.course-guide section + section {
+  margin-top: clamp(2.25rem, 6vw, 5rem);
+}
+.course-guide h2 {
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  margin-bottom: 1rem;
+}
+.course-guide h3 {
+  font-size: 1.25rem;
+  margin-bottom: .5rem;
+}
+.course-guide p {
+  max-width: 75ch;
+  line-height: 1.65;
+}
+.course-guide p + p {
+  margin-top: .7rem;
+}
+.course-guide a:not(.btn),
+.course-guide-breadcrumb a {
+  color: #245642;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.course-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.course-guide-card,
+.course-guide-callout {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #d7e2d9;
+  border-radius: 1rem;
+}
+.course-guide-card a {
+  display: inline-block;
+  margin-top: .75rem;
+  font-weight: 600;
+}
+.course-guide-list {
+  max-width: 78ch;
+  padding-inline-start: 1.5rem;
+  line-height: 1.65;
+}
+.course-guide-list li {
+  padding-inline-start: .25rem;
+  margin-bottom: .75rem;
+}
+.course-guide-callout {
+  background: #f4f7f3;
+}
+.course-guide-callout .hero-ctas {
+  margin-top: 1.25rem;
+}
+.course-guide details {
+  padding: .85rem 0;
+  border-bottom: 1px solid #d7e2d9;
+}
+.course-guide details p {
+  margin-top: .5rem;
+}
+.course-guide summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+@media (max-width: 640px) {
+  .course-guide-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .course-guide .hero-ctas a,
+  .course-guide-hero .hero-ctas a {
+    white-space: normal;
+  }
+}
+
+.keyword-guide {
+  max-width: 780px;
+}
+.keyword-guide-toc {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  padding: 1.25rem;
+  border: 1px solid #d7e2d9;
+  border-radius: .75rem;
+}
+.keyword-guide-toc h2 {
+  margin-bottom: .5rem;
+  font-size: 1.125rem;
+}
+.keyword-guide-toc ul,
+#keyword-course-guides ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+.keyword-guide-toc li + li,
+#keyword-course-guides li + li {
+  margin-top: .4rem;
+}
+.keyword-guide section {
+  scroll-margin-top: 6rem;
+}
+.keyword-guide section + section {
+  margin-top: 2.5rem;
+}
+#keyword-course-guides details {
+  max-width: 760px;
+  margin-top: .75rem;
+  padding: .8rem 1rem;
+  border: 1px solid #d7e2d9;
+  border-radius: .75rem;
+}
+#keyword-course-guides summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+#keyword-course-guides ul {
+  margin-top: .6rem;
+}

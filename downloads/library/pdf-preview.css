@@ -110,3 +110,34 @@
   margin: 1rem 0 0;
   font-size: .875rem;
 }
+
+/* Course offer on PDF pages (scripts/build-pdf-study-guides.mjs) */
+.pdf-offer {
+  margin: 24px 0 36px;
+  padding: 24px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  background: var(--warm, #FFF8EC);
+}
+.pdf-offer-eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+.pdf-offer h2 { margin: 0 0 12px; padding: 0; border: 0; font-size: 1.375rem; line-height: 1.35; }
+.pdf-offer .btn-primary { color: #fff; text-decoration: none; }
+.pdf-offer ul { margin: 0 0 12px; padding-left: 1.2em; }
+.pdf-offer li { margin: 4px 0; }
+.pdf-offer-price { margin: 0 0 16px; }
+.pdf-offer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.pdf-offer-actions .btn { min-height: 44px; }
+.pdf-offer-link { display: inline-flex; align-items: center; min-height: 44px; }
+.pdf-offer-next {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--coral, #E55A3F);
+  background: var(--elevated, #F4F3EE);
+}

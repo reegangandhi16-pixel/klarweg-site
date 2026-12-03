@@ -1570,8 +1570,764 @@
         "a1-10-artikel",
         "a1-13-adjektive"
       ]
+    },
+    "Annas Buch — das ist der Genitiv.": {
+      "id": "A2_001_V001",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V001.mp3"
+    },
+    "Das ist Max’ Handy.": {
+      "id": "A2_001_V002",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V002.mp3"
+    },
+    "Ich melde uns heute im Verein an.": {
+      "id": "A2_001_V003",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V003.mp3"
+    },
+    "Wir üben Deutsch im Verein.": {
+      "id": "A2_001_V004",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V004.mp3"
+    },
+    "Wir lernen gemeinsam im Kurs.": {
+      "id": "A2_001_V005",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V005.mp3"
+    },
+    "Bist du einverstanden?": {
+      "id": "A2_001_V006",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V006.mp3"
+    },
+    "Anitas Note in Biologie ist sehr gut.": {
+      "id": "A2_001_V007",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V007.mp3"
+    },
+    "Rohans Schwester macht eine Ausbildung.": {
+      "id": "A2_001_V008",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V008.mp3"
+    },
+    "Ihre Ausbildung ist in Biologie.": {
+      "id": "A2_001_V009",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V009.mp3"
+    },
+    "Mein Zertifikat ist ganz neu.": {
+      "id": "A2_001_V010",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V010.mp3"
+    },
+    "Wir treffen uns spätestens um fünf.": {
+      "id": "A2_001_V011",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V011.mp3"
+    },
+    "Onkel Raj renoviert Omas Haus.": {
+      "id": "A2_001_V012",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V012.mp3"
+    },
+    "Oma hat die Grippe.": {
+      "id": "A2_001_V013",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V013.mp3"
+    },
+    "Rohans Onkel ist geschieden.": {
+      "id": "A2_001_V014",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V014.mp3"
+    },
+    "Oma kann nicht putzen, dafür hilft die ganze Familie.": {
+      "id": "A2_001_V015",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V015.mp3"
+    },
+    "Am folgenden Tag kommt der Arzt.": {
+      "id": "A2_001_V016",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V016.mp3"
+    },
+    "Der Kaffee im Verein ist bitter.": {
+      "id": "A2_001_V017",
+      "kind": "vocab-example",
+      "level": "A2",
+      "chapter": "a2-1-genitiv",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.85,
+      "file": "audio/reading/A2_001_V017.mp3"
+    },
+    "Es war ein tolles Erlebnis, in Deutschland zu leben.": {
+      "id": "B1_001_V001",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V001.mp3"
+    },
+    "Ich hoffe, mehr über die Kultur zu erfahren.": {
+      "id": "B1_001_V002",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V002.mp3"
+    },
+    "Es ist angenehm, im Freien zu sitzen.": {
+      "id": "B1_001_V003",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V003.mp3"
+    },
+    "Ich habe vor, beim Fest dabei zu sein.": {
+      "id": "B1_001_V004",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V004.mp3"
+    },
+    "Es ist Zeit, mit der Urlaubsplanung anzufangen.": {
+      "id": "B1_001_V005",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V005.mp3"
+    },
+    "Es ist schön, drüben am Meer zu wohnen.": {
+      "id": "B1_001_V006",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V006.mp3"
+    },
+    "Es ist entspannend, am Strand zu liegen.": {
+      "id": "B1_001_V007",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V007.mp3"
+    },
+    "Ich habe Lust, den ganzen Tag zu faulenzen.": {
+      "id": "B1_001_V008",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V008.mp3"
+    },
+    "Es muss herrlich sein, dort zu zelten.": {
+      "id": "B1_001_V009",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V009.mp3"
+    },
+    "Wir planen, im Freien zu übernachten.": {
+      "id": "B1_001_V010",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V010.mp3"
+    },
+    "Meinetwegen brauchst du nicht früh aufzustehen.": {
+      "id": "B1_001_V011",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V011.mp3"
+    },
+    "Es ist wichtig, sich im Urlaub zu erholen.": {
+      "id": "B1_001_V012",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V012.mp3"
+    },
+    "Sorry, ich vergesse immer, rechtzeitig anzurufen.": {
+      "id": "B1_001_V013",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V013.mp3"
+    },
+    "Wieso hast du aufgehört, Deutsch zu lernen?": {
+      "id": "B1_001_V014",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V014.mp3"
+    },
+    "Wir haben vor, an der Küste zu zelten.": {
+      "id": "B1_001_V015",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V015.mp3"
+    },
+    "Ich versuche, pünktlich zu kommen.": {
+      "id": "B1_001_V016",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V016.mp3"
+    },
+    "Vergiss nicht, Insektenschutz mitzubringen.": {
+      "id": "B1_001_V017",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V017.mp3"
+    },
+    "Es ist sinnvoll, ein Netz gegen Insekten mitzunehmen.": {
+      "id": "B1_001_V018",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V018.mp3"
+    },
+    "Ich verspreche, dir im Chat zu schreiben.": {
+      "id": "B1_001_V019",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V019.mp3"
+    },
+    "Es ist ein Genuss, am Meer zu sitzen.": {
+      "id": "B1_001_V020",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V020.mp3"
+    },
+    "Es ist schön, abends den Himmel zu beobachten.": {
+      "id": "B1_001_V021",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V021.mp3"
+    },
+    "Wir versuchen, einen Kompromiss zu finden.": {
+      "id": "B1_001_V022",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V022.mp3"
+    },
+    "Pass auf, keine giftigen Pilze zu sammeln.": {
+      "id": "B1_001_V023",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V023.mp3"
+    },
+    "Es ist angenehm, im Sand zu liegen.": {
+      "id": "B1_001_V024",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V024.mp3"
+    },
+    "Es ist wichtig, Schutz vor der Sonne zu haben.": {
+      "id": "B1_001_V025",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V025.mp3"
+    },
+    "Ich habe vor, dir einen Urlaubsgruß zu schicken.": {
+      "id": "B1_001_V026",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V026.mp3"
+    },
+    "Es lohnt sich, die Aussicht zu genießen.": {
+      "id": "B1_001_V027",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V027.mp3"
+    },
+    "Wir haben entschieden, an der Küste zu bleiben.": {
+      "id": "B1_001_V028",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V028.mp3"
+    },
+    "Ich habe gelernt, nur reife Trauben zu probieren.": {
+      "id": "B1_001_V029",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V029.mp3"
+    },
+    "Es ist wichtig, giftige Pilze zu erkennen.": {
+      "id": "B1_001_V030",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V030.mp3"
+    },
+    "Es ist leicht, reife von unreifen Trauben zu unterscheiden.": {
+      "id": "B1_001_V031",
+      "kind": "vocab-example",
+      "level": "B1",
+      "chapter": "b1-1-infinitiv-mit-zu",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B1_001_V031.mp3"
+    },
+    "Chancengleichheit ist wichtig für die Gesellschaft.": {
+      "id": "B2_001_V001",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V001.mp3"
+    },
+    "Führt das nicht manchmal zu einer atypischen Karriere?": {
+      "id": "B2_001_V002",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V002.mp3"
+    },
+    "Jedoch musste er zunächst eine Arbeitserlaubnis beantragen.": {
+      "id": "B2_001_V003",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V003.mp3"
+    },
+    "Das macht die Sache einfacher.": {
+      "id": "B2_001_V004",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V004.mp3"
+    },
+    "Das Migrationsdrama wird in den Medien oft ausgenutzt.": {
+      "id": "B2_001_V005",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V005.mp3"
+    },
+    "Er musste wegen seines Migrationshintergrunds eine Arbeitserlaubnis beantragen.": {
+      "id": "B2_001_V006",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V006.mp3"
+    },
+    "Ist die Diskriminierung mittlerweile zurückgegangen?": {
+      "id": "B2_001_V007",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V007.mp3"
+    },
+    "Sämtliche Studien sollen eine positive Entwicklung zeigen.": {
+      "id": "B2_001_V008",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V008.mp3"
+    },
+    "Wir sollten das auf unserer Seite einfügen.": {
+      "id": "B2_001_V009",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V009.mp3"
+    },
+    "Er stellte eine wichtige Frage.": {
+      "id": "B2_001_V010",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V010.mp3"
+    },
+    "Die Stelle setzt Auslandserfahrung voraus.": {
+      "id": "B2_001_V011",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V011.mp3"
+    },
+    "Seine Abstammung spielt keine Rolle.": {
+      "id": "B2_001_V012",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V012.mp3"
+    },
+    "Wir sollten dem Bericht eine Bekanntmachung anfügen.": {
+      "id": "B2_001_V013",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V013.mp3"
+    },
+    "Ich habe mir seine Geschichte angehört.": {
+      "id": "B2_001_V014",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V014.mp3"
+    },
+    "Man kann annehmen, dass es besser wird.": {
+      "id": "B2_001_V015",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V015.mp3"
+    },
+    "Er musste eine Arbeitserlaubnis beantragen.": {
+      "id": "B2_001_V016",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V016.mp3"
+    },
+    "Das führt zu einer atypischen Karriere.": {
+      "id": "B2_001_V017",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V017.mp3"
+    },
+    "Welche Auffassung vertrittst du dazu?": {
+      "id": "B2_001_V018",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V018.mp3"
+    },
+    "Das Missverständnis wurde schnell aufgelöst.": {
+      "id": "B2_001_V019",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V019.mp3"
+    },
+    "Auslandserfahrung ist heutzutage sehr begehrt.": {
+      "id": "B2_001_V020",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V020.mp3"
+    },
+    "Mein Freund ist letztes Jahr ausgewandert.": {
+      "id": "B2_001_V022",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V022.mp3"
+    },
+    "Man muss bedenken, dass Auslandserfahrung begehrt ist.": {
+      "id": "B2_001_V023",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V023.mp3"
+    },
+    "Wir sollten Bekanntmachungen über seinen Erfolg anfügen.": {
+      "id": "B2_001_V025",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V025.mp3"
+    },
+    "Er hat schon viele Länder bereist.": {
+      "id": "B2_001_V026",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V026.mp3"
+    },
+    "Hat er das jemals bereut?": {
+      "id": "B2_001_V027",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V027.mp3"
+    },
+    "Das betrifft uns alle .": {
+      "id": "B2_001_V028",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V028.mp3"
+    },
+    "Er wird ein Studium der Betriebswirtschaft abschließen.": {
+      "id": "B2_001_V029",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V029.mp3"
+    },
+    "Ist die Diskriminierung am Arbeitsmarkt zurückgegangen?": {
+      "id": "B2_001_V030",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V030.mp3"
+    },
+    "Er ging auf ihre Argumente ein.": {
+      "id": "B2_001_V031",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V031.mp3"
+    },
+    "Ich bin mit ihm einig, dass sich jeder einleben kann.": {
+      "id": "B2_001_V032",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V032.mp3"
+    },
+    "Jeder kann sich schnell einleben, wenn er offen bleibt.": {
+      "id": "B2_001_V033",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V033.mp3"
+    },
+    "Die Einrichtung hilft bei der Integration.": {
+      "id": "B2_001_V034",
+      "kind": "vocab-example",
+      "level": "B2",
+      "chapter": "b2-01-erweiterte-satzklammer",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 0.95,
+      "file": "audio/reading/B2_001_V034.mp3"
+    },
+    "Er wird schon angekommen sein — das ist eine Vermutung, keine Tatsache.": {
+      "id": "C2_001_V001",
+      "kind": "vocab-example",
+      "level": "C2",
+      "chapter": "c2-01-zeitformen-der-verben",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 1,
+      "file": "audio/reading/C2_001_V001.mp3"
+    },
+    "Die Zeit ändert sich nicht, nur die Perspektive.": {
+      "id": "C2_001_V002",
+      "kind": "vocab-example",
+      "level": "C2",
+      "chapter": "c2-01-zeitformen-der-verben",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 1,
+      "file": "audio/reading/C2_001_V002.mp3"
+    },
+    "Die Erzählung wechselt zwischen Präsens und Präteritum.": {
+      "id": "C2_001_V003",
+      "kind": "vocab-example",
+      "level": "C2",
+      "chapter": "c2-01-zeitformen-der-verben",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 1,
+      "file": "audio/reading/C2_001_V003.mp3"
+    },
+    "Das Präsens macht die historische Erzählung lebendiger.": {
+      "id": "C2_001_V004",
+      "kind": "vocab-example",
+      "level": "C2",
+      "chapter": "c2-01-zeitformen-der-verben",
+      "voice": "de-DE-Neural2-F",
+      "speakingRate": 1,
+      "file": "audio/reading/C2_001_V004.mp3"
     }
   },
-  "vocabExampleNote": "A1 vocabulary example sentences (vocab[].ex), 2026-12-03: de-DE-Neural2-F at the A1 rate 0.85 (voice-policy vocabulary-example.ifAControlIsAdded). Files live under reading/ so the access Worker lesson rule (media.js) serves them per chapter; alsoChapters = other chapters that use the same sentence.",
+  "vocabExampleNote": "Vocabulary example sentences (vocab[].ex) of every level, 2026-12-03: de-DE-Neural2-F at speakingRateByLevel (voice-policy vocabulary-example.ifAControlIsAdded). Files live under reading/ so the access Worker lesson rule (media.js) serves them per chapter; alsoChapters = other chapters of the same level that use the same sentence. A sentence already keyed for another level gets its own clip under a canonically equal key.",
   "publicSubset": "Free Chapter 1, homepage and legacy entries only. Paid chapter lines are delivered with each chapter by the Access Worker (scripts/chapter-lock.mjs)."
 }

@@ -361,3 +361,61 @@
     break-inside: avoid;
   }
 }
+
+.keyword-guide-sidebar {
+  display: grid;
+  gap: 18px;
+}
+.guide-course-card {
+  background: linear-gradient(150deg, #fff, #f1f8f3);
+  border-color: #cfe6d6;
+}
+.guide-course-label {
+  display: block;
+  margin-bottom: .35rem;
+  color: #164a3a;
+  font-size: .875rem;
+  font-weight: 750;
+}
+.guide-course-card h2 {
+  margin: 0 0 .5rem;
+  color: #0f172a;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.guide-course-price {
+  color: #52617a;
+  font-size: .9375rem;
+  line-height: 1.55;
+  margin: .5rem 0 0;
+}
+.guide-course-price strong {
+  color: #0f172a;
+  font-weight: 750;
+}
+.guide-course-price strong:first-child {
+  font-size: 1.25rem;
+}
+.guide-course-card .guide-course-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: .65rem .9rem;
+  text-align: center;
+  color: #0f172a;
+  white-space: normal;
+  line-height: 1.35;
+}
+.guide-course-links {
+  display: grid;
+  margin: 8px 0 0;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.guide-course-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}

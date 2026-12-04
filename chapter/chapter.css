@@ -818,22 +818,20 @@ img { max-width: 100%; display: block; }
 .grammar-text + .grammar-text { margin-top: 12px; }
 
 /* Explanation callouts — the Hinglish card and the Overview "one idea" card
-   (visual-system §3.8): light brand-teal tint, teal hairline, a 3px teal
-   accent bar and a soft static shadow. The bar is an inset shadow, so box
-   geometry and text position are the same as a plain bordered box. No
-   grammar colors in decoration, no motion. */
+   (visual-system §3.8): light brand-teal tint, teal hairline and a soft
+   static shadow. */
 .hinglish-card {
   margin: 18px 0 4px;
   background: color-mix(in srgb, var(--accent) 7%, var(--bg-surface));
   border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--bg-surface));
   border-radius: var(--r-md);
   padding: 16px 18px;
-  box-shadow: inset 3px 0 0 var(--accent), 0 4px 18px rgba(31, 78, 74, 0.08);
+  box-shadow: 0 4px 18px rgba(31, 78, 74, 0.08);
 }
 .card.one-idea-card {
   background: color-mix(in srgb, var(--accent) 7%, var(--bg-surface));
   border-color: color-mix(in srgb, var(--accent) 24%, var(--bg-surface));
-  box-shadow: inset 3px 0 0 var(--accent), 0 4px 18px rgba(31, 78, 74, 0.08);
+  box-shadow: 0 4px 18px rgba(31, 78, 74, 0.08);
 }
 .one-idea-card > .eyebrow { color: var(--accent); }
 .hinglish-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -855,7 +853,7 @@ img { max-width: 100%; display: block; }
    Data-driven from CHAPTER.grammar[]; no grammar colours used in decoration. */
 .gr-label { font-family: var(--font-ui); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-tertiary); }
 .gr-what { font-size: 16px; line-height: 1.6; color: var(--ink-primary); margin-bottom: 16px; }
-.gr-rule { margin: 16px 0; padding: 16px 18px; border-radius: var(--r-md); background: var(--accent-tint); border-left: 3px solid var(--accent); }
+.gr-rule { margin: 16px 0; padding: 16px 18px; border-radius: var(--r-md); background: var(--accent-tint); }
 .gr-rule .gr-label { color: var(--accent-deep); margin-bottom: 8px; }
 .gr-rule-text { font-family: var(--font-ui); font-size: 15.5px; font-weight: 600; line-height: 1.55; color: var(--ink-primary); }
 .gr-rule-text .de { font-family: var(--font-german); font-style: italic; font-weight: 500; }
@@ -1580,7 +1578,7 @@ img { max-width: 100%; display: block; }
 .kw-ai-lang { display: inline-flex; border: 1px solid var(--hairline); border-radius: var(--r-full); overflow: hidden; margin-left: auto; }
 .kw-ai-lang-opt { font-family: var(--font-ui); font-size: 12px; padding: 0 12px; min-height: 44px; color: var(--ink-secondary); background: transparent; border: 0; cursor: pointer; }
 .kw-ai-lang-opt.is-active { background: var(--bg-elevated); color: var(--ink-primary); font-weight: 600; }
-.kw-ai-out { margin-top: 12px; padding: 16px 18px; background: var(--bg-surface); border: 1px solid var(--hairline); border-left: 3px solid var(--accent); border-radius: var(--r-md); font-size: 14.5px; line-height: 1.6; color: var(--ink-secondary); overflow-wrap: anywhere; }
+.kw-ai-out { margin-top: 12px; padding: 16px 18px; background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: var(--r-md); font-size: 14.5px; line-height: 1.6; color: var(--ink-secondary); overflow-wrap: anywhere; }
 .kw-ai-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 8px; }
 .kw-ai-mark { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .kw-ai-sub { font-size: 13px; color: var(--ink-tertiary); }

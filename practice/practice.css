@@ -22,7 +22,7 @@ h3{font-size:17px;margin:0 0 10px}
 .stack{min-width:0;display:grid;gap:23px}
 .panel{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:20px;background:#fff;padding:clamp(20px,3vw,30px)}
 .panel p:last-child{margin-bottom:0}
-.mistake{border-left:4px solid var(--green);background:#f1f8f3;padding:12px 18px;border-radius:0 10px 10px 0}
+.mistake{background:#f1f8f3;padding:12px 18px;border-radius:10px}
 .model{border-top:1px solid #eaf0ee;padding:14px 0}
 .model:first-of-type{border-top:0}
 .de{font-size:18px;font-weight:750;color:var(--forest);display:block}
@@ -71,7 +71,7 @@ details .answer{display:block!important}}
 .practice-group{margin-top:28px}.practice-group h3{font-size:20px;line-height:1.4}
 
 .hero .actions{margin-top:20px}
-.transfer-model{border-left:4px solid var(--green);background:#f1f8f3;padding:16px 20px;border-radius:0 12px 12px 0}
+.transfer-model{background:#f1f8f3;padding:16px 20px;border-radius:12px}
 .transfer-model [lang="de"]{font-size:18px;font-weight:650;color:var(--forest)}
 .cue{color:var(--muted)}
 

@@ -139,6 +139,5 @@
 .pdf-offer-next {
   margin: 16px 0 0;
   padding: 12px 16px;
-  border-left: 3px solid var(--cta-green, #1FA84B);
   background: var(--elevated, #F4F3EE);
 }

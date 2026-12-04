@@ -16,14 +16,14 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#E55A3F">
-<link rel="stylesheet" href="../course-guides.css">
+<meta name="theme-color" content="#f8faf9">
+<link rel="stylesheet" href="../course-guides.css?v=netzwerk">
 <meta property="og:title" content="German for Engineers: Specifications, Meetings and Handover — Klarweg">
 <meta property="og:description" content="Focus on the language that makes a requirement testable, explains a change and leaves a useful record for the next person.">
 <meta property="og:url" content="https://klarweg.co/german-for/engineers">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "German for Engineers: Specifications, Meetings and Handover", "description": "Focus on the language that makes a requirement testable, explains a change and leaves a useful record for the next person.", "inLanguage": "en", "mainEntityOfPage": "https://klarweg.co/german-for/engineers", "publisher": {"@type": "Organization", "name": "Klarweg", "url": "https://klarweg.co/"}, "author": {"@type": "Organization", "name": "Klarweg", "url": "https://klarweg.co/"}}</script>
 </head>
-<body>
+<body class="netzwerk-guide">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -68,20 +68,20 @@
 </div>
 
 
-<main id="main" tabindex="-1">
-  <section class="page-hero course-guide-hero">
-    <div class="container">
-      <nav class="course-guide-breadcrumb" aria-label="Breadcrumb"><a href="../resources#keyword-course-guides">German learning guides</a></nav>
-      <h1 class="display-xl">German for Engineers: Specifications, Meetings and Handover</h1>
+<main class="netzwerk-wrap" id="main" tabindex="-1">
+  <nav class="course-guide-breadcrumb" aria-label="Breadcrumb"><a href="../resources#keyword-course-guides">German learning guides</a></nav>
+  <section class="netzwerk-hero" aria-labelledby="page-title">
+    <h1 id="page-title">German for Engineers: Specifications, Meetings and Handover</h1>
+    <div class="netzwerk-intro">
+      <strong>Quick answer</strong>
       <p class="lede">Focus on the language that makes a requirement testable, explains a change and leaves a useful record for the next person.</p>
-      <div class="hero-ctas">
+    </div>
+    <div class="hero-ctas">
         <a class="btn btn-primary btn-cta-green" href="../courses">Explore A1–C2 courses</a>
         <a class="btn btn-secondary" href="../live-classes">See live class options</a>
       </div>
-    </div>
   </section>
-  <article class="container course-guide keyword-guide">
-    <nav class="keyword-guide-toc" aria-label="In this guide">
+    <nav class="netzwerk-panel netzwerk-toc" id="on-this-page" aria-label="In this guide">
       <h2>In this guide</h2>
       <ul>
         <li><a href="#section-1">Describe a requirement precisely</a></li>
@@ -93,31 +93,42 @@
         <li><a href="#section-7">Match your course to the conversations you expect</a></li>
       </ul>
     </nav>
-    <section id="section-1" aria-labelledby="heading-1"><h2 id="heading-1">Describe a requirement precisely</h2><p><i lang="de">Die Toleranz beträgt …</i> introduces a tolerance. Say and write the unit, expected range and conditions separately. Repeat decimal values back if they are being read out, especially when teams use different decimal conventions.</p></section>
-    <section id="section-2" aria-labelledby="heading-2"><h2 id="heading-2">Explain what changed and why</h2><p><i lang="de">Gegenüber der letzten Version wurde … geändert</i> identifies a difference from the previous version. In a design meeting, give the revision number and explain which downstream task is affected. This is often clearer than translating a long technical paragraph.</p></section>
-    <section id="section-3" aria-labelledby="heading-3"><h2 id="heading-3">Plan your language learning</h2><p>Collect terms from your discipline, then choose grammar that helps you describe requirements, uncertainty and cause. A teacher can help you give a short technical explanation and respond when a colleague challenges an assumption.</p></section>
-    <section id="section-4" aria-labelledby="heading-4">
+  <div class="netzwerk-columns">
+    <article class="keyword-guide netzwerk-stack">
+    <section class="netzwerk-panel" id="section-1" aria-labelledby="heading-1"><h2 id="heading-1">Describe a requirement precisely</h2><p><i lang="de">Die Toleranz beträgt …</i> introduces a tolerance. Say and write the unit, expected range and conditions separately. Repeat decimal values back if they are being read out, especially when teams use different decimal conventions.</p></section>
+    <section class="netzwerk-panel" id="section-2" aria-labelledby="heading-2"><h2 id="heading-2">Explain what changed and why</h2><p><i lang="de">Gegenüber der letzten Version wurde … geändert</i> identifies a difference from the previous version. In a design meeting, give the revision number and explain which downstream task is affected. This is often clearer than translating a long technical paragraph.</p></section>
+    <section class="netzwerk-panel" id="section-3" aria-labelledby="heading-3"><h2 id="heading-3">Plan your language learning</h2><p>Collect terms from your discipline, then choose grammar that helps you describe requirements, uncertainty and cause. A teacher can help you give a short technical explanation and respond when a colleague challenges an assumption.</p></section>
+    <section class="netzwerk-panel" id="section-4" aria-labelledby="heading-4">
       <h2 id="heading-4">What happens when a number travels through three people</h2>
       <p>A specification starts in writing, is read out in a meeting and gets copied into a work order. Each step can lose the unit or condition. Name the dimension, value and unit together. If a listener gave a slightly different figure back, stop and check the source before continuing. Phrases like <i lang="de">Meinen Sie Millimeter oder Zentimeter?</i> make an assumption visible and give the team a chance to fix it.</p>
     </section>
-    <section id="section-5" aria-labelledby="heading-5">
+    <section class="netzwerk-panel" id="section-5" aria-labelledby="heading-5">
       <h2 id="heading-5">Explain a change with the reference first</h2>
       <p>In a meeting, anchor the discussion to a drawing, version or requirement number. <i lang="de">Ich beziehe mich auf die Zeichnung in Version drei</i> helps if not everyone has the same file open. State what changed, then say what that means for a downstream process. For an unresolved point, name who will confirm it and when. These sentences use ordinary grammar in a highly specific context.</p>
     </section>
-    <section id="section-6" aria-labelledby="heading-6">
+    <section class="netzwerk-panel" id="section-6" aria-labelledby="heading-6">
       <h2 id="heading-6">Work with the language of uncertainty</h2>
       <p>A proposal, a measured result and a release decision are different kinds of statements. <i lang="de">Wir gehen derzeit davon aus, dass …</i> signals a current assumption. <i lang="de">Die Messung hat ergeben, dass …</i> introduces a measurement. When writing an update, separate the two and mark any condition that limits the result. This can be more important than finding the most specialised term available.</p>
     </section>
-    <section id="section-7" aria-labelledby="heading-7">
+    <section class="netzwerk-panel" id="section-7" aria-labelledby="heading-7">
       <h2 id="heading-7">Match your course to the conversations you expect</h2>
       <p>If you work largely with written documents, focus on revision wording, quantities and summaries first. If your role includes supplier calls, make room for changing schedules, asking clarifying questions and responding to objections. Bring a fictional example with no proprietary information to a teacher. Ask them to interrupt and query a detail as a colleague would. That can reveal a language gap an uninterrupted presentation would miss.</p>
       <p>For an issue still being investigated, say which tests are complete and which are planned. A brief summary with each in its own sentence helps the next team know what can safely be treated as a result.</p>
     </section>
-    <section class="course-guide-callout">
+    <section class="course-guide-callout netzwerk-panel">
       <h2>Where to go next</h2>
       <p><a href="../german-for-engineering-students">See German for engineering students</a></p>
     </section>
-  </article>
+    </article>
+    <aside class="netzwerk-sidebar" aria-labelledby="guide-course-title">
+      <section class="netzwerk-panel netzwerk-course">
+        <h2 id="guide-course-title">Choose your German level</h2>
+        <p>Find the right level from A1 to C2. Try the first chapter of any level for free.</p>
+        <a class="btn btn-primary btn-cta-green" href="../courses">Explore A1–C2 courses</a>
+      </section>
+      <a class="netzwerk-back" href="#on-this-page">Back to contents</a>
+    </aside>
+  </div>
 </main>
 <footer>
   <div class="container">

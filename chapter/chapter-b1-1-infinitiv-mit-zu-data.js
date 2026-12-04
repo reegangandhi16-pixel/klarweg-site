@@ -709,10 +709,207 @@ const CHAPTER = {
 
   // ---------- Writing prompt ----------
   writing: {
-    prompt: 'Write a short email to a friend (six to eight sentences) about your future plans — mention a study plan, a travel plan, and one goal for your career or a job application. Use at least five different zu + Infinitiv constructions (after a verb, after an adjective, after a noun, and inside a separable verb).',
-    starters: ['Ich habe vor, …', 'Ich hoffe, …', 'Es ist mir wichtig, …', 'Ich habe Lust, …', 'Vergiss nicht, … mitzubringen.'],
-    placeholder: 'Liebe Priya, ich habe vor, diesen Sommer nach Deutschland zu fahren …',
-    minWords: 40
+    tasks: [
+      {
+        id: 'w1',
+        kind: 'email',
+        title: 'E-mail to a friend about your plans',
+        mode: 'practice',
+        prompt: 'Write a short email to a friend (six to eight sentences) about your future plans — mention a study plan, a travel plan, and one goal for your career or a job application. Use at least five different zu + Infinitiv constructions (after a verb, after an adjective, after a noun, and inside a separable verb).',
+        situation: {
+          en: 'Your friend Priya lives in Berlin. She has asked what your plans for the next year are.',
+          hi: 'Aapki dost Priya Berlin mein rehti hai. Usne poocha hai ki agle saal ke liye aapke kya plans hain.'
+        },
+        promptHi: 'Ek dost ko chhoti email likho (6–8 sentences) apne future plans ke baare mein — ek study plan, ek travel plan, aur career ya job application ka ek goal. Kam se kam paanch alag zu + Infinitiv constructions use karo (verb ke baad, adjective ke baad, noun ke baad, aur separable verb ke andar).',
+        minWords: 40,
+        points: [
+          { en: 'A study plan', hi: 'Ek study plan' },
+          { en: 'A travel plan', hi: 'Ek travel plan' },
+          { en: 'A goal for your career or a job application', hi: 'Career ya job application ka ek goal' },
+          {
+            en: 'Five zu-infinitives: after a verb, an adjective, a noun, and inside a separable verb',
+            hi: 'Paanch zu-infinitives: verb ke baad, adjective ke baad, noun ke baad, aur separable verb ke andar'
+          },
+          { en: 'A friendly greeting and closing', hi: 'Dostana greeting aur closing' }
+        ],
+        starters: [
+          'Ich habe vor, …',
+          'Ich hoffe, …',
+          'Es ist mir wichtig, …',
+          'Ich habe Lust, …',
+          'Vergiss nicht, … mitzubringen.'
+        ],
+        redemittel: [
+          {
+            label: 'Pläne · plans (verb + zu)',
+            items: [
+              { de: 'Ich habe vor, … zu …', en: 'I intend to …', hi: 'Mera iraada hai …' },
+              { de: 'Ich plane, … zu …', en: 'I’m planning to …', hi: 'Main plan kar rahi/raha hoon …' },
+              { de: 'Ich versuche, … zu …', en: 'I’m trying to …', hi: 'Main koshish kar rahi/raha hoon …' }
+            ]
+          },
+          {
+            label: 'Adjektiv und Nomen + zu',
+            items: [
+              { de: 'Es ist mir wichtig, … zu …', en: 'It is important to me to …', hi: 'Mere liye zaroori hai …' },
+              { de: 'Es ist nicht leicht, … zu …', en: 'It isn’t easy to …', hi: 'Aasaan nahi hai …' },
+              { de: 'Ich habe Lust, … zu …', en: 'I feel like …', hi: 'Mera mann hai …' },
+              { de: 'Ich habe die Hoffnung, … zu …', en: 'I hope to …', hi: 'Mujhe ummeed hai …' }
+            ]
+          },
+          {
+            label: 'Trennbare Verben · separable',
+            items: [
+              { de: 'anzufangen', en: 'to start', hi: 'shuru karna' },
+              { de: 'mitzukommen', en: 'to come along', hi: 'saath aana' },
+              { de: 'zurückzuschreiben', en: 'to write back', hi: 'wapas likhna' }
+            ]
+          },
+          {
+            label: 'E-Mail',
+            items: [
+              { de: 'Liebe Priya,', en: 'Dear Priya,', hi: 'Pyaari Priya,' },
+              {
+                de: 'vielen Dank für deine Mail!',
+                en: 'thanks a lot for your e-mail!',
+                hi: 'tumhari mail ke liye bahut shukriya!'
+              },
+              { de: 'Liebe Grüße', en: 'Love / best wishes', hi: 'Dher saara pyaar' }
+            ]
+          }
+        ],
+        hints: [
+          {
+            point: 0,
+            steps: [
+              {
+                en: 'A course, an exam, a new skill? Say what you intend to do.',
+                hi: 'Koi course, exam, nayi skill? Batao ki aap kya karne wale ho.'
+              },
+              'Ich habe vor, … anzufangen.',
+              'Ich habe vor, im Herbst einen Deutschkurs anzufangen.'
+            ]
+          },
+          {
+            point: 1,
+            steps: [
+              {
+                en: 'Where would you like to go, and with whom? Use a noun: Lust, Zeit, Plan.',
+                hi: 'Kahan jaana chahte ho, aur kiske saath? Ek noun use karo: Lust, Zeit, Plan.'
+              },
+              'Ich habe Lust, … zu …',
+              'Im August habe ich Lust, mit meinem Bruder an der Küste zu zelten.'
+            ]
+          },
+          {
+            point: 2,
+            steps: [
+              {
+                en: 'What job or internship do you want? Use an adjective: wichtig, schwer, leicht.',
+                hi: 'Kaunsi job ya internship chahiye? Ek adjective use karo: wichtig, schwer, leicht.'
+              },
+              'Es ist mir wichtig, … zu …',
+              'Es ist mir wichtig, später in Deutschland als Ingenieurin zu arbeiten.'
+            ]
+          },
+          {
+            point: 3,
+            steps: [
+              {
+                en: 'Count your zu-infinitives. One must be inside a separable verb: an·zu·fangen, mit·zu·kommen.',
+                hi: 'Apne zu-infinitives gino. Ek separable verb ke andar hona chahiye: an·zu·fangen, mit·zu·kommen.'
+              },
+              '…, mitzukommen?',
+              'Hast du Lust, im August mitzukommen?'
+            ]
+          }
+        ],
+        checklist: [
+          {
+            en: 'zu stands directly before the infinitive at the end (… zu bestehen).',
+            hi: 'zu end mein infinitive ke theek pehle hai (… zu bestehen).'
+          },
+          {
+            en: 'Separable verbs: zu goes between prefix and verb (anzufangen, mitzukommen).',
+            hi: 'Separable verbs: zu prefix aur verb ke beech mein (anzufangen, mitzukommen).'
+          },
+          {
+            en: 'There is a comma before the zu-infinitive group.',
+            hi: 'zu-infinitive group se pehle comma hai.'
+          },
+          {
+            en: 'No zu after modal verbs (Ich will … machen — not zu machen).',
+            hi: 'Modal verbs ke baad zu nahi (Ich will … machen — zu machen nahi).'
+          },
+          {
+            en: 'Greeting and closing suit a friend (Liebe/Lieber …, Liebe Grüße).',
+            hi: 'Greeting aur closing dost ke liye sahi hain (Liebe/Lieber …, Liebe Grüße).'
+          }
+        ],
+        models: [
+          {
+            label: 'Model',
+            lines: [
+              { de: 'Liebe Priya,', en: 'Dear Priya,', hi: 'Pyaari Priya,' },
+              {
+                de: 'vielen Dank für deine Mail! Ich habe vor, im Herbst einen Deutschkurs am Goethe-Institut anzufangen.',
+                en: 'thanks a lot for your e-mail! I’m planning to start a German course at the Goethe-Institut in autumn.',
+                hi: 'tumhari mail ke liye bahut shukriya! Mera plan hai ki autumn mein Goethe-Institut mein German course shuru karoon.'
+              },
+              {
+                de: 'Es ist mir wichtig, bis zum Sommer die B1-Prüfung zu bestehen.',
+                en: 'It’s important to me to pass the B1 exam by the summer.',
+                hi: 'Mere liye zaroori hai ki garmiyon tak B1 exam pass kar loon.'
+              },
+              {
+                de: 'Im August habe ich Lust, mit meinem Bruder an der Küste zu zelten.',
+                en: 'In August I feel like camping on the coast with my brother.',
+                hi: 'August mein mera mann hai ki apne bhai ke saath coast par camping karoon.'
+              },
+              {
+                de: 'Danach versuche ich, mich bei einer Firma in Pune um ein Praktikum zu bewerben.',
+                en: 'After that I’ll try to apply for an internship at a company in Pune.',
+                hi: 'Uske baad main Pune ki ek company mein internship ke liye apply karne ki koshish karoongi.'
+              },
+              {
+                de: 'Ich habe nämlich die Hoffnung, später in Deutschland als Ingenieurin zu arbeiten.',
+                en: 'You see, I hope to work in Germany as an engineer later.',
+                hi: 'Darasal mujhe ummeed hai ki baad mein Germany mein engineer ki tarah kaam karoon.'
+              },
+              {
+                de: 'Hast du Lust, im Juli nach Indien mitzukommen? Vergiss nicht, mir bald zurückzuschreiben!',
+                en: 'Would you like to come along to India in July? Don’t forget to write back soon!',
+                hi: 'Kya tum July mein India saath chalna chahogi? Jaldi wapas likhna mat bhoolna!'
+              },
+              { de: 'Liebe Grüße\nAnanya', en: 'Love,\nAnanya', hi: 'Dher saara pyaar,\nAnanya' }
+            ],
+            notes: [
+              {
+                en: 'After a verb: ich habe vor, … anzufangen · ich versuche, … zu bewerben.',
+                hi: 'Verb ke baad: ich habe vor, … anzufangen · ich versuche, … zu bewerben.'
+              },
+              {
+                en: 'After an adjective: Es ist mir wichtig, … zu bestehen.',
+                hi: 'Adjective ke baad: Es ist mir wichtig, … zu bestehen.'
+              },
+              {
+                en: 'After a noun: Lust, … zu zelten · die Hoffnung, … zu arbeiten.',
+                hi: 'Noun ke baad: Lust, … zu zelten · die Hoffnung, … zu arbeiten.'
+              },
+              {
+                en: 'Inside separable verbs: anzufangen, mitzukommen, zurückzuschreiben.',
+                hi: 'Separable verbs ke andar: anzufangen, mitzukommen, zurückzuschreiben.'
+              }
+            ]
+          }
+        ],
+        placeholder: 'Liebe Priya, ich habe vor, diesen Sommer nach Deutschland zu fahren …',
+        review: {
+          status: 'claude-draft-reviewed',
+          note: 'Drafted and critically reviewed by Claude on 2026-11-30. Not yet checked by a human German expert.'
+        }
+      }
+    ]
   },
 
   // ---------- Exercises (4 types) ----------

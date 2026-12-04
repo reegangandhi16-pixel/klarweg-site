@@ -345,10 +345,436 @@ const CHAPTER = {
     { task: "Rollenspiel: Ihr redigiert einen Dokumentarfilm-Kommentar.", taskEn: "Role-play: you edit a documentary voice-over.", de: "Hier bleibt das Präsens, weil die Bilder laufen; im Rückblick nehmen wir das Plusquamperfekt.", en: "Here the present stays because the footage runs; in the flashback we take the past perfect." }
   ],
   writing: {
-    prompt: 'TASK 1 — Rewrite (150 words): Rewrite a text using different tense perspectives (e.g. Präteritum narrative → Historical Present). Explain every stylistic change.\n\nTASK 2 — Transform (150 words): Rewrite a newspaper report as a literary narrative, shifting register and tense accordingly.\n\nTASK 3 — Essay (500 words): Write a C2 essay demonstrating sophisticated tense control across multiple registers (academic, journalistic, literary).',
-    starters: ['1939 beginnt...', 'Er wird schon...', 'Die Studie zeigt, dass...'],
-    placeholder: 'Wähle eine Aufgabe und demonstriere deine Kontrolle über native-level Zeitwahl...',
-    minWords: 150
+    tasks: [
+      {
+        id: 'w1',
+        kind: 'rewrite',
+        title: 'Change the tense perspective',
+        mode: 'practice',
+        prompt: 'Rewrite the Präteritum narrative below in the historic present to make it more immediate. Keep Perfekt or Plusquamperfekt only where the time logic requires it. Then note your three most important decisions in one short sentence each.',
+        situation: {
+          en: 'A short narrative about autumn 1989 is told in the Präteritum. Bring the scene closer to the reader by switching to the historic present.',
+          hi: 'Autumn 1989 ki ek chhoti kahaani Präteritum mein hai. Historic present mein badal kar scene ko reader ke paas laao.'
+        },
+        promptHi: 'Neeche diye Präteritum varnan ko historic present mein dobara likho taaki woh zyada jeevant lage. Perfekt ya Plusquamperfekt sirf wahan rakho jahan samay ka tark iski maang kare. Phir apne teen sabse zaroori faisle ek-ek chhote sentence mein likho.',
+        minWords: 70,
+        maxWords: 150,
+        source: {
+          title: 'Präteritum narrative',
+          de: 'Im Herbst 1989 stand sie zum ersten Mal an der Grenze. Monatelang hatte sie auf diesen Moment gewartet. Die Menschen drängten sich vor dem Schlagbaum, niemand wusste, was geschehen würde. Dann öffnete ein Soldat das Tor. Sie zögerte einen Augenblick, bevor sie den ersten Schritt machte.'
+        },
+        points: [
+          { en: 'Präteritum → Präsens', hi: 'Präteritum → Präsens' },
+          {
+            en: 'Plusquamperfekt → Perfekt (anteriority to the new present)',
+            hi: 'Plusquamperfekt → Perfekt (naye present se pehle)'
+          },
+          {
+            en: 'würde-future in the past → Futur I / Präsens',
+            hi: 'Bhoot mein bhavishya „würde“ → Futur I / Präsens'
+          },
+          { en: 'Three decisions noted', hi: 'Teen faisle likhe' }
+        ],
+        starters: ['Im Herbst 1989 steht sie zum ersten Mal …'],
+        redemittel: [
+          {
+            label: 'Zeitverschiebung',
+            items: [
+              { de: 'stand → steht', en: 'stood → stands', hi: 'khadi thi → khadi hai' },
+              {
+                de: 'hatte gewartet → hat gewartet',
+                en: 'had waited → has waited',
+                hi: 'intezaar kiya tha → intezaar kiya hai'
+              },
+              {
+                de: 'was geschehen würde → was geschehen wird',
+                en: 'what would happen → what will happen',
+                hi: 'kya hoga (bhoot se) → kya hoga'
+              },
+              {
+                de: 'bevor sie … machte → bevor sie … macht',
+                en: 'before she took → before she takes',
+                hi: 'usse pehle ki woh … uthaaye'
+              }
+            ]
+          }
+        ],
+        hints: [
+          {
+            point: 1,
+            steps: [
+              {
+                en: 'The waiting happened before the (now present) moment → Perfekt.',
+                hi: 'Intezaar (ab present) pal se pehle hua → Perfekt.'
+              },
+              'Monatelang hat sie …',
+              'Monatelang hat sie auf diesen Moment gewartet.'
+            ]
+          },
+          {
+            point: 2,
+            steps: [
+              { en: 'Future seen from the present → wird.', hi: 'Present se dekha bhavishya → wird.' },
+              'niemand weiß, was …',
+              'Niemand weiß, was geschehen wird.'
+            ]
+          }
+        ],
+        checklist: [
+          { en: 'All Präteritum forms shifted.', hi: 'Saare Präteritum roop badle.' },
+          { en: 'Time logic consistent (Perfekt, Futur).', hi: 'Samay ka tark ek-sa (Perfekt, Futur).' },
+          { en: 'Three decisions noted.', hi: 'Teen faisle likhe.' }
+        ],
+        models: [
+          {
+            label: 'Model',
+            lines: [
+              {
+                de: 'Im Herbst 1989 steht sie zum ersten Mal an der Grenze. Monatelang hat sie auf diesen Moment gewartet. Die Menschen drängen sich vor dem Schlagbaum, niemand weiß, was geschehen wird. Dann öffnet ein Soldat das Tor. Sie zögert einen Augenblick, bevor sie den ersten Schritt macht.',
+                en: 'In autumn 1989 she stands at the border for the first time. For months she has waited for this moment. People crowd in front of the barrier; nobody knows what will happen. Then a soldier opens the gate. She hesitates for a moment before she takes the first step.',
+                hi: 'Autumn 1989 mein woh pehli baar border par khadi hai. Mahinon se usne is pal ka intezaar kiya hai. Log barrier ke saamne bheed lagaate hain, koi nahi jaanta ki kya hoga. Phir ek sainik gate kholta hai. Pehla kadam uthaane se pehle woh ek pal hichkichaati hai.'
+              },
+              {
+                de: 'Meine wichtigsten Entscheidungen: 1. Alle Präteritumformen stehen im historischen Präsens, damit der Leser die Szene unmittelbar miterlebt. 2. „hatte gewartet“ wird zu „hat gewartet“, weil die Vorzeitigkeit nun relativ zur Gegenwart der Erzählung gilt. 3. Das „würde“ der Zukunft in der Vergangenheit wird zu „wird“, denn aus der neuen Perspektive liegt das Geschehen in der Zukunft.',
+                en: 'My most important decisions: 1. All Präteritum forms are in the historic present so that the reader experiences the scene directly. 2. “hatte gewartet” becomes “hat gewartet”, because anteriority now refers to the narrative present. 3. The “würde” of the future-in-the-past becomes “wird”, because from the new perspective the event lies in the future.',
+                hi: 'Mere sabse zaroori faisle: 1. Saare Präteritum roop historic present mein hain, taaki reader scene ko seedha jeeye. 2. „hatte gewartet“ bana „hat gewartet“, kyunki pehle hone ka rishta ab kahaani ke present se hai. 3. Bhoot mein bhavishya wala „würde“ bana „wird“, kyunki naye nazariye se ghatna bhavishya mein hai.'
+              }
+            ],
+            notes: [
+              {
+                en: 'The whole tense system shifts one step: Präteritum → Präsens, Plusquamperfekt → Perfekt, würde + Inf. → Futur I.',
+                hi: 'Poora tense system ek kadam khisakta hai: Präteritum → Präsens, Plusquamperfekt → Perfekt, würde + Inf. → Futur I.'
+              },
+              {
+                en: '„Im Herbst 1989“ stays: the time adverb keeps the reader oriented while the present creates closeness.',
+                hi: '„Im Herbst 1989“ rehta hai: samay ka adverb reader ko disha deta hai jabki present nazdeeki laata hai.'
+              },
+              {
+                en: '„niemand weiß, was geschehen wird“ could also be „was geschieht“ — Präsens with future meaning is common; Futur I stresses uncertainty.',
+                hi: '„niemand weiß, was geschehen wird“ „was geschieht“ bhi ho sakta hai — bhavishya arth wala Präsens aam hai; Futur I anishchitata par zor deta hai.'
+              }
+            ],
+            why: {
+              en: 'The rewrite shows that changing the narrative tense is not a word-by-word substitution but a shift of the whole time system: each form moves relative to the new reference point. Getting the Plusquamperfekt and the future-in-the-past right is what separates a mechanical change from a native-level one.',
+              hi: 'Rewrite dikhaata hai ki kahaani ka tense badalna shabd-dar-shabd badlaav nahi, balki poore samay system ka khisakna hai: har roop naye sandarbh bindu ke hisaab se chalta hai. Plusquamperfekt aur bhoot mein bhavishya ko sahi karna hi mechanical badlaav ko native-star ke badlaav se alag karta hai.'
+            }
+          }
+        ],
+        review: {
+          status: 'claude-draft-reviewed',
+          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.'
+        }
+      },
+      {
+        id: 'w2',
+        kind: 'rewrite',
+        title: 'Newspaper report → literary narrative',
+        mode: 'practice',
+        prompt: 'Rewrite the factual newspaper report below as the opening of a literary narrative. Change register and tense choice accordingly (e.g. Präteritum, inner perspective, Plusquamperfekt for what happened before). Then note your three most important decisions in one short sentence each.',
+        situation: {
+          en: 'A short news report about a rescued sailor becomes the opening of a story told from his perspective.',
+          hi: 'Bachaaye gaye naavik ki chhoti news report uske nazariye se kahi gayi kahaani ki shuruaat banti hai.'
+        },
+        promptHi: 'Neeche diye tathyaatmak akhbaar report ko ek saahityik kahaani ki shuruaat ke roop mein dobara likho. Register aur tense chunaav usi hisaab se badlo (jaise Präteritum, andar ka nazariya, pehle hui baaton ke liye Plusquamperfekt). Phir apne teen sabse zaroori faisle ek-ek chhote sentence mein likho.',
+        minWords: 70,
+        maxWords: 150,
+        source: {
+          title: 'Newspaper report',
+          de: 'Hamburg. Am Montagabend ist ein 72-jähriger Segler nach drei Tagen auf See sicher in den Hafen zurückgekehrt. Er war wegen eines Motorschadens in Seenot geraten. Die Küstenwache hatte die Suche am Sonntag aufgenommen. Der Mann ist leicht unterkühlt, aber unverletzt.'
+        },
+        points: [
+          { en: 'Narrative Präteritum', hi: 'Kahaani ka Präteritum' },
+          { en: 'Plusquamperfekt for the backstory', hi: 'Pichhli kahaani ke liye Plusquamperfekt' },
+          { en: 'Inner perspective, literary register', hi: 'Andar ka nazariya, saahityik register' },
+          { en: 'Keep all facts; three decisions', hi: 'Saare facts rakho; teen faisle' }
+        ],
+        starters: ['Drei Tage lang hatte er nur das Meer gesehen.'],
+        redemittel: [
+          {
+            label: 'Erzählstil',
+            items: [
+              { de: 'Drei Tage lang hatte er …', en: 'For three days he had …', hi: 'Teen din tak usne …' },
+              {
+                de: 'Als …, hatte er noch geglaubt, …',
+                en: 'When …, he had still believed …',
+                hi: 'Jab …, tab bhi usne socha tha …'
+              },
+              {
+                de: 'Jetzt schoben sich … aus dem Dunst.',
+                en: 'Now … emerged from the haze.',
+                hi: 'Ab … dhundh se ubhre.'
+              },
+              { de: 'Was er nicht wusste: …', en: 'What he did not know: …', hi: 'Jo woh nahi jaanta tha: …' }
+            ]
+          }
+        ],
+        hints: [
+          {
+            point: 1,
+            steps: [
+              {
+                en: 'Everything before the arrival → Plusquamperfekt.',
+                hi: 'Pahunchne se pehle ka sab → Plusquamperfekt.'
+              },
+              'Drei Tage lang hatte er …',
+              'Drei Tage lang hatte er nur das Meer gesehen.'
+            ]
+          },
+          {
+            point: 2,
+            steps: [
+              {
+                en: 'The arrival itself → Präteritum, seen through his eyes.',
+                hi: 'Pahunchna khud → Präteritum, uski aankhon se.'
+              },
+              'Jetzt, am Montagabend, …',
+              'Jetzt, am Montagabend, schoben sich die Lichter des Hafens aus dem Dunst.'
+            ]
+          }
+        ],
+        checklist: [
+          {
+            en: 'All facts kept (age, engine, coastguard, Sunday, Monday, condition).',
+            hi: 'Saare facts rakhe (umar, engine, coast guard, Sunday, Monday, halat).'
+          },
+          { en: 'Tenses: Präteritum + Plusquamperfekt.', hi: 'Tenses: Präteritum + Plusquamperfekt.' },
+          { en: 'Three decisions noted.', hi: 'Teen faisle likhe.' }
+        ],
+        models: [
+          {
+            label: 'Model',
+            lines: [
+              {
+                de: 'Drei Tage lang hatte er nur das Meer gesehen. Als der Motor verstummt war, hatte er noch geglaubt, er werde ihn selbst wieder in Gang bringen. Dass die Küstenwache am Sonntag mit der Suche begonnen hatte, wusste er nicht. Jetzt, am Montagabend, schoben sich die Lichter des Hamburger Hafens aus dem Dunst. Er fror bis in die Knochen, aber er war unverletzt. Zweiundsiebzig, dachte er, und noch einmal davongekommen.',
+                en: 'For three days he had seen nothing but the sea. When the engine had fallen silent, he had still believed he would get it going again himself. He did not know that the coastguard had begun the search on Sunday. Now, on Monday evening, the lights of Hamburg harbour emerged from the haze. He was frozen to the bone, but he was unhurt. Seventy-two, he thought, and escaped once again.',
+                hi: 'Teen din tak usne sirf samundar dekha tha. Jab engine chup ho gaya tha, tab bhi use laga tha ki woh khud use phir chala lega. Use nahi pata tha ki coast guard ne Sunday ko talaash shuru kar di thi. Ab, Monday ki shaam, Hamburg port ki roshniyaan dhundh se ubhar rahi thi. Woh haddiyon tak thithur raha tha, lekin use chot nahi lagi thi. Bahattar saal, usne socha, aur phir se bach nikla.'
+              },
+              {
+                de: 'Meine wichtigsten Entscheidungen: 1. Die Rückkehr erzähle ich im Präteritum, alles Vorherige im Plusquamperfekt, damit die Zeitebenen klar getrennt sind. 2. Statt der Außensicht des Berichts wähle ich die Innensicht des Seglers. 3. Sachliche Begriffe wie „leicht unterkühlt“ werden zu sinnlichen Bildern.',
+                en: 'My most important decisions: 1. I narrate the return in the Präteritum and everything before it in the Plusquamperfekt, so that the time levels are clearly separated. 2. Instead of the report’s external view, I choose the sailor’s inner perspective. 3. Factual terms such as “leicht unterkühlt” become sensory images.',
+                hi: 'Mere sabse zaroori faisle: 1. Vaapsi ko main Präteritum mein aur usse pehle ka sab Plusquamperfekt mein kehta hoon, taaki samay ke star saaf alag rahein. 2. Report ke baahar ke nazariye ki jagah main naavik ka andar ka nazariya chunta hoon. 3. „leicht unterkühlt“ jaise tathyaatmak shabd indriya-bimb ban jaate hain.'
+              }
+            ],
+            notes: [
+              {
+                en: 'All report facts are kept: three days at sea, engine failure, coastguard search from Sunday, return on Monday evening, Hamburg, age 72, cold but unhurt.',
+                hi: 'Report ke saare facts bache hain: samundar mein teen din, engine kharaab, Sunday se coast guard ki talaash, Monday shaam vaapsi, Hamburg, umar 72, thanda lekin bina chot.'
+              },
+              {
+                en: '„er werde … in Gang bringen“: Konjunktiv I in reported thought keeps the distance of the past belief.',
+                hi: '„er werde … in Gang bringen“: vichaar mein Konjunktiv I purane vishwaas ki doori banaaye rakhta hai.'
+              },
+              {
+                en: '„Er fror bis in die Knochen“ intensifies „leicht unterkühlt“ — a literary liberty, see the flag.',
+                hi: '„Er fror bis in die Knochen“ „leicht unterkühlt“ ko tez karta hai — saahityik chhoot, flag dekho.'
+              }
+            ],
+            why: {
+              en: 'The model turns a report into narrative by reorganising time rather than adding events: the present of the story is the arrival (Präteritum), and the backstory is folded in through the Plusquamperfekt. The inner perspective („wusste er nicht“, „dachte er“) and the final elliptical sentence create a literary voice while the facts stay intact.',
+              hi: 'Model ghatnaayein jodne ki jagah samay ko dobara vyavasthit karke report ko kahaani banata hai: kahaani ka present pahunchna hai (Präteritum), aur pichhli kahaani Plusquamperfekt se andar laayi jaati hai. Andar ka nazariya („wusste er nicht“, „dachte er“) aur aakhri adhoora sentence saahityik awaaz banaate hain jabki facts bane rehte hain.'
+            }
+          }
+        ],
+        review: {
+          status: 'claude-draft-reviewed',
+          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.',
+          flags: [
+            'Literary liberties: his belief that he could repair the engine, „fror bis in die Knochen“ (source: „leicht unterkühlt“) and the closing thought are invented inner perspective, as the task requires; no new events are added.'
+          ]
+        }
+      },
+      {
+        id: 'w3',
+        kind: 'essay',
+        title: 'Essay',
+        mode: 'practice',
+        prompt: 'Write a C2 essay demonstrating sophisticated tense control across multiple registers (academic, journalistic, literary).',
+        topic: {
+          de: 'Wie verändert die ständige Verfügbarkeit von Nachrichten unser Verhältnis zur Vergangenheit und zur Zukunft?',
+          en: 'How does the constant availability of news change our relationship to the past and the future?'
+        },
+        situation: {
+          en: 'Topic: “Wie verändert die ständige Verfügbarkeit von Nachrichten unser Verhältnis zur Vergangenheit und zur Zukunft?” Essay for a cultural magazine.',
+          hi: 'Topic: “Wie verändert die ständige Verfügbarkeit von Nachrichten unser Verhältnis zur Vergangenheit und zur Zukunft?” Ek saanskritik magazine ke liye essay.'
+        },
+        promptHi: 'Ek C2 essay likho jo kai registers (academic, journalistic, saahityik) mein tenses par sookshm niyantran dikhaaye.',
+        minWords: 300,
+        maxWords: 400,
+        points: [
+          { en: 'Then and now (Präteritum vs. Präsens)', hi: 'Tab aur ab (Präteritum vs. Präsens)' },
+          { en: 'Relationship to the past', hi: 'Ateet se rishta' },
+          { en: 'Relationship to the future (Futur, Konjunktiv)', hi: 'Bhavishya se rishta (Futur, Konjunktiv)' },
+          { en: 'Weighed conclusion', hi: 'Tola hua nishkarsh' }
+        ],
+        starters: ['Noch vor wenigen Jahrzehnten erfuhr man …', 'Heute …'],
+        redemittel: [
+          {
+            label: 'Tempus als Stilmittel',
+            items: [
+              {
+                de: 'Noch vor wenigen Jahrzehnten erfuhr man …',
+                en: 'Only a few decades ago, people learned …',
+                hi: 'Kuch dashak pehle tak log … jaante the'
+              },
+              { de: 'Wer … verpasst hatte, …', en: 'Anyone who had missed …', hi: 'Jo … chook gaya tha …' },
+              {
+                de: 'Man denke an …: Eine Eilmeldung leuchtet auf …',
+                en: 'Think of …: a news alert lights up …',
+                hi: '… ke baare mein socho: ek breaking news chamakti hai …'
+              },
+              {
+                de: '… wird man sich künftig erkämpfen müssen.',
+                en: '… will have to be fought for in future.',
+                hi: '… ke liye aage ladna padega'
+              }
+            ]
+          }
+        ],
+        hints: [
+          {
+            point: 0,
+            steps: [
+              {
+                en: 'Contrast a past routine (Präteritum) with today (Präsens).',
+                hi: 'Purani aadat (Präteritum) ki aaj (Präsens) se tulna.'
+              },
+              'Noch vor wenigen Jahrzehnten …, heute …',
+              'Noch vor wenigen Jahrzehnten erfuhr man einmal am Tag, was in der Welt geschehen war; heute erreichen uns Nachrichten in Echtzeit.'
+            ]
+          },
+          {
+            point: 1,
+            steps: [
+              {
+                en: 'Use a short scene in the historic present for immediacy.',
+                hi: 'Jeevantta ke liye historic present mein chhota scene.'
+              },
+              'Am Morgen meldet …',
+              'Am Morgen meldet eine Nachrichtenseite ein Erdbeben; am Abend ist das Thema verschwunden.'
+            ]
+          },
+          {
+            point: 2,
+            steps: [
+              {
+                en: 'Future speculation: Futur I, Konjunktiv II.',
+                hi: 'Bhavishya ka anumaan: Futur I, Konjunktiv II.'
+              },
+              'Wird …? Würde …?',
+              'Wird die Wahl gewonnen werden? Die ständige Spekulation lässt die Gegenwart kaum zur Ruhe kommen.'
+            ]
+          }
+        ],
+        checklist: [
+          { en: 'At least five tenses used purposefully.', hi: 'Kam se kam paanch tenses soch-samajh kar.' },
+          {
+            en: 'Register shifts visible (academic, journalistic, literary).',
+            hi: 'Register badlaav dikhte hain (academic, journalistic, saahityik).'
+          },
+          { en: '300–400 words.', hi: '300–400 words.' }
+        ],
+        models: [
+          {
+            label: 'Standard',
+            lines: [
+              {
+                de: 'Noch vor wenigen Jahrzehnten erfuhr man von den Ereignissen der Welt einmal am Tag: morgens aus der Zeitung, abends aus der Tagesschau. Wer etwas verpasst hatte, musste bis zur nächsten Ausgabe warten. Heute dagegen erreichen uns Nachrichten in Echtzeit, rund um die Uhr und auf jedem Gerät. Diese Entwicklung verändert nicht nur, wie viel wir wissen, sondern auch, wie wir Zeit wahrnehmen.',
+                en: 'Only a few decades ago, people learned about world events once a day: in the morning from the newspaper, in the evening from the television news. Anyone who had missed something had to wait for the next edition. Today, by contrast, news reaches us in real time, around the clock and on every device. This development changes not only how much we know, but also how we perceive time.',
+                hi: 'Kuch dashak pehle tak log duniya ki ghatnaaon ke baare mein din mein ek baar jaante the: subah akhbaar se, shaam ko TV news se. Jo kuch chook gaya tha, use agle ank ka intezaar karna padta tha. Aaj iske ulat khabrein real time mein, chaubees ghante aur har device par pahunchti hain. Yeh badlaav sirf yeh nahi badalta ki hum kitna jaante hain, balki yeh bhi ki hum samay ko kaise mehsoos karte hain.'
+              },
+              {
+                de: 'Am deutlichsten zeigt sich das im Umgang mit der Vergangenheit. Früher wurde ein Ereignis berichtet, kommentiert und schließlich eingeordnet; zwischen dem Geschehen und seiner Deutung lagen Tage oder Wochen. Heute ist eine Meldung oft schon veraltet, bevor sie überhaupt verstanden worden ist. Was gestern geschehen ist, wirkt wie ferne Geschichte, weil inzwischen hundert neue Schlagzeilen erschienen sind.',
+                en: 'This is most evident in how we deal with the past. In the past, an event was reported, commented on and finally put into context; days or weeks lay between the event and its interpretation. Today a report is often already outdated before it has even been understood. What happened yesterday seems like distant history, because a hundred new headlines have appeared in the meantime.',
+                hi: 'Yeh sabse saaf ateet se nipatne mein dikhta hai. Pehle kisi ghatna ki report hoti thi, us par tippani hoti thi aur aakhir mein use sandarbh mein rakha jaata tha; ghatna aur uski vyakhya ke beech din ya hafte hote the. Aaj ek khabar aksar samjhi jaane se pehle hi puraani ho jaati hai. Jo kal hua, woh door ka itihaas lagta hai, kyunki is beech sau nayi headlines aa chuki hain.'
+              },
+              {
+                de: 'Ein Beispiel macht das anschaulich. Am Morgen meldet eine Nachrichtenseite ein Erdbeben; bis zum Mittag sind die ersten Opferzahlen veröffentlicht, am Abend ist das Thema von der Startseite verschwunden. Wer am nächsten Tag nach den Folgen fragt, findet kaum noch Informationen. Die Vergangenheit schrumpft so auf wenige Stunden zusammen.',
+                en: 'An example makes this clear. In the morning a news site reports an earthquake; by midday the first casualty figures have been published, and by the evening the topic has disappeared from the homepage. Anyone who asks about the consequences the next day finds hardly any information. The past thus shrinks to a few hours.',
+                hi: 'Ek udaaharan ise saaf karta hai. Subah ek news site bhookamp ki khabar deti hai; dopahar tak pehle mritakon ke aankde chhap jaate hain, shaam tak vishay homepage se gaayab ho jaata hai. Jo agle din parinaamon ke baare mein poochhta hai, use mushkil se jaankari milti hai. Is tarah ateet kuch ghanton mein simat jaata hai.'
+              },
+              {
+                de: 'Auch unser Verhältnis zur Zukunft hat sich verändert. Prognosen, Umfragen und Liveticker erzeugen den Eindruck, man könne Entwicklungen fast in Echtzeit vorhersehen. Wird die Wahl gewonnen werden? Wird der Kurs morgen fallen? Die ständige Spekulation über das, was kommen wird, lässt die Gegenwart kaum noch zur Ruhe kommen.',
+                en: 'Our relationship to the future has also changed. Forecasts, polls and live tickers create the impression that developments can be foreseen almost in real time. Will the election be won? Will the share price fall tomorrow? Constant speculation about what is to come hardly lets the present settle any more.',
+                hi: 'Bhavishya se hamara rishta bhi badla hai. Anumaan, surveys aur live tickers yeh ehsaas dete hain ki badlaav lagbhag real time mein pehle se dekhe ja sakte hain. Kya chunaav jeeta jaayega? Kya kal share ka daam girega? Aane waale par lagaataar anumaan vartamaan ko mushkil se shaant hone deta hai.'
+              },
+              {
+                de: 'Gleichzeitig wäre es zu einfach, nur die Nachteile zu sehen. Nie zuvor konnten so viele Menschen so schnell auf Informationen zugreifen. Wer heute etwas über ein historisches Ereignis erfahren möchte, findet Archive, Dokumentationen und Zeitzeugenberichte, die früher nur Fachleuten zugänglich waren.',
+                en: 'At the same time, it would be too simple to see only the disadvantages. Never before have so many people been able to access information so quickly. Anyone who wants to learn about a historical event today finds archives, documentaries and eyewitness accounts that used to be accessible only to experts.',
+                hi: 'Saath hi sirf nuksaan dekhna bahut aasaan hoga. Pehle kabhi itne log itni jaldi jaankari tak nahi pahunch sakte the. Jo aaj kisi aitihaasik ghatna ke baare mein jaanna chahta hai, use archives, documentaries aur pratyakshdarshiyon ke bayaan milte hain jo pehle sirf visheshagyon ke liye uplabdh the.'
+              },
+              {
+                de: 'Entscheidend ist daher, wie wir mit dieser Fülle umgehen. Wer bewusst auswählt, längere Hintergrundberichte liest und sich Zeit nimmt, um Ereignisse einzuordnen, kann die Vergangenheit sogar besser verstehen als frühere Generationen. Wer dagegen nur Schlagzeilen konsumiert, wird die Welt als endlose Gegenwart erleben.',
+                en: 'What matters, therefore, is how we deal with this abundance. Anyone who chooses consciously, reads longer background reports and takes time to put events into context can even understand the past better than earlier generations. Anyone who only consumes headlines, on the other hand, will experience the world as an endless present.',
+                hi: 'Isliye nirnaayak yeh hai ki hum is bharmaar se kaise nipatte hain. Jo soch-samajh kar chunta hai, lambi background reports padhta hai aur ghatnaaon ko sandarbh mein rakhne ke liye samay leta hai, woh ateet ko pichhli peedhiyon se bhi behtar samajh sakta hai. Iske ulat jo sirf headlines padhta hai, woh duniya ko ek ant-heen vartamaan ki tarah jeeyega.'
+              },
+              {
+                de: 'Die ständige Verfügbarkeit von Nachrichten hat unser Zeitgefühl also tiefgreifend verändert. Ob wir dadurch geschichtsvergessener oder aufgeklärter werden, hängt letztlich nicht von der Technik ab, sondern von unserer Bereitschaft, innezuhalten.',
+                en: 'The constant availability of news has therefore profoundly changed our sense of time. Whether this makes us more forgetful of history or more enlightened ultimately depends not on technology, but on our willingness to pause.',
+                hi: 'Khabron ki lagaataar uplabdhta ne isliye hamaare samay ke ehsaas ko gehraai se badla hai. Isse hum itihaas bhoolne wale banenge ya zyada jaagruk, yeh aakhir mein technology par nahi, balki ruk kar sochne ki hamaari taiyaari par nirbhar hai.'
+              }
+            ],
+            notes: [
+              {
+                en: 'Tense map: Präteritum for the past routine (erfuhr, wurde berichtet), Plusquamperfekt for anteriority (verpasst hatte), Perfekt for recent events (ist geschehen, sind erschienen), Präsens for general truths, Futur I for speculation and prediction (wird … erleben).',
+                hi: 'Tense naksha: purani aadat ke liye Präteritum (erfuhr, wurde berichtet), pehle hone ke liye Plusquamperfekt (verpasst hatte), haal ki ghatnaaon ke liye Perfekt (ist geschehen, sind erschienen), saamaanya satya ke liye Präsens, anumaan aur bhavishyavaani ke liye Futur I (wird … erleben).'
+              },
+              {
+                en: 'The earthquake paragraph uses the scenic present typical of journalism: it makes one day feel like a sequence of live updates.',
+                hi: 'Bhookamp wala paragraph journalism ka scenic present use karta hai: ek din ko live updates ki kadi jaisa banata hai.'
+              },
+              {
+                en: '„bevor sie überhaupt verstanden worden ist“ — Perfekt Passiv: the understanding (which never happens) is placed before the moment of being outdated.',
+                hi: '„bevor sie überhaupt verstanden worden ist“ — Perfekt Passiv: samajhna (jo kabhi hota hi nahi) puraane hone ke pal se pehle rakha gaya hai.'
+              }
+            ]
+          },
+          {
+            label: 'Advanced',
+            lines: [
+              {
+                de: 'Es gehört zu den Paradoxien der Gegenwart, dass wir über das Geschehen der Welt noch nie so umfassend informiert waren – und es zugleich noch nie so rasch vergessen haben. Wer vor vierzig Jahren die Abendnachrichten verpasst hatte, erfuhr am nächsten Morgen aus der Zeitung, was sich ereignet hatte. Heute wird jede Meldung im Minutentakt aktualisiert, ergänzt, korrigiert und schließlich von der nächsten verdrängt.',
+                en: 'It is one of the paradoxes of the present that we have never been so comprehensively informed about world events — and at the same time have never forgotten them so quickly. Anyone who had missed the evening news forty years ago learned from the newspaper the next morning what had happened. Today every report is updated, supplemented, corrected and finally displaced by the next one minute by minute.',
+                hi: 'Vartamaan ka ek virodhaabhaas hai ki hum duniya ki ghatnaaon ke baare mein kabhi itne poore taur par soochit nahi the — aur saath hi unhe kabhi itni jaldi nahi bhoole. Chaalees saal pehle jo shaam ki khabrein chook gaya tha, use agli subah akhbaar se pata chalta tha ki kya hua tha. Aaj har khabar minute-dar-minute update, poori, sudhaari aur aakhir mein agli se hata di jaati hai.'
+              },
+              {
+                de: 'Diese Beschleunigung wirkt zunächst auf unser Verhältnis zur Vergangenheit. Historisches Bewusstsein setzt Distanz voraus: Ein Ereignis muss abgeschlossen sein, ehe es gedeutet werden kann. Im Strom der Liveticker aber ist nichts je abgeschlossen. Was gestern noch als Zäsur galt, wird morgen als Randnotiz erscheinen – sofern es überhaupt erinnert wird. Die Vergangenheit verliert damit ihre Tiefe; sie wird zum Archiv, das zwar jederzeit abrufbar ist, aber kaum noch befragt wird.',
+                en: 'This acceleration first affects our relationship to the past. Historical awareness presupposes distance: an event must be concluded before it can be interpreted. In the stream of live tickers, however, nothing is ever concluded. What was still considered a turning point yesterday will appear tomorrow as a footnote — if it is remembered at all. The past thus loses its depth; it becomes an archive that can be accessed at any time but is hardly ever questioned.',
+                hi: 'Yeh tezi pehle ateet se hamaare rishte par asar karti hai. Aitihaasik chetna doori maangti hai: kisi ghatna ka poora hona zaroori hai, usse pehle ki uski vyakhya ho sake. Lekin live tickers ki dhaara mein kuch bhi kabhi poora nahi hota. Jo kal tak mod maana gaya, woh kal ek chhoti tippani lagega — agar use yaad bhi kiya gaya. Isse ateet apni gehraai kho deta hai; woh ek archive ban jaata hai jo kabhi bhi khula hai, lekin jisse mushkil se sawaal poochhe jaate hain.'
+              },
+              {
+                de: 'Man denke an einen beliebigen Sommerabend: Eine Eilmeldung leuchtet auf, ein Minister ist zurückgetreten. Binnen Minuten kursieren Kommentare, Mutmaßungen, erste Bilanzen seiner Amtszeit. Noch bevor er seine Erklärung beendet hat, steht das Urteil der Öffentlichkeit fest. Am nächsten Morgen wird kaum jemand mehr darüber sprechen.',
+                en: 'Think of any summer evening: a news alert lights up — a minister has resigned. Within minutes, comments, speculation and first assessments of his term of office are circulating. Even before he has finished his statement, the public’s verdict is settled. The next morning hardly anyone will still be talking about it.',
+                hi: 'Kisi bhi garmi ki shaam ke baare mein socho: ek breaking news chamakti hai, ek mantri ne istifa de diya hai. Kuch minuton mein tippaniyaan, anumaan, unke kaarya-kaal ka pehla hisaab ghoomne lagta hai. Unka bayaan khatam hone se pehle hi janta ka faisla tay ho jaata hai. Agli subah shaayad hi koi iske baare mein baat karega.'
+              },
+              {
+                de: 'Nicht minder tiefgreifend ist der Wandel im Verhältnis zur Zukunft. Die permanente Berichterstattung über Prognosen, Hochrechnungen und Szenarien erzeugt die Illusion, das Kommende sei bereits in der Gegenwart enthalten. Zukunft erscheint nicht mehr als offener Möglichkeitsraum, sondern als Abfolge von Risiken, die es rechtzeitig zu erkennen gilt. Wer ständig liest, was geschehen könnte, verlernt womöglich, sich vorzustellen, was geschehen sollte.',
+                en: 'No less profound is the change in our relationship to the future. Permanent reporting on forecasts, projections and scenarios creates the illusion that what is to come is already contained in the present. The future no longer appears as an open space of possibilities, but as a sequence of risks that must be recognised in time. Anyone who constantly reads what could happen may forget how to imagine what should happen.',
+                hi: 'Bhavishya se rishte mein badlaav bhi utna hi gehra hai. Anumaanon, projections aur scenarios par lagaataar reporting yeh bhram paida karti hai ki aane wala pehle se vartamaan mein maujood hai. Bhavishya ab sambhaavnaaon ki khuli jagah nahi, balki khatron ki kadi lagta hai jinhe samay par pehchaanna hai. Jo lagaataar padhta hai ki kya ho sakta hai, woh shaayad yeh kalpana karna bhool jaata hai ki kya hona chahiye.'
+              },
+              {
+                de: 'Gleichwohl wäre es verfehlt, in diesem Befund nur einen Verlust zu sehen. Digitale Archive haben historisches Wissen in einem Maße demokratisiert, das frühere Generationen sich kaum hätten vorstellen können. Zeitzeugnisse, die jahrzehntelang in Bibliotheken verborgen gelegen hatten, sind heute mit wenigen Klicks zugänglich.',
+                en: 'Nevertheless, it would be wrong to see only a loss in this finding. Digital archives have democratised historical knowledge to an extent that earlier generations could hardly have imagined. Historical documents that had lain hidden in libraries for decades are now accessible with a few clicks.',
+                hi: 'Phir bhi is nishkarsh mein sirf nuksaan dekhna galat hoga. Digital archives ne aitihaasik gyaan ko us had tak loktantrik banaaya hai jiski pichhli peedhiyaan mushkil se kalpana kar paati. Jo aitihaasik dastaavez dashakon tak libraries mein chhipe pade the, woh aaj kuch clicks mein uplabdh hain.'
+              },
+              {
+                de: 'Ob die ständige Verfügbarkeit von Nachrichten uns zu Gefangenen einer endlosen Gegenwart macht oder zu besser informierten Zeitgenossen, ist daher keine Frage der Technik, sondern eine der Haltung. Erinnern und Vorausdenken erfordern Muße – und gerade sie wird man sich künftig bewusst erkämpfen müssen.',
+                en: 'Whether the constant availability of news makes us prisoners of an endless present or better-informed contemporaries is therefore not a question of technology but one of attitude. Remembering and thinking ahead require leisure — and it is precisely this that we will have to fight for consciously in future.',
+                hi: 'Khabron ki lagaataar uplabdhta hamein ant-heen vartamaan ke qaidi banaati hai ya behtar soochit samkaaleen, yeh isliye technology ka nahi balki nazariye ka sawaal hai. Yaad rakhna aur aage sochna fursat maangte hain — aur theek isi ke liye hamein aage jaan-boojh kar ladna padega.'
+              }
+            ],
+            notes: [],
+            why: {
+              en: 'The essay uses tense as a stylistic and argumentative tool across registers: an academic present for theses (setzt voraus, erzeugt), a Präteritum–Plusquamperfekt contrast for the past (verpasst hatte, erfuhr, sich ereignet hatte), a journalistic scenic present with Perfekt and Futur I in the vignette, Konjunktiv II past for the counterfactual (hätten vorstellen können) and a modal Futur at the end (wird … erkämpfen müssen). The tense system mirrors the thesis itself — the collapse of past and future into an endless present.',
+              hi: 'Essay registers ke paar tense ko style aur tark ke aujaar ki tarah use karta hai: thesis ke liye academic present (setzt voraus, erzeugt), ateet ke liye Präteritum–Plusquamperfekt tulna (verpasst hatte, erfuhr, sich ereignet hatte), chhote scene mein Perfekt aur Futur I ke saath journalistic scenic present, kaalpanik ke liye Konjunktiv II past (hätten vorstellen können) aur ant mein modal Futur (wird … erkämpfen müssen). Tense system khud thesis ko dikhaata hai — ateet aur bhavishya ka ant-heen vartamaan mein simat jaana.'
+            }
+          }
+        ],
+        review: {
+          status: 'claude-draft-reviewed',
+          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.'
+        }
+      }
+    ]
   },
   exercises: {
     mcq: { q: 'Why do historians write "1815 endet der Wiener Kongress" instead of "endete"?', options: ['To create narrative immediacy (Historical Present)', 'Because Präteritum is grammatically incorrect here', 'Because the Congress is still ongoing'], answer: 0, explain: 'The Historical Present is a deliberate stylistic choice for narrative vividness, not a grammatical requirement.' },

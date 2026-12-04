@@ -20,7 +20,7 @@
    Contract with chapter-app.js — it registers inline slots:
      (window.KW_AI_QUEUE = window.KW_AI_QUEUE || []).push(spec)
    spec = { host, kind, itemId, ...kind-specific }
-     kind 'writing'  : getText(), lock(), isExam
+     kind 'writing'  : itemId ('writing.<taskId>'), getText(), lock(), isExam, maxChars
      kind 'speaking' : transcript, isExam
      kind 'exercise' : getInput(), attempt(), isExam, canPractise, onPractice(item, panel)
      kind 'grammar'  : (grammar card)
@@ -231,12 +231,22 @@
   }
 
   /* ---------- kinds ---------- */
+  var SUBMIT_LABEL = 'Submit for examiner feedback';
   function mountWriting(spec) {
     var row = actionsRow(spec.host);
-    function run(mode, label) {
+    function run(mode, label, button) {
       var text = String(spec.getText() || '').trim();
       if (!text) { var e = panel(spec.host); head(e, null); e.appendChild(el('p', 'kw-ai-note', 'Write your text first.')); return; }
-      var payload = { sectionId: 'writing', itemId: 'writing', input: text };
+      // Never cut a text: over the task's limit, say so and send nothing.
+      if (spec.maxChars && text.length > spec.maxChars) {
+        var o = panel(spec.host); head(o, null);
+        o.appendChild(el('p', 'kw-ai-note', 'Your text has ' + text.length + ' characters. Klarweg AI reads complete texts of up to ' + spec.maxChars + ' characters for this task, so it can only check your text once it is that length or shorter. Nothing has been sent.'));
+        return;
+      }
+      var payload = { sectionId: 'writing', itemId: spec.itemId || 'writing', input: text };
+      // An exam submission passes the page's own gate first (real attempt +
+      // one confirmation, the same as its "Submit my text" button).
+      if (spec.isExam && spec.beforeSubmit && !spec.beforeSubmit(button, SUBMIT_LABEL)) return;
       if (spec.isExam) { spec.lock(); payload.submitted = true; } else payload.mode = mode;
       var p = busy(spec.host, label);
       setDisabled(row, true);
@@ -244,6 +254,8 @@
         // An exam submission stays locked; a failed call unlocks so the learner can retry.
         setDisabled(row, !!spec.isExam && res.ok);
         if (spec.isExam && !res.ok && spec.unlock) spec.unlock();
+        if (spec.isExam && res.ok && spec.submitted) spec.submitted();
+        if (spec.isExam && !res.ok && button) { delete button.dataset.confirm; button.textContent = SUBMIT_LABEL; }
         if (!res.ok) return failure(p, res);
         p.innerHTML = '';
         head(p, label);
@@ -251,7 +263,8 @@
       });
     }
     if (spec.isExam) {
-      row.appendChild(btn('Submit for examiner feedback', function () { run('exam', 'Examiner-style feedback'); }, 'kw-ai-primary'));
+      var submit = btn(SUBMIT_LABEL, function () { run('exam', 'Examiner-style feedback', submit); }, 'kw-ai-primary');
+      row.appendChild(submit);
       row.appendChild(el('span', 'kw-ai-hint', 'Your text is locked once submitted, as in the exam.'));
     } else {
       row.appendChild(btn('Check my German', function () { run('check', 'Feedback on your German'); }, 'kw-ai-primary'));

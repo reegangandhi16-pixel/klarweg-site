@@ -46,7 +46,7 @@
     if (window.KW_GLOBAL_LEXICON || document.getElementById('kw-global-lexicon')) return;
     const s = document.createElement('script');
     s.id = 'kw-global-lexicon';
-    s.src = POP_HOST ? POP_HOST.lexiconSrc : 'global-lexicon-public.js?v=2';
+    s.src = POP_HOST ? POP_HOST.lexiconSrc : 'global-lexicon-public.js?v=3';
     s.onload = function () {
       // A popup-only host has no chapter markup to re-sweep.
       if (POP_HOST) return;
@@ -5713,46 +5713,613 @@
   }
 
   // ---- Writing ----
+  /* Each chapter's writing block is C.writing.tasks[] — independent tasks,
+     each with its own draft, length target and progress. Authored, reviewed
+     course content only: situation, Inhaltspunkte, Redemittel, a hint ladder,
+     a self-check, and annotated model answers live in the chapter file; none
+     of it is generated at runtime. Klarweg AI (when the learner has it) adds
+     feedback per task through the same slot as before.
+
+     Rules the UI keeps:
+       · a draft is the learner's own text — nothing ever writes into it
+         except their typing and a phrase they tap to insert at the cursor;
+       · drafts and per-task progress are saved in this browser
+         (kw-writing-<chapter>) and restored on return;
+       · A1 learners may open the model answer at any time; from A2 on the
+         page suggests a first attempt but never locks the model;
+       · exam/checkpoint tasks reveal the model only after submission. */
+  const WR_LEVEL = (String(C.id || '').match(/^(a1|a2|b1|b2|c1|c2)-/) || [, 'a1'])[1];
+  const WR_KIND = { email: 'E-mail', message: 'Message', letter: 'Letter', sentences: 'Sentences', questions: 'Questions',
+    dialogue: 'Dialogue', text: 'Text', story: 'Story', diary: 'Diary entry', description: 'Description', opinion: 'Opinion',
+    forum: 'Forum post', essay: 'Essay', statement: 'Stellungnahme', rewrite: 'Rewriting', transform: 'Transformation',
+    summary: 'Summary', graph: 'Graph description', notice: 'Notice' };
+  const WR_REGISTER = { informal: 'Informal (du)', formal: 'Formal (Sie)', 'semi-formal': 'Semi-formal', neutral: 'Neutral' };
+  /* Drafts live in this browser, one record per signed-in account (or
+     "guest") × chapter × task: kw-writing:v2:<scope>:<chapter>. Another
+     account on the same device reads a different key, so drafts never show
+     across accounts; signing out keeps them (stored, not shown) and signing
+     back in brings them back. Nothing here ever deletes a stored draft.
+     Until the account check answers (KWAuth status "unknown") the scope is
+     null: drafts are not shown, typing is held and nothing is saved, so a
+     signed-in learner never writes into the guest record by accident. */
+  const WR_CHAPTER = C.id || ('a1-' + C.number);
+  const WR_LANG_KEY = 'kw-writing-lang';
+  function wrScope() {
+    try {
+      const st = window.KWAuth && typeof KWAuth.getState === 'function' ? KWAuth.getState() : null;
+      if (st && st.status === 'unknown') return null;
+      if (st && st.authenticated && st.user && st.user.id) return 'u:' + String(st.user.id);
+    } catch (e) {}
+    return 'guest';
+  }
+  const wrKey = (scope) => 'kw-writing:v2:' + scope + ':' + WR_CHAPTER;
+  let wrScopeNow = wrScope();
+  let wrStore = { v: 2, tasks: {} };
+  function wrLoad() {
+    wrStore = { v: 2, tasks: {} };
+    if (wrScopeNow === null) return;
+    try {
+      const raw = JSON.parse(localStorage.getItem(wrKey(wrScopeNow)) || 'null');
+      if (raw && typeof raw === 'object' && raw.tasks && typeof raw.tasks === 'object') wrStore = { v: 2, tasks: raw.tasks };
+    } catch (e) {}
+  }
+  wrLoad();
+  let wrLang = 'en';
+  try { if (localStorage.getItem(WR_LANG_KEY) === 'hi') wrLang = 'hi'; } catch (e) {}
+  function wrRec(id) {
+    const r = wrStore.tasks[id];
+    if (!r || typeof r !== 'object') wrStore.tasks[id] = { text: '' };
+    else if (typeof r.text !== 'string') r.text = '';
+    return wrStore.tasks[id];
+  }
+  function wrPersist() { if (wrScopeNow === null) return; try { localStorage.setItem(wrKey(wrScopeNow), JSON.stringify(wrStore)); } catch (e) {} }
+  // Leaving the page (reload, back, tab switch, app backgrounded on a phone)
+  // saves at once instead of waiting for the typing debounce.
+  window.addEventListener('pagehide', wrPersist);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') wrPersist(); });
+  // Tasks typed in on this page under the current scope. A guest who signs in
+  // here keeps what they just wrote: it moves to the account, but only into
+  // tasks the account has no text for yet (never over an existing draft).
+  const wrTouched = new Set();
+  // Sign-in / sign-out on this page: save under the old account, then show
+  // the new account's own drafts (or none).
+  function wrSwitchScope(next) {
+    if (next === wrScopeNow) return;
+    wrPersist();
+    const prev = wrScopeNow, prevStore = wrStore;
+    wrScopeNow = next;
+    wrLoad();
+    if (prev === 'guest' && next && next !== 'guest') {
+      let moved = false;
+      wrTouched.forEach((id) => {
+        const g = prevStore.tasks[id], r = wrStore.tasks[id];
+        if (!g || g.submitted || !String(g.text || '').trim()) return;
+        if (r && (r.submitted || String(r.text || '').trim())) return;
+        wrStore.tasks[id] = { text: g.text, updated: g.updated || Date.now(), points: g.points };
+        moved = true;
+      });
+      if (moved) wrPersist();
+    }
+    wrTouched.clear();
+    const old = document.querySelector('#sec-writing .wr');
+    if (old) { const fresh = bodyWriting(); old.replaceWith(fresh); if (typeof linkifyDe === 'function') linkifyDe(fresh); }
+  }
+  window.addEventListener('kw:auth-changed', () => { const next = wrScope(); if (next !== null) wrSwitchScope(next); });
+  // The account check normally answers within a second; if it never does
+  // (script blocked, service down), continue as a guest rather than stay locked.
+  if (wrScopeNow === null) setTimeout(() => { if (wrScopeNow === null) wrSwitchScope(wrScope() || 'guest'); }, 8000);
+  /* Characters Klarweg AI reads for one task — mirrors writingCharLimit() in
+     scripts/build-tutor-registry.mjs (a test keeps them equal). */
+  const wrCharLimit = (t) => Math.min(4000, Math.max(2000, Math.ceil((Number(t.maxWords) || Math.ceil((Number(t.minWords) || 0) * 1.5)) * 9)));
+  // An assessed task opens its model only for a real attempt (server-checked too).
+  const wrSubmitMin = (t) => Math.max(1, Math.ceil((Number(t.minWords) || 0) * 0.3));
+  const wrCount = t => (t.trim() ? t.trim().split(/\s+/).length : 0);
+  /* Words that count towards a submission: tokens with at least two letters.
+     Mirrors realWords() in access/worker/src/writing.js (a test keeps them equal). */
+  const wrRealWords = (text) => String(text || '').split(/\s+/)
+    .map((w) => w.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
+    .filter((w) => (w.match(/\p{L}/gu) || []).length >= 2);
+  /* Multi-answer tasks (t.responses, e.g. C2 Teil 1 reformulations): one numbered
+     line per answer, "(1) …\n(2) …". Submission needs every answer, not a word
+     count. Mirrors responseParts() in access/worker/src/writing.js. */
+  const wrMulti = (t) => (t.responses && Number(t.responses.count) > 1 ? Number(t.responses.count) : 0);
+  function wrSplitResponses(text, n) {
+    const parts = Array.from({ length: n }, () => '');
+    let cur = -1;
+    String(text || '').split('\n').forEach((line) => {
+      const m = line.match(/^\((\d{1,2})\)\s?(.*)$/);
+      const k = m ? Number(m[1]) : 0;
+      if (m && k >= 1 && k <= n) { cur = k - 1; parts[cur] = m[2]; }
+      else if (cur >= 0) parts[cur] += '\n' + line;
+    });
+    return parts;
+  }
+  const wrJoinResponses = (parts) => parts.map((s, i) => '(' + (i + 1) + ') ' + String(s).replace(/\s*\n\s*/g, ' ').trim()).join('\n');
+  const wrAnswered = (text, n) => wrSplitResponses(text, n).filter((s) => s.trim()).length;
+  // Bilingual authored text: { en, hi } or a plain string.
+  const wrTx = (v) => (v && typeof v === 'object') ? (wrLang === 'hi' && v.hi ? v.hi : (v.en || '')) : String(v || '');
+
+  function writingTasks() {
+    const W = C.writing || {};
+    if (Array.isArray(W.tasks)) return W.tasks;
+    if (W.prompt) return [{ id: 'w1', kind: 'text', mode: IS_EXAM ? 'exam' : 'practice', prompt: W.prompt, minWords: W.minWords, starters: W.starters || [], placeholder: W.placeholder }];
+    return [];
+  }
+
   function bodyWriting() {
-    const W = C.writing;
-    const card = el('div', { class: 'card' });
-    card.append(
-      el('p', { class: 'lede', id: 'writing-prompt', style: 'font-size:16px;margin-bottom:8px' }, W.prompt),
-      el('div', { class: 'muted', style: 'font-size:13.5px;margin-bottom:16px' }, 'Starters: ', ...W.starters.map(s => el('span', { class: 'de', style: 'margin-right:14px' }, s))));
-    const ta = el('textarea', { class: 'writing-area', placeholder: W.placeholder || '', 'aria-labelledby': 'writing-prompt' });
-    const wc = el('span', {}, '0 words'); const cc = el('span', {}, '0 characters');
-    const meta = el('div', { class: 'writing-meta' }, wc, cc);
-    const fbBtn = el('button', { class: 'btn btn-soft btn-small', style: 'margin-top:14px', type: 'button' }, 'Check length');
-    const fb = el('div', { class: 'writing-feedback', style: 'display:none' });
-    const countWords = t => (t.trim() ? t.trim().split(/\s+/).length : 0);
+    const tasks = writingTasks();
+    const wrap = el('div', { class: 'wr' });
+    const bilingual = tasks.some(t => t.promptHi || (t.situation && t.situation.hi));
+    if (tasks.length > 1 || bilingual) {
+      const top = el('div', { class: 'wr-top' },
+        el('p', { class: 'wr-top-note' }, tasks.length > 1
+          ? tasks.length + ' independent tasks. Do them in any order — each one saves on its own.'
+          : 'Your draft saves automatically in this browser.'));
+      if (bilingual) top.append(wrLangToggle(wrap));
+      wrap.append(top);
+    }
+    const cards = tasks.map((t, i) => writingTask(t, i, tasks.length));
+    wrap.append(...cards.map(c => c.node));
+    wrap._rerender = () => cards.forEach(c => c.relabel());
+    return wrap;
+  }
+
+  function wrLangToggle(wrap) {
+    const seg = el('div', { class: 'wr-lang', role: 'group', 'aria-label': 'Instruction language' });
+    [['en', 'English'], ['hi', 'हिंदी']].forEach(([code, label]) => {
+      const b = el('button', { type: 'button', class: wrLang === code ? 'is-on' : '', 'aria-pressed': wrLang === code ? 'true' : 'false' }, label);
+      b.addEventListener('click', () => {
+        wrLang = code;
+        try { localStorage.setItem(WR_LANG_KEY, code); } catch (e) {}
+        seg.querySelectorAll('button').forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        if (wrap._rerender) wrap._rerender();
+      });
+      seg.append(b);
+    });
+    return seg;
+  }
+
+  // German line with role colours + word popups (same renderer as the Story).
+  function wrGerman(text, cls) {
+    const p = el('p', { class: 'wr-de ' + (cls || '') });
+    renderStoryLine(p, String(text || ''));
+    return p;
+  }
+
+  function writingTask(t, idx, total) {
+    const rec = wrRec(t.id);
+    const exam = t.mode === 'exam';
+    const pending = wrScopeNow === null;   // account check not answered yet
+    // Assessed tasks ship without their models (modelsLocked); the access
+    // Worker hands them out only after submission (POST /writing/model).
+    const hasModels = (Array.isArray(t.models) && t.models.length > 0) || !!t.modelsLocked;
+    const relabels = [];   // re-render bilingual bits on EN/HI switch
+    const bi = (node, value) => { const paint = () => { node.textContent = wrTx(value); }; paint(); relabels.push(paint); return node; };
+    const card = el('article', { class: 'card wr-task', id: 'wr-' + t.id, 'aria-labelledby': 'wr-h-' + t.id });
+
+    // ---- header ----
+    const status = el('span', { class: 'wr-status' });
+    const eyebrow = el('div', { class: 'wr-eyebrow' },
+      el('span', {}, (total > 1 ? 'Task ' + (idx + 1) + ' of ' + total + ' · ' : '') + (WR_KIND[t.kind] || 'Writing')),
+      exam ? el('span', { class: 'wr-chip' }, 'Assessed') : null,
+      status);
+    const title = el('h3', { class: 'wr-title', id: 'wr-h-' + t.id }, t.title || (WR_KIND[t.kind] || 'Writing task'));
+    card.append(eyebrow, title);
+    if (t.exam) card.append(el('div', { class: 'wr-exam' }, t.exam));
+
+    if (t.situation) card.append(bi(el('p', { class: 'wr-situation' }), t.situation));
+    const promptP = el('p', { class: 'wr-prompt', id: 'wr-p-' + t.id });
+    const paintPrompt = () => { promptP.textContent = wrLang === 'hi' && t.promptHi ? t.promptHi : t.prompt; };
+    paintPrompt(); relabels.push(paintPrompt);
+    card.append(promptP);
+    if (t.topic) {
+      const topic = el('div', { class: 'wr-topic' }, el('span', { class: 'wr-label' }, 'Thema'), wrGerman(t.topic.de, 'wr-topic-de'));
+      if (t.topic.en) topic.append(el('p', { class: 'wr-gloss' }, t.topic.en));
+      card.append(topic);
+    }
+
+    // ---- length + register ----
+    const multi = wrMulti(t);
+    const target = multi ? multi + ' answers · one per marked passage' : t.maxWords ? t.minWords + '–' + t.maxWords + ' words' : 'at least ' + t.minWords + ' words';
+    card.append(el('div', { class: 'wr-meta' },
+      el('span', {}, (multi ? 'Format: ' : 'Length: ') + target),
+      t.register ? el('span', {}, WR_REGISTER[t.register] || t.register) : null));
+
+    // ---- source text ----
+    if (t.source) card.append(writingSource(t.source));
+
+    // ---- Inhaltspunkte ----
+    if (Array.isArray(t.points) && t.points.length) {
+      rec.points = rec.points && typeof rec.points === 'object' ? rec.points : {};
+      const list = el('ol', { class: 'wr-points' });
+      t.points.forEach((p, i) => {
+        const id = 'wr-pt-' + t.id + '-' + i;
+        const cb = el('input', { type: 'checkbox', id });
+        cb.checked = !!rec.points[i];
+        cb.addEventListener('change', () => { rec.points[i] = cb.checked; wrPersist(); });
+        const lab = bi(el('label', { for: id }), p);
+        list.append(el('li', {}, cb, lab));
+      });
+      card.append(el('div', { class: 'wr-block' },
+        el('div', { class: 'wr-label' }, 'Inhaltspunkte · tick each point when your text covers it'), list));
+    }
+
+    // ---- phrase bank (tap to insert at the cursor) ----
+    const ta = el('textarea', { class: 'writing-area', lang: 'de', spellcheck: 'false', placeholder: t.placeholder || '', 'aria-labelledby': 'wr-h-' + t.id + ' wr-p-' + t.id });
+    ta.value = rec.text;
+    // Multi-answer task: one field per answer; the hidden textarea holds the joined text.
+    const fields = [];
+    let lastField = null;
+    if (multi) {
+      ta.hidden = true;
+      const vals = wrSplitResponses(rec.text, multi);
+      for (let i = 0; i < multi; i++) {
+        const fid = 'wr-r-' + t.id + '-' + (i + 1);
+        const f = el('textarea', { class: 'writing-area wr-resp-in', id: fid, rows: '2', lang: 'de', spellcheck: 'false' });
+        f.value = vals[i];
+        f.addEventListener('focus', () => { lastField = f; });
+        f.addEventListener('input', () => { ta.value = wrJoinResponses(fields.map((x) => x.value)); ta.dispatchEvent(new Event('input', { bubbles: true })); });
+        fields.push(f);
+      }
+    }
+    const insertTarget = () => (multi ? (lastField || fields.find((f) => !f.value.trim()) || fields[0]) : ta);
+    const groups = Array.isArray(t.redemittel) && t.redemittel.length ? t.redemittel
+      : (Array.isArray(t.starters) && t.starters.length ? [{ label: 'Sentence starters', items: t.starters }] : []);
+    if (groups.length) {
+      const bank = el('details', { class: 'wr-bank' });
+      if (['a1', 'a2', 'b1'].includes(WR_LEVEL)) bank.open = true;
+      bank.append(el('summary', {}, 'Useful phrases', el('span', { class: 'wr-sum-note' }, 'tap to insert')));
+      groups.forEach(g => {
+        const row = el('div', { class: 'wr-bank-row', 'data-no-link': '' });
+        if (g.label) row.append(el('div', { class: 'wr-bank-label' }, wrTx(g.label)));
+        const chips = el('div', { class: 'wr-chips' });
+        g.items.forEach(it => {
+          const de = typeof it === 'string' ? it : it.de;
+          const gloss = typeof it === 'string' ? '' : wrTx(it);
+          const chip = el('button', { type: 'button', class: 'wr-phrase', lang: 'de', title: gloss || 'Insert at cursor', 'aria-label': 'Insert: ' + de + (gloss ? ' (' + gloss + ')' : '') }, de);
+          chip.addEventListener('click', () => wrInsert(insertTarget(), de.replace(/\s*…\s*$/, ' ').replace(/…/g, '').replace(/\s{2,}/g, ' ')));
+          chips.append(chip);
+        });
+        row.append(chips);
+        bank.append(row);
+      });
+      card.append(bank);
+    }
+
+    // ---- the draft ----
+    const counter = el('span', { class: 'wr-count', 'aria-live': 'polite' });
+    const saved = el('span', { class: 'wr-saved' });
+    const bar = el('div', { class: 'wr-bar' }, el('span'));
+    if (multi) {
+      const labels = Array.isArray(t.responses.labels) ? t.responses.labels : [];
+      const list = el('ol', { class: 'wr-resps', 'aria-labelledby': 'wr-h-' + t.id + ' wr-p-' + t.id });
+      fields.forEach((f, i) => list.append(el('li', { class: 'wr-resp' }, el('label', { for: f.id, class: 'wr-label' }, labels[i] || String(i + 1)), f)));
+      card.append(list);
+    }
+    card.append(ta, el('div', { class: 'wr-meter' }, bar, el('div', { class: 'wr-meter-row' }, counter, saved)));
+    let saveTimer = null;
+    function paintCount() {
+      if (multi) {
+        const k = wrAnswered(ta.value, multi);
+        counter.textContent = k + ' of ' + multi + ' answered' + (k < multi ? ' · ' + (multi - k) + ' to go' : '');
+        counter.dataset.state = k === multi ? 'ok' : 'under';
+        bar.firstChild.style.width = Math.round(100 * k / multi) + '%';
+        bar.dataset.state = counter.dataset.state;
+        return;
+      }
+      const n = wrCount(ta.value), min = t.minWords || 0, max = t.maxWords || 0;
+      let state = 'under';
+      if (n >= min && (!max || n <= max)) state = 'ok'; else if (max && n > max) state = 'over';
+      counter.textContent = n + (n === 1 ? ' word' : ' words') + ' · ' + (state === 'ok' ? 'in range' : state === 'over' ? (n - max) + ' over the target' : (min - n) + ' to go');
+      counter.dataset.state = state;
+      bar.firstChild.style.width = Math.min(100, min ? Math.round(100 * n / (max || min)) : 0) + '%';
+      bar.dataset.state = state;
+    }
+    function paintStatus() {
+      const s = rec.submitted ? 'Submitted' : rec.done ? 'Done' : rec.text.trim() ? 'In progress' : 'Not started';
+      status.textContent = s;
+      status.dataset.state = s.toLowerCase().replace(' ', '-');
+    }
     ta.addEventListener('input', () => {
-      wc.textContent = countWords(ta.value) + ' words'; cc.textContent = ta.value.length + ' characters';
+      wrTouched.add(t.id);
+      paintCount();
+      rec.text = ta.value; rec.updated = Date.now();
+      paintStatus();
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { wrPersist(); saved.textContent = 'Saved in this browser'; }, 400);
     });
-    // Deterministic, level-neutral check: length against the task's own
-    // target and sentence count. (It used to count sentences starting with
-    // der/die/das — an A1·Ch3 rule that was wrong for every other task.)
-    // Grammar feedback is Klarweg AI's job, rendered into the slot below.
-    fbBtn.addEventListener('click', () => {
-      const text = ta.value.trim();
-      fb.style.display = 'block';
-      fb.innerHTML = '';
-      if (!text) { fb.appendChild(el('span', { class: 'muted' }, 'Write your text first.')); return; }
-      const words = countWords(text);
-      const sentences = text.split(/[.!?]+(?:\s|$)|\n+/).map(x => x.trim()).filter(Boolean).length;
-      const list = el('div', { class: 'wf-struct' });
-      if (W.minWords) list.appendChild(el('div', {}, '• ' + words + ' words (target: at least ' + W.minWords + '). ' + (words >= W.minWords ? 'Length reached.' : 'Add ' + (W.minWords - words) + ' more.')));
-      else list.appendChild(el('div', {}, '• ' + words + ' words.'));
-      list.appendChild(el('div', {}, '• ' + sentences + (sentences === 1 ? ' sentence.' : ' sentences.')));
-      fb.append(el('div', { class: 'wf-head' }, el('b', {}, 'Length check')), list,
-        el('span', { class: 'muted', style: 'display:block;margin-top:8px;font-size:13px' }, 'This checks length only, not grammar. Compare your sentences with the task and the Grammar section.'));
-    });
-    card.append(ta, meta, fbBtn, fb, aiSlot({
-      kind: 'writing', itemId: 'writing', isExam: IS_EXAM,
+    if (pending) saved.textContent = 'Loading your saved draft…';
+    else if (rec.text) saved.textContent = 'Draft restored';
+    paintCount(); paintStatus();
+
+    // ---- tools: hint · self-check · model · done/submit ----
+    const tools = el('div', { class: 'wr-tools' });
+    const panels = el('div', { class: 'wr-panels' });
+    const openPanel = (key, build) => {
+      const cur = panels.querySelector('[data-panel="' + key + '"]');
+      if (cur) { cur.remove(); tools.querySelector('[data-tool="' + key + '"]').setAttribute('aria-expanded', 'false'); return; }
+      const p = build(); p.dataset.panel = key;
+      panels.prepend(p);
+      tools.querySelector('[data-tool="' + key + '"]').setAttribute('aria-expanded', 'true');
+      relabels.push(() => { if (p.isConnected && p._paint) p._paint(); });
+    };
+    const tool = (key, label, onClick) => {
+      const b = el('button', { type: 'button', class: 'btn btn-soft btn-small wr-tool', 'data-tool': key, 'aria-expanded': 'false' }, label);
+      b.addEventListener('click', onClick);
+      tools.append(b);
+      return b;
+    };
+    if (Array.isArray(t.hints) && t.hints.length) tool('hints', 'Hints', () => openPanel('hints', () => writingHints(t, rec)));
+    if (Array.isArray(t.checklist) && t.checklist.length) tool('check', 'Self-check', () => openPanel('check', () => writingSelfCheck(t, rec, ta)));
+    let modelBtn = null;
+    const openModel = () => {
+      rec.modelSeen = true; wrPersist();
+      openPanel('model', () => writingModels(t, () => { panels.querySelector('[data-panel="model"]').remove(); modelBtn.setAttribute('aria-expanded', 'false'); modelBtn.focus(); }));
+    };
+    const showModel = () => {
+      if (Array.isArray(t.models) && t.models.length) return openModel();
+      // Locked model: fetch it with the submitted text; kept in memory only.
+      const old = panels.querySelector('[data-panel="model-load"]'); if (old) old.remove();
+      const note = el('div', { class: 'wr-panel', 'data-panel': 'model-load', role: 'status' }, el('p', { class: 'wr-gloss' }, 'Loading the model answer…'));
+      panels.prepend(note);
+      modelBtn.disabled = true;
+      const req = window.KWAuth && typeof KWAuth.request === 'function'
+        ? KWAuth.request('/writing/model', { method: 'POST', body: { chapterId: WR_CHAPTER, taskId: t.id, text: rec.text || ta.value } })
+        : Promise.reject(new Error('The Klarweg account service is not available on this page.'));
+      req.then((res) => {
+        if (!res || !Array.isArray(res.models) || !res.models.length) throw new Error('No model answer was returned.');
+        t.models = res.models;
+        note.remove(); modelBtn.disabled = false; openModel(); linkifyDe(panels);
+      }).catch((err) => {
+        modelBtn.disabled = false;
+        note.innerHTML = '';
+        note.append(el('p', {}, 'The model answer could not be loaded. ' + ((err && err.message) || '') + ' Your text is saved — try again in a moment.'));
+      });
+    };
+    if (hasModels) {
+      modelBtn = tool('model', 'Model answer', () => {
+        if (exam && !rec.submitted) return;
+        const open = panels.querySelector('[data-panel="model"]');
+        const early = WR_LEVEL !== 'a1' && !rec.modelSeen && (multi ? wrAnswered(ta.value, multi) < multi : wrCount(ta.value) < Math.ceil((t.minWords || 0) * 0.4));
+        if (!open && early) {
+          if (panels.querySelector('[data-panel="nudge"]')) return;
+          const nudge = el('div', { class: 'wr-panel wr-nudge', 'data-panel': 'nudge', role: 'status' },
+            el('p', {}, 'Try a first draft? Comparing your own text with the model teaches more than reading the model first. You can still open it now.'));
+          const go = el('button', { type: 'button', class: 'btn btn-soft btn-small' }, 'Show the model anyway');
+          const back = el('button', { type: 'button', class: 'btn btn-ghost btn-small' }, 'Keep writing');
+          go.addEventListener('click', () => { nudge.remove(); showModel(); });
+          back.addEventListener('click', () => { nudge.remove(); ta.focus(); });
+          nudge.append(el('div', { class: 'wr-row' }, go, back));
+          panels.prepend(nudge);
+          return;
+        }
+        if (open) { openPanel('model'); return; }
+        showModel();
+      });
+    }
+    const spacer = el('span', { class: 'wr-spacer' });
+    tools.append(spacer);
+    let doneBtn = null, submitBtn = null;
+    function lockDraft() { ta.readOnly = true; ta.classList.add('is-locked'); fields.forEach((f) => { f.readOnly = true; f.classList.add('is-locked'); }); }
+    function afterSubmit() {
+      rec.submitted = true; rec.done = true; rec.text = ta.value; wrPersist();
+      lockDraft(); paintStatus(); wrCheckAllDone();
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitted'; }
+      if (modelBtn) { modelBtn.disabled = false; modelBtn.title = ''; }
+    }
+    /* One gate for every way of submitting an assessed task ("Submit my text"
+       and Klarweg AI's "Submit for examiner feedback"): the text must be a real
+       attempt (same rule as the server, attemptProblem() in writing.js), and the
+       learner confirms once, because submitting locks the text. `button` is
+       the button that was pressed; its first press asks for the confirmation.
+       Returns true when the submission may go ahead. */
+    function submitGate(button, idleLabel) {
+      if (rec.submitted) return true;
+      if (pending) return false;
+      const old = panels.querySelector('[data-panel="too-short"]'); if (old) old.remove();
+      const refuse = (msg, focusEl) => {
+        panels.prepend(el('div', { class: 'wr-panel wr-nudge', 'data-panel': 'too-short', role: 'status' }, el('p', {}, msg)));
+        if (button) { delete button.dataset.confirm; button.textContent = idleLabel; }
+        focusEl.focus(); return false;
+      };
+      if (multi) {
+        const parts = wrSplitResponses(ta.value, multi);
+        const empty = parts.findIndex((s) => !wrRealWords(s).length);
+        if (empty >= 0) return refuse('Answer all ' + multi + ' passages before you submit. Passage ' + (empty + 1) + ' is still empty.', fields[empty]);
+      } else if (exam) {
+        const words = wrRealWords(ta.value), need = wrSubmitMin(t), distinct = Math.ceil(need / 2);
+        if (!ta.value.trim()) { ta.focus(); return false; }
+        if (words.length < need) return refuse('Write at least ' + need + ' words before you submit. An assessed task is checked as a real attempt.', ta);
+        if (new Set(words).size < distinct) return refuse('Your text repeats the same few words. Write at least ' + distinct + ' different words before you submit.', ta);
+      } else if (!ta.value.trim()) { ta.focus(); return false; }
+      if (button && button.dataset.confirm !== '1') {
+        button.dataset.confirm = '1';
+        button.textContent = 'Submit — your text will be locked';
+        return false;
+      }
+      return true;
+    }
+    if (exam) {
+      submitBtn = el('button', { type: 'button', class: 'btn btn-primary btn-small wr-submit' }, rec.submitted ? 'Submitted' : 'Submit my text');
+      submitBtn.disabled = !!rec.submitted;
+      submitBtn.addEventListener('click', () => {
+        if (!submitGate(submitBtn, 'Submit my text')) return;
+        afterSubmit();
+      });
+      tools.append(submitBtn);
+      if (modelBtn && !rec.submitted) { modelBtn.disabled = true; modelBtn.title = 'Available after you submit'; }
+      if (rec.submitted) lockDraft();
+    } else {
+      doneBtn = el('button', { type: 'button', class: 'btn btn-soft btn-small wr-done', 'aria-pressed': rec.done ? 'true' : 'false' });
+      const paintDone = () => { doneBtn.textContent = rec.done ? 'Task done' : 'Mark task done'; doneBtn.classList.toggle('is-done', !!rec.done); doneBtn.setAttribute('aria-pressed', rec.done ? 'true' : 'false'); };
+      paintDone();
+      doneBtn.addEventListener('click', () => {
+        if (!rec.done && !ta.value.trim()) { ta.focus(); return; }
+        rec.done = !rec.done; rec.text = ta.value; wrPersist(); paintDone(); paintStatus();
+        if (rec.done) wrCheckAllDone();
+      });
+      tools.append(doneBtn);
+    }
+    card.append(tools, panels);
+    if (pending) { lockDraft(); tools.querySelectorAll('button').forEach((b) => { b.disabled = true; }); }
+    if (exam && hasModels) card.append(el('p', { class: 'wr-foot' }, 'Assessed task: write without help first. The model answer opens after you submit.'));
+
+    card.append(aiSlot({
+      kind: 'writing', itemId: 'writing.' + t.id, isExam: IS_EXAM,
+      maxChars: IS_EXAM ? 4000 : wrCharLimit(t),
       getText: () => ta.value,
-      lock: () => { ta.readOnly = true; ta.classList.add('is-locked'); },
-      unlock: () => { ta.readOnly = false; ta.classList.remove('is-locked'); }
+      // AI examiner submit: same gate + confirmation as "Submit my text".
+      beforeSubmit: (button, idleLabel) => submitGate(button, idleLabel),
+      // Locked while the check runs; the task counts as submitted only once
+      // the check succeeded (submitted()), so a failed check can be retried.
+      lock: () => { lockDraft(); },
+      submitted: () => { if (exam) afterSubmit(); },
+      unlock: () => { if (!rec.submitted) { ta.readOnly = false; ta.classList.remove('is-locked'); fields.forEach((f) => { f.readOnly = false; f.classList.remove('is-locked'); }); } }
     }));
-    return card;
+    return { node: card, relabel: () => relabels.forEach(f => f()) };
+  }
+
+  // Insert a phrase at the cursor; never replaces what the learner wrote.
+  function wrInsert(ta, phrase) {
+    if (ta.readOnly) return;
+    const s = ta.selectionStart != null ? ta.selectionStart : ta.value.length;
+    const e = ta.selectionEnd != null ? ta.selectionEnd : s;
+    const before = ta.value.slice(0, e === s ? s : e), after = ta.value.slice(e);
+    const pre = before && !/[\s\n]$/.test(before) ? ' ' : '';
+    const text = pre + phrase;
+    ta.value = before + text + after;
+    const pos = before.length + text.length;
+    ta.focus();
+    try { ta.setSelectionRange(pos, pos); } catch (err) {}
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function writingSource(src) {
+    const box = el('section', { class: 'wr-source', 'aria-label': src.title || 'Source text' });
+    box.append(el('div', { class: 'wr-label' }, src.title ? 'Text · ' + src.title : 'Text'));
+    if (src.de) String(src.de).split(/\n+/).forEach(line => { if (line.trim()) box.append(wrGerman(line)); });
+    if (src.table) {
+      const T = src.table;
+      const tbl = el('table', { class: 'wr-table' });
+      if (T.caption) tbl.append(el('caption', {}, T.caption));
+      tbl.append(el('thead', {}, el('tr', {}, ...T.head.map(h => el('th', { scope: 'col' }, h)))));
+      tbl.append(el('tbody', {}, ...T.rows.map(r => el('tr', {}, ...r.map((c, i) => i === 0 ? el('th', { scope: 'row' }, c) : el('td', {}, c))))));
+      box.append(el('div', { class: 'wr-table-wrap' }, tbl));
+      if (T.note) box.append(el('p', { class: 'wr-gloss' }, T.note));
+    }
+    if (src.note) box.append(el('p', { class: 'wr-gloss' }, src.note));
+    return box;
+  }
+
+  /* Hint ladder: per content point, three steps — what to say (guidance),
+     a sentence frame, then one complete example sentence. */
+  function writingHints(t, rec) {
+    rec.hints = rec.hints && typeof rec.hints === 'object' ? rec.hints : {};
+    const p = el('div', { class: 'wr-panel wr-hints', role: 'region', 'aria-label': 'Hints' });
+    p._paint = () => {
+      p.innerHTML = '';
+      p.append(el('div', { class: 'wr-panel-head' }, el('b', {}, 'Hints'), el('span', { class: 'wr-gloss' }, 'One step at a time — open the next step only if you need it.')));
+      t.hints.forEach((h, i) => {
+        const shown = Math.max(1, Math.min(h.steps.length, rec.hints[i] || 1));
+        const label = h.point != null && t.points && t.points[h.point] ? wrTx(t.points[h.point]) : wrTx(h.label || ('Hint ' + (i + 1)));
+        const item = el('div', { class: 'wr-hint' }, el('div', { class: 'wr-hint-label' }, (h.point != null ? (h.point + 1) + ' · ' : '') + label));
+        h.steps.slice(0, shown).forEach((s, k) => {
+          const stepName = k === 0 ? 'Idea' : k === 1 ? 'Frame' : 'Example';
+          const row = el('div', { class: 'wr-hint-step' }, el('span', { class: 'wr-step' }, stepName));
+          if (k === 0) row.append(el('p', {}, wrTx(s))); else row.append(wrGerman(typeof s === 'string' ? s : s.de));
+          item.append(row);
+        });
+        if (shown < h.steps.length) {
+          const more = el('button', { type: 'button', class: 'btn btn-ghost btn-small' }, shown === 1 ? 'Show a sentence frame' : 'Show an example sentence');
+          more.addEventListener('click', () => { rec.hints[i] = shown + 1; wrPersist(); p._paint(); linkifyDe(p); });
+          item.append(more);
+        }
+        p.append(item);
+      });
+    };
+    p._paint();
+    return p;
+  }
+
+  function writingSelfCheck(t, rec, ta) {
+    rec.checks = rec.checks && typeof rec.checks === 'object' ? rec.checks : {};
+    const p = el('div', { class: 'wr-panel wr-check', role: 'region', 'aria-label': 'Self-check' });
+    p._paint = () => {
+      p.innerHTML = '';
+      const n = wrCount(ta.value);
+      const multi = wrMulti(t), k = multi ? wrAnswered(ta.value, multi) : 0;
+      const lenOk = multi ? k === multi : n >= (t.minWords || 0) && (!t.maxWords || n <= t.maxWords);
+      p.append(el('div', { class: 'wr-panel-head' }, el('b', {}, 'Self-check'), el('span', { class: 'wr-gloss' }, 'Read your text once for each line.')));
+      const list = el('ul', { class: 'wr-checklist' });
+      list.append(el('li', { class: 'wr-auto' + (lenOk ? ' is-ok' : '') }, (lenOk ? '✓ ' : '· ') + (multi ? 'Answers: ' + k + ' of ' + multi + ' filled' : 'Length: ' + n + ' words (' + (t.maxWords ? t.minWords + '–' + t.maxWords : 'at least ' + t.minWords) + ')')));
+      t.checklist.forEach((c, i) => {
+        const id = 'wr-ck-' + t.id + '-' + i;
+        const cb = el('input', { type: 'checkbox', id }); cb.checked = !!rec.checks[i];
+        cb.addEventListener('change', () => { rec.checks[i] = cb.checked; wrPersist(); });
+        list.append(el('li', {}, cb, el('label', { for: id }, wrTx(c))));
+      });
+      p.append(list);
+    };
+    p._paint();
+    return p;
+  }
+
+  /* Model answers: one or two versions (Standard / Advanced at B2–C2), each
+     line in German with the Story's EN + HI translation toggle, notes on
+     what makes it work, and — for Advanced — why it is stronger. */
+  function writingModels(t, onHide) {
+    const p = el('div', { class: 'wr-panel wr-model', role: 'region', 'aria-label': 'Model answer' });
+    let which = 0, trans = false;
+    p._paint = () => {
+      p.innerHTML = '';
+      const head = el('div', { class: 'wr-panel-head' }, el('b', {}, 'Model answer'));
+      if (t.models.length > 1) {
+        const tabs = el('div', { class: 'wr-tabs', role: 'tablist' });
+        t.models.forEach((m, i) => {
+          const b = el('button', { type: 'button', role: 'tab', 'aria-selected': i === which ? 'true' : 'false', class: i === which ? 'is-on' : '' }, m.label || (i ? 'Advanced' : 'Standard'));
+          b.addEventListener('click', () => { which = i; p._paint(); linkifyDe(p); });
+          tabs.append(b);
+        });
+        head.append(tabs);
+      }
+      p.append(head);
+      const m = t.models[which];
+      const words = m.lines.map(l => l.de).join(' ');
+      p.append(el('p', { class: 'wr-gloss' }, 'One possible answer (' + wrCount(words) + ' words). Compare it with your text — do not copy it.'));
+      const body = el('div', { class: 'wr-model-text' + (trans ? ' show-trans' : '') });
+      m.lines.forEach(l => {
+        const line = el('div', { class: 'wr-model-line' }, wrGerman(l.de));
+        const tr = el('div', { class: 'wr-trans' });
+        if (l.en && l.en !== l.de) tr.append(el('span', { class: 'st-en' }, l.en));
+        if (l.hi && l.hi !== l.de) tr.append(el('span', { class: 'st-hi' }, l.hi));
+        if (tr.childNodes.length) line.append(tr);
+        body.append(line);
+      });
+      p.append(body);
+      const row = el('div', { class: 'wr-row' });
+      const tb = el('button', { type: 'button', class: 'btn btn-ghost btn-small', 'aria-pressed': trans ? 'true' : 'false' }, trans ? 'Hide translation' : 'Show translation');
+      tb.addEventListener('click', () => { trans = !trans; p._paint(); linkifyDe(p); });
+      const hide = el('button', { type: 'button', class: 'btn btn-ghost btn-small' }, 'Hide model answer');
+      hide.addEventListener('click', onHide);
+      row.append(tb, hide);
+      if (Array.isArray(m.notes) && m.notes.length) {
+        const ul = el('ul', { class: 'wr-notes' });
+        m.notes.forEach(n => ul.append(el('li', {}, wrTx(n))));
+        p.append(el('div', { class: 'wr-block' }, el('div', { class: 'wr-label' }, 'Why it works'), ul));
+      }
+      if (m.why) p.append(el('div', { class: 'wr-why' }, el('div', { class: 'wr-label' }, 'Why the advanced version is stronger'), el('p', {}, wrTx(m.why))));
+      p.append(row);
+    };
+    p._paint();
+    return p;
+  }
+
+  function wrCheckAllDone() {
+    const tasks = writingTasks();
+    if (!tasks.length || state.done.writing) return;
+    if (tasks.every(t => wrStore.tasks[t.id] && wrStore.tasks[t.id].done)) {
+      setDone('writing', true, document.querySelector('#sec-writing .section-complete'));
+    }
   }
 
   // ---- Exercises ----

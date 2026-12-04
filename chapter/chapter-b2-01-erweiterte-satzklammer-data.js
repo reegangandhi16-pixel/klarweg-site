@@ -570,10 +570,211 @@ const CHAPTER = {
 
   // ---------- Writing prompt ----------
   writing: {
-    prompt: 'Write a short report or opinion text (six to eight sentences) about migration, career, or study abroad — using correct left/right sentence brackets throughout, including at least one Perfekt sentence, one modal verb sentence, one Passiv sentence, and one Nebensatz.',
-    starters: ['… hat …', '… muss …', '… wird … werden.', '…, weil … hat.'],
-    placeholder: 'Mein Freund hat letztes Jahr wegen der Chancengleichheit ausgewandert …',
-    minWords: 50
+    tasks: [
+      {
+        id: 'w1',
+        kind: 'opinion',
+        mode: 'practice',
+        prompt: 'Write a short report or opinion text (six to eight sentences) about migration, career, or study abroad — using correct left/right sentence brackets throughout, including at least one Perfekt sentence, one modal verb sentence, one Passiv sentence, and one Nebensatz.',
+        situation: {
+          en: 'A German university blog asks international students: “Was hat sich für Sie durch das Studium im Ausland verändert?”',
+          hi: 'Ek German university blog international students se poochhta hai: “Was hat sich für Sie durch das Studium im Ausland verändert?”'
+        },
+        promptHi: 'Migration, career ya study abroad par chhoti report ya opinion text (6–8 sentences) — poore text mein sahi left/right sentence bracket, kam se kam ek Perfekt sentence, ek modal verb sentence, ek Passiv sentence aur ek Nebensatz.',
+        minWords: 50,
+        points: [
+          { en: 'A Perfekt sentence (hat … verändert)', hi: 'Ek Perfekt sentence (hat … verändert)' },
+          { en: 'A modal sentence (musste … lernen)', hi: 'Ek modal sentence (musste … lernen)' },
+          { en: 'A passive sentence (wird … anerkannt)', hi: 'Ek passive sentence (wird … anerkannt)' },
+          { en: 'A subordinate clause (…, weil … hat)', hi: 'Ek subordinate clause (…, weil … hat)' },
+          { en: 'A clear personal conclusion', hi: 'Saaf personal nateeja' }
+        ],
+        starters: ['… hat …', '… muss …', '… wird … werden.', '…, weil … hat.'],
+        redemittel: [
+          {
+            label: 'Satzklammer',
+            items: [
+              {
+                de: 'Das Studium hat mein Leben verändert.',
+                en: 'Studying has changed my life.',
+                hi: 'Padhai ne meri zindagi badal di.'
+              },
+              {
+                de: 'Ich musste schnell selbstständig werden.',
+                en: 'I had to become independent quickly.',
+                hi: 'Mujhe jaldi apne pairon par khada hona pada.'
+              },
+              {
+                de: 'Mein Abschluss wird in Indien anerkannt.',
+                en: 'My degree is recognised in India.',
+                hi: 'Meri degree India mein maanya hai.'
+              }
+            ]
+          },
+          {
+            label: 'Mittelfeld füllen',
+            items: [
+              {
+                de: '… hat mir in den ersten Monaten sehr …',
+                en: '… helped me a lot in the first months …',
+                hi: '… ne pehle mahinon mein bahut …'
+              },
+              {
+                de: '…, weil ich vorher nie allein gewohnt hatte.',
+                en: '…, because I had never lived alone before.',
+                hi: '…, kyunki main pehle kabhi akela/akeli nahi raha/rahi tha/thi.'
+              }
+            ]
+          }
+        ],
+        hints: [
+          {
+            point: 0,
+            steps: [
+              {
+                en: 'Finite verb in position 2, the rest of the verb at the very end — everything else goes in between.',
+                hi: 'Finite verb position 2 par, baaki verb bilkul end mein — beech mein sab kuch.'
+              },
+              'Das Jahr in … hat mich …',
+              'Das Jahr in Aachen hat mich stärker verändert als jede Reise davor.'
+            ]
+          },
+          {
+            point: 2,
+            steps: [
+              {
+                en: 'Passive: werden in position 2, Partizip II at the end.',
+                hi: 'Passive: werden position 2 par, Partizip II end mein.'
+              },
+              'Mein Abschluss wird …',
+              'Mein Masterabschluss wird zum Glück auch in Indien voll anerkannt.'
+            ]
+          },
+          {
+            point: 3,
+            steps: [
+              {
+                en: 'In a weil-clause the whole verb cluster goes to the end: … gewohnt hatte.',
+                hi: 'weil-clause mein poora verb cluster end mein: … gewohnt hatte.'
+              },
+              '…, weil ich vorher …',
+              'Am Anfang war das schwer, weil ich vorher nie allein gewohnt hatte.'
+            ]
+          }
+        ],
+        checklist: [
+          {
+            en: 'Every main clause: finite verb second, other verb parts last.',
+            hi: 'Har main clause: finite verb doosra, baaki verb parts aakhri.'
+          },
+          {
+            en: 'Perfekt, modal, passive and a subordinate clause all appear.',
+            hi: 'Perfekt, modal, passive aur subordinate clause sab hain.'
+          },
+          {
+            en: 'Long middle fields still read clearly.',
+            hi: 'Lambe middle field bhi saaf padhne mein aate hain.'
+          }
+        ],
+        models: [
+          {
+            label: 'Standard',
+            lines: [
+              {
+                de: 'Das Jahr in Aachen hat mich stärker verändert als jede Reise davor.',
+                en: 'The year in Aachen changed me more than any trip before.',
+                hi: 'Aachen ke saal ne mujhe pehle ki kisi bhi trip se zyada badla.'
+              },
+              {
+                de: 'Am Anfang war es schwer, weil ich vorher nie allein gewohnt hatte.',
+                en: 'At the beginning it was hard, because I had never lived alone before.',
+                hi: 'Shuru mein mushkil tha, kyunki main pehle kabhi akela nahi raha tha.'
+              },
+              {
+                de: 'Ich musste kochen, Formulare ausfüllen und Termine selbst organisieren.',
+                en: 'I had to cook, fill in forms and organise appointments myself.',
+                hi: 'Mujhe khud khaana banana, forms bharna aur appointments organise karne pade.'
+              },
+              {
+                de: 'Mit der Zeit bin ich viel selbstständiger geworden.',
+                en: 'Over time I became much more independent.',
+                hi: 'Waqt ke saath main bahut zyada aatmanirbhar ho gaya.'
+              },
+              {
+                de: 'Auch fachlich habe ich viel gelernt, denn an der Uni wird sehr praxisnah gearbeitet.',
+                en: 'I also learned a lot professionally, because work at the university is very practical.',
+                hi: 'Professionally bhi bahut seekha, kyunki university mein kaam bahut practical tareeke se hota hai.'
+              },
+              {
+                de: 'Mein Masterabschluss wird zum Glück auch in Indien anerkannt.',
+                en: 'Luckily my master’s degree is also recognised in India.',
+                hi: 'Shukr hai meri master’s degree India mein bhi maanya hai.'
+              },
+              {
+                de: 'Ich kann jedem empfehlen, wenigstens ein Semester im Ausland zu verbringen.',
+                en: 'I can recommend everyone to spend at least one semester abroad.',
+                hi: 'Main sabko kam se kam ek semester videsh mein bitaane ki salah deta hoon.'
+              }
+            ],
+            notes: [
+              {
+                en: 'Every main clause keeps the bracket: finite verb in position 2, the rest at the end — Perfekt (hat … verändert), modal (musste … organisieren), passive (wird … gearbeitet, wird … anerkannt).',
+                hi: 'Har main clause bracket rakhta hai: finite verb position 2 par, baaki aakhir mein — Perfekt (hat … verändert), modal (musste … organisieren), passive (wird … gearbeitet, wird … anerkannt).'
+              },
+              {
+                en: 'The weil-clause sends the whole verb group to the end (gewohnt hatte); the final zu-infinitive (zu verbringen) closes the text with a clear recommendation.',
+                hi: 'weil-clause poora verb group aakhir mein bhejta hai (gewohnt hatte); aakhri zu-infinitive (zu verbringen) text ko saaf salaah ke saath band karta hai.'
+              }
+            ]
+          },
+          {
+            label: 'Advanced',
+            lines: [
+              {
+                de: 'Was mich das Jahr in Aachen gelehrt hat, hätte mir kein Lehrbuch beibringen können.',
+                en: 'What the year in Aachen taught me, no textbook could have taught me.',
+                hi: 'Aachen ke saal ne mujhe jo sikhaaya, woh koi textbook nahi sikha sakti thi.'
+              },
+              {
+                de: 'Da ich vorher nie allein gewohnt hatte, musste ich in den ersten Wochen alles – vom Kochen bis zur Anmeldung beim Bürgeramt – selbst herausfinden.',
+                en: 'As I had never lived alone before, in the first weeks I had to figure out everything myself — from cooking to registering at the citizens’ office.',
+                hi: 'Kyunki main pehle kabhi akela nahi raha tha, pehle hafton mein mujhe sab kuch — khaana banane se lekar Bürgeramt mein registration tak — khud samajhna pada.'
+              },
+              {
+                de: 'Gerade diese kleinen Hürden haben mich aber selbstständiger gemacht.',
+                en: 'But it was precisely these small hurdles that made me more independent.',
+                hi: 'Lekin inhi chhoti rukaawaton ne mujhe zyada aatmanirbhar banaaya.'
+              },
+              {
+                de: 'An der Uni wird zudem sehr praxisnah gearbeitet, sodass ich schon im zweiten Semester an einem echten Industrieprojekt mitarbeiten durfte.',
+                en: 'At the university, work is also very practical, so that in my second semester I was already allowed to work on a real industry project.',
+                hi: 'University mein kaam bahut practical hota hai, isliye doosre semester mein hi mujhe ek asli industry project par kaam karne ka mauka mila.'
+              },
+              {
+                de: 'Dass mein Abschluss inzwischen auch in Indien anerkannt wird, erleichtert mir die Rückkehr.',
+                en: 'That my degree is now also recognised in India makes my return easier.',
+                hi: 'Ki meri degree ab India mein bhi maanya hai, isse wapas lautna aasaan hota hai.'
+              },
+              {
+                de: 'Ein Auslandssemester sollte deshalb nicht als Luxus, sondern als Teil der Ausbildung gesehen werden.',
+                en: 'A semester abroad should therefore be seen not as a luxury but as part of one’s education.',
+                hi: 'Isliye videsh mein semester ko luxury nahi, balki padhai ka hissa maana jaana chahiye.'
+              }
+            ],
+            notes: [],
+            why: {
+              en: 'It packs the same story into tighter brackets. Line 1 puts a whole clause in position 1 (Was …, hätte …) and closes with a three-part cluster (hätte … beibringen können). The dash inserts detail into the middle field without breaking the bracket, sodass links cause and result, and the final line combines a modal with a passive (sollte … gesehen werden) plus nicht … sondern. Same content, more control.',
+              hi: 'Yeh wahi kahani kase hue brackets mein kehta hai. Line 1 position 1 mein poora clause rakhti hai (Was …, hätte …) aur teen hisson wale cluster se band hoti hai (hätte … beibringen können). Dash middle field mein detail daalta hai bina bracket tode, sodass kaaran aur nateeja jodta hai, aur aakhri line modal + passive (sollte … gesehen werden) aur nicht … sondern milaati hai. Wahi content, zyada control.'
+            }
+          }
+        ],
+        placeholder: 'Mein Freund hat letztes Jahr wegen der Chancengleichheit ausgewandert …',
+        review: {
+          status: 'claude-draft-reviewed',
+          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.'
+        }
+      }
+    ]
   },
 
   // ---------- Exercises (4 types + transformations, per spec) ----------

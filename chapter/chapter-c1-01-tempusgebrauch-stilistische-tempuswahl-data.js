@@ -548,10 +548,326 @@ readingBArchive: {
 
   // ---------- Writing prompt ----------
   writing: {
-    prompt: 'TASK 1 — Rewrite (150 words): Take a B2-level text written entirely in one tense and rewrite it with deliberate C1 stylistic tense variation (historic present, Plusquamperfekt for background, Futur II for speculation).\n\nTASK 2 — Analytical article (350 words): Write an analytical article demonstrating deliberate stylistic tense variation across at least four different tenses.',
-    starters: ['Der Bericht beginnt im Präsens, obwohl das Ereignis bereits stattgefunden hatte.', 'Die Forscher werden die Ergebnisse schon veröffentlicht haben.'],
-    placeholder: 'Der Wissenschaftler präsentiert heute seine Ergebnisse. Er hatte bereits vor Monaten mit der Untersuchung begonnen...',
-    minWords: 150
+    tasks: [
+      {
+        id: 'w1',
+        kind: 'rewrite',
+        title: 'Stylistic tense variation',
+        mode: 'practice',
+        prompt: 'Rewrite the text below, which is written entirely in Perfekt. Use tenses deliberately: historic present for the dramatic moment, Präteritum for the narration, Plusquamperfekt for background, and Futur II for a speculation at the end. Afterwards, note your three most important changes in one short sentence each.',
+        situation: {
+          en: 'A short personal account of a journalism internship reads flat because every sentence is in the Perfekt. Give it narrative depth.',
+          hi: 'Journalism internship ka ek chhota personal anubhav sapaat lagta hai kyunki har sentence Perfekt mein hai. Ise kahani ki gehraai do.'
+        },
+        promptHi: 'Neeche diya text poori tarah Perfekt mein hai. Ise dobara likho aur tenses soch-samajh kar use karo: dramatic pal ke liye historic present, kahani ke liye Präteritum, background ke liye Plusquamperfekt, aur end mein anumaan ke liye Futur II. Phir apne teen sabse zaroori badlaav ek-ek chhote sentence mein likho.',
+        minWords: 100,
+        maxWords: 170,
+        source: {
+          title: 'Text in one tense',
+          de: 'Ich habe im März ein Praktikum in Hamburg begonnen. Ich habe vorher noch nie in einer großen Redaktion gearbeitet. Am ersten Tag hat plötzlich der Chefredakteur angerufen. Er hat gesagt, dass ein wichtiger Kollege krank geworden ist. Ich habe sofort einen Artikel über eine Demonstration geschrieben. Der Artikel ist am nächsten Morgen auf der Titelseite erschienen. Meine Familie hat ihn wahrscheinlich gelesen.'
+        },
+        points: [
+          { en: 'Präteritum as the narrative tense', hi: 'Kahani ka tense: Präteritum' },
+          {
+            en: 'Plusquamperfekt for the background (noch nie …)',
+            hi: 'Background ke liye Plusquamperfekt (noch nie …)'
+          },
+          { en: 'Historic present for the dramatic moment', hi: 'Dramatic pal ke liye historic present' },
+          {
+            en: 'Futur II for the speculation; then three changes',
+            hi: 'Anumaan ke liye Futur II; phir teen badlaav'
+          }
+        ],
+        starters: ['Im März begann ich …', 'Noch nie hatte ich …', 'Da klingelt plötzlich das Telefon.'],
+        redemittel: [
+          {
+            label: 'Tempus als Stilmittel',
+            items: [
+              { de: 'Noch nie hatte ich …', en: 'Never before had I …', hi: 'Pehle kabhi maine … nahi kiya tha' },
+              {
+                de: 'Da klingelt plötzlich das Telefon.',
+                en: 'Suddenly the phone rings.',
+                hi: 'Tabhi achaanak phone bajta hai.'
+              },
+              {
+                de: 'Sie wird ihn wohl gelesen haben.',
+                en: 'She will probably have read it.',
+                hi: 'Usne shaayad ise padh liya hoga.'
+              }
+            ]
+          }
+        ],
+        hints: [
+          {
+            point: 1,
+            steps: [
+              {
+                en: 'Background before the main story = Plusquamperfekt.',
+                hi: 'Mukhya kahani se pehle ka background = Plusquamperfekt.'
+              },
+              'Noch nie zuvor hatte ich …',
+              'Noch nie zuvor hatte ich in einer so großen Redaktion gearbeitet.'
+            ]
+          },
+          {
+            point: 2,
+            steps: [
+              {
+                en: 'Switch to the present exactly at the turning point, and back to Präteritum afterwards.',
+                hi: 'Theek mod par present mein jao, aur baad mein wapas Präteritum mein.'
+              },
+              'Schon am ersten Tag … plötzlich …',
+              'Schon am ersten Tag klingelt plötzlich das Telefon.'
+            ]
+          },
+          {
+            point: 3,
+            steps: [
+              {
+                en: 'wahrscheinlich + Perfekt → wohl + Futur II.',
+                hi: 'wahrscheinlich + Perfekt → wohl + Futur II.'
+              },
+              'Meine Familie wird …',
+              'Meine Familie wird ihn wohl gelesen haben.'
+            ]
+          }
+        ],
+        checklist: [
+          { en: 'Four tenses used for a reason.', hi: 'Chaar tenses, har ek kisi wajah se.' },
+          { en: 'All facts of the original kept.', hi: 'Original ke saare facts rakhe.' },
+          { en: 'Three changes noted.', hi: 'Teen badlaav likhe.' }
+        ],
+        models: [
+          {
+            label: 'Model',
+            lines: [
+              {
+                de: 'Im März begann ich ein Praktikum in einer Hamburger Redaktion. Noch nie zuvor hatte ich in einer so großen Redaktion gearbeitet.',
+                en: 'In March I began an internship at a Hamburg newsroom. Never before had I worked in such a large newsroom.',
+                hi: 'March mein maine Hamburg ke ek newsroom mein internship shuru ki. Isse pehle maine kabhi itne bade newsroom mein kaam nahi kiya tha.'
+              },
+              {
+                de: 'Doch schon am ersten Tag klingelt plötzlich das Telefon: Der Chefredakteur ist am Apparat. Ein wichtiger Kollege sei krank geworden, sagt er knapp. Ohne zu zögern, setze ich mich an einen Artikel über eine Demonstration.',
+                en: 'But on the very first day the phone suddenly rings: it is the editor-in-chief. An important colleague has fallen ill, he says briefly. Without hesitating, I sit down to write an article about a demonstration.',
+                hi: 'Lekin pehle hi din achaanak phone bajta hai: chief editor line par hain. Ek zaroori colleague beemar ho gaya hai, woh chhota sa kehte hain. Bina jhijhak main ek demonstration par article likhne baith jaata hoon.'
+              },
+              {
+                de: 'Am nächsten Morgen erschien der Text auf der Titelseite. Meine Familie wird ihn wohl gelesen haben.',
+                en: 'The next morning the text appeared on the front page. My family will probably have read it.',
+                hi: 'Agli subah text front page par chhapa. Mere parivaar ne ise shaayad padh liya hoga.'
+              },
+              {
+                de: 'Meine wichtigsten Änderungen: 1. Die Erzählung steht im Präteritum, die Vorgeschichte im Plusquamperfekt. 2. Den Anruf und meine Reaktion habe ich ins historische Präsens gesetzt, damit der Höhepunkt unmittelbar wirkt. 3. Die unsichere Annahme am Ende steht im Futur II.',
+                en: 'My most important changes: 1. The narrative is in the Präteritum, the background in the Plusquamperfekt. 2. I put the call and my reaction into the historic present so that the climax feels immediate. 3. The uncertain assumption at the end is in the Futur II.',
+                hi: 'Mere sabse zaroori badlaav: 1. Kahani Präteritum mein hai, pehle ki baat Plusquamperfekt mein. 2. Call aur meri pratikriya ko maine historic present mein rakha taaki climax seedha mehsoos ho. 3. End ka anishchit anumaan Futur II mein hai.'
+              }
+            ],
+            notes: [
+              {
+                en: 'Plusquamperfekt (hatte … gearbeitet) places the inexperience before the story begins and explains why the call is dramatic.',
+                hi: 'Plusquamperfekt (hatte … gearbeitet) anubhavheenta ko kahani shuru hone se pehle rakhta hai aur samjhaata hai ki call dramatic kyon hai.'
+              },
+              {
+                en: 'The switch into the present (klingelt, ist, sagt, setze) is framed by Präteritum on both sides — that contrast is what makes the historic present work.',
+                hi: 'Present mein badlaav (klingelt, ist, sagt, setze) dono taraf Präteritum se ghira hai — yahi contrast historic present ko asardaar banata hai.'
+              },
+              {
+                en: 'The editor’s words become reported speech in Konjunktiv I (sei krank geworden), which is more elegant than a dass-clause in the Perfekt.',
+                hi: 'Editor ke shabd Konjunktiv I mein reported speech bante hain (sei krank geworden), jo Perfekt wale dass-clause se zyada sundar hai.'
+              },
+              {
+                en: 'wahrscheinlich gelesen → wird wohl gelesen haben: Futur II expresses an assumption about a completed past event; wohl replaces wahrscheinlich.',
+                hi: 'wahrscheinlich gelesen → wird wohl gelesen haben: Futur II poori ho chuki beeti ghatna ke baare mein anumaan batata hai; wohl, wahrscheinlich ki jagah leta hai.'
+              }
+            ],
+            why: {
+              en: 'Every fact of the original is still there, but the tenses now do narrative work: background, story, climax and speculation each have their own time layer. The text becomes shorter and more vivid at the same time, which is exactly what C1 stylistic tense choice is for.',
+              hi: 'Original ka har fact maujood hai, lekin ab tenses kahani ka kaam karte hain: background, kahani, climax aur anumaan, har ek ki apni samay-parat hai. Text ek saath chhota aur zyada jeevant ho jaata hai — C1 ki stylistic tense choice isi ke liye hai.'
+            }
+          }
+        ],
+        review: {
+          status: 'claude-draft-reviewed',
+          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.'
+        }
+      },
+      {
+        id: 'w2',
+        kind: 'text',
+        title: 'Analytical article',
+        mode: 'practice',
+        prompt: 'Write an analytical article demonstrating deliberate stylistic tense variation across at least four different tenses.',
+        topic: {
+          de: 'Wie hat sich das Reisen in den letzten hundert Jahren verändert – und wohin wird es sich entwickeln?',
+          en: 'How has travel changed over the last hundred years — and where is it heading?'
+        },
+        situation: {
+          en: 'Topic: “Wie hat sich das Reisen in den letzten hundert Jahren verändert – und wohin wird es sich entwickeln?” A travel magazine’s anniversary issue asks for a reflective article.',
+          hi: 'Topic: “Wie hat sich das Reisen in den letzten hundert Jahren verändert – und wohin wird es sich entwickeln?” Ek travel magazine ka anniversary issue ek chintanshil article maangta hai.'
+        },
+        promptHi: 'Ek analytical article likho jisme kam se kam chaar alag tenses soch-samajh kar, stylistic tareeke se use hon.',
+        minWords: 200,
+        maxWords: 260,
+        points: [
+          { en: 'The past: Präteritum and Plusquamperfekt', hi: 'Ateet: Präteritum aur Plusquamperfekt' },
+          { en: 'Developments up to today: Perfekt and Präsens', hi: 'Aaj tak ke badlaav: Perfekt aur Präsens' },
+          {
+            en: 'The future: Futur I for predictions, Futur II for completed future',
+            hi: 'Bhavishya: anumaan ke liye Futur I, poore ho chuke bhavishya ke liye Futur II'
+          },
+          { en: 'A clear line of argument, not a list of tenses', hi: 'Saaf tark ki rekha, tenses ki list nahi' }
+        ],
+        starters: ['Vor hundert Jahren reiste man …', 'Heute …', 'In zwanzig Jahren wird man …'],
+        redemittel: [
+          {
+            label: 'Zeitschichten',
+            items: [
+              {
+                de: 'Vor hundert Jahren reiste man …',
+                en: 'A hundred years ago people travelled …',
+                hi: 'Sau saal pehle log … safar karte the'
+              },
+              {
+                de: 'Seitdem hat sich … grundlegend verändert.',
+                en: 'Since then … has changed fundamentally.',
+                hi: 'Tab se … poori tarah badal gaya hai.'
+              },
+              { de: 'In zwanzig Jahren wird man …', en: 'In twenty years people will …', hi: 'Bees saal mein log …' },
+              {
+                de: 'Bis dahin wird … geworden sein.',
+                en: 'By then … will have become …',
+                hi: 'Tab tak … ho chuka hoga.'
+              }
+            ]
+          }
+        ],
+        hints: [
+          {
+            point: 0,
+            steps: [
+              { en: 'Open with a concrete scene from the past.', hi: 'Ateet ke ek thos drishya se shuru karo.' },
+              'Wer vor hundert Jahren …',
+              'Wer vor hundert Jahren eine Reise unternahm, brauchte vor allem Zeit und Geld.'
+            ]
+          },
+          {
+            point: 1,
+            steps: [
+              {
+                en: 'Perfekt for change that still matters today.',
+                hi: 'Aise badlaav ke liye Perfekt jo aaj bhi maayne rakhta hai.'
+              },
+              'Seitdem hat …',
+              'Seitdem hat sich das Reisen grundlegend verändert.'
+            ]
+          },
+          {
+            point: 2,
+            steps: [
+              {
+                en: 'Futur II for something that will be complete by a future point.',
+                hi: 'Aisi baat ke liye Futur II jo kisi bhavishya ke samay tak poori ho chuki hogi.'
+              },
+              'Bis 2045 wird …',
+              'Ob elektrische Flugzeuge bis 2045 Alltag geworden sein werden, bleibt offen.'
+            ]
+          }
+        ],
+        checklist: [
+          { en: 'At least four tenses, each with a function.', hi: 'Kam se kam chaar tenses, har ek ka kaam.' },
+          { en: 'Past, present and future of travel.', hi: 'Safar ka ateet, vartmaan aur bhavishya.' },
+          { en: '200–260 words.', hi: '200–260 words.' }
+        ],
+        models: [
+          {
+            label: 'Standard',
+            lines: [
+              {
+                de: 'Wer vor hundert Jahren eine Reise unternahm, brauchte vor allem Zeit und Geld. Eine Fahrt von Hamburg nach New York dauerte mit dem Dampfer mehr als eine Woche, und nur wenige Menschen konnten sich eine solche Reise leisten. Die meisten waren nie weiter als bis in die nächste größere Stadt gekommen.',
+                en: 'Anyone who went on a journey a hundred years ago needed time and money above all. A trip from Hamburg to New York by steamer took more than a week, and only a few people could afford such a journey. Most had never got further than the nearest larger town.',
+                hi: 'Sau saal pehle jo safar karta tha, use sabse zyada samay aur paisa chahiye tha. Hamburg se New York steamer se ek hafte se zyada lagta tha, aur bahut kam log aisa safar afford kar sakte the. Zyada tar log kabhi paas ke bade shehar se aage nahi gaye the.'
+              },
+              {
+                de: 'Seitdem hat sich das Reisen grundlegend verändert. Nach dem Zweiten Weltkrieg haben Auto und Flugzeug den Tourismus für breite Schichten geöffnet. Heute fliegt man für ein Wochenende nach Barcelona, bucht Hotels mit wenigen Klicks und teilt die Fotos noch am selben Abend.',
+                en: 'Since then, travel has changed fundamentally. After the Second World War, cars and planes opened tourism to broad sections of society. Today people fly to Barcelona for a weekend, book hotels with a few clicks and share the photos the same evening.',
+                hi: 'Tab se safar poori tarah badal gaya hai. Doosre vishwa yuddh ke baad car aur hawai jahaaz ne tourism ko aam logon ke liye khol diya. Aaj log weekend ke liye Barcelona udte hain, kuch clicks mein hotel book karte hain aur usi shaam photos share karte hain.'
+              },
+              {
+                de: 'Doch dieser Komfort hat einen Preis. Der Flugverkehr verursacht einen erheblichen Teil der klimaschädlichen Emissionen, und beliebte Orte leiden unter dem Massentourismus. Venedig etwa verlangt inzwischen an bestimmten Tagen eine Eintrittsgebühr.',
+                en: 'But this comfort comes at a price. Air travel causes a considerable share of climate-damaging emissions, and popular places suffer from mass tourism. Venice, for example, now charges an entry fee on certain days.',
+                hi: 'Lekin is aaram ki keemat hai. Hawai safar climate ko nuksaan pahunchane wale emissions ka bada hissa paida karta hai, aur lokpriya jagah mass tourism se pareshaan hain. Jaise Venice ab kuch dinon par entry fee leta hai.'
+              },
+              {
+                de: 'Gleichzeitig hat sich verändert, warum wir reisen. Früher war man vor allem unterwegs, um Verwandte zu besuchen oder Arbeit zu finden. Heute suchen viele Menschen Erholung, Abenteuer oder einfach schöne Bilder für soziale Medien. Das Reisen ist vom seltenen Ereignis zu einem gewöhnlichen Konsumgut geworden.',
+                en: 'At the same time, why we travel has changed. In the past, people travelled mainly to visit relatives or find work. Today many people seek relaxation, adventure or simply beautiful pictures for social media. Travel has gone from a rare event to an ordinary consumer good.',
+                hi: 'Saath hi yeh bhi badla hai ki hum safar kyon karte hain. Pehle log zyada tar rishtedaaron se milne ya kaam dhoondhne ke liye nikalte the. Aaj bahut log aaraam, adventure ya bas social media ke liye sundar tasveerein dhoondhte hain. Safar ek durlabh ghatna se aam upbhog ki cheez ban gaya hai.'
+              },
+              {
+                de: 'Wohin wird sich das Reisen entwickeln? Vermutlich werden Menschen in zwanzig Jahren bewusster reisen: seltener, dafür länger und häufiger mit dem Zug. Bis dahin wird sich auch die Technik weiterentwickelt haben. Ob elektrische Flugzeuge bis 2045 Alltag geworden sein werden, bleibt allerdings offen.',
+                en: 'Where will travel go from here? People will probably travel more consciously in twenty years: less often, but for longer and more often by train. By then, technology will also have developed further. Whether electric planes will have become everyday by 2045, however, remains open.',
+                hi: 'Safar kis disha mein jaayega? Shaayad bees saal mein log zyada soch-samajh kar safar karenge: kam baar, lekin lambe samay ke liye aur zyada train se. Tab tak technology bhi aage badh chuki hogi. Kya 2045 tak electric hawai jahaaz aam ho chuke honge, yeh abhi khula hai.'
+              }
+            ],
+            notes: [
+              {
+                en: 'Präteritum (unternahm, dauerte) narrates the past; Plusquamperfekt (waren … gekommen) goes one layer further back.',
+                hi: 'Präteritum (unternahm, dauerte) ateet sunata hai; Plusquamperfekt (waren … gekommen) ek parat aur peeche jaata hai.'
+              },
+              {
+                en: 'Perfekt (hat sich verändert, haben geöffnet) links the past to the present; Präsens describes today.',
+                hi: 'Perfekt (hat sich verändert, haben geöffnet) ateet ko vartmaan se jodta hai; Präsens aaj ka varnan karta hai.'
+              },
+              {
+                en: 'Futur I (werden reisen) predicts; Futur II (wird sich weiterentwickelt haben, geworden sein werden) looks back from a future point.',
+                hi: 'Futur I (werden reisen) bhavishyavaani karta hai; Futur II (wird sich weiterentwickelt haben, geworden sein werden) bhavishya ke ek samay se peeche dekhta hai.'
+              }
+            ]
+          },
+          {
+            label: 'Advanced',
+            lines: [
+              {
+                de: 'Sommer 1925, Hafen von Bremerhaven: Ein junger Lehrer geht an Bord eines Ozeandampfers. Neun Tage wird die Überfahrt nach New York dauern. Monatelang hatte er für dieses Ticket gespart, und niemand in seinem Dorf war je so weit gereist.',
+                en: 'Summer 1925, the port of Bremerhaven: a young teacher boards an ocean liner. The crossing to New York will take nine days. He had saved for months for this ticket, and no one in his village had ever travelled so far.',
+                hi: 'Garmi 1925, Bremerhaven ka bandargaah: ek yuva teacher ek samudri jahaaz par chadhta hai. New York tak ka safar nau din chalega. Usne is ticket ke liye mahino bachat ki thi, aur uske gaanv mein koi kabhi itni door nahi gaya tha.'
+              },
+              {
+                de: 'Was damals ein einmaliges Abenteuer war, ist heute Routine. Spätestens seit den Siebzigerjahren haben Pauschalreisen, Charterflüge und schließlich Billigairlines das Reisen demokratisiert. Wer heute von Frankfurt nach Delhi fliegt, ist nach rund acht Stunden am Ziel und plant den nächsten Urlaub oft schon auf dem Rückflug.',
+                en: 'What was then a once-in-a-lifetime adventure is routine today. Since the seventies at the latest, package holidays, charter flights and finally low-cost airlines have democratised travel. Anyone flying from Frankfurt to Delhi today arrives after about eight hours and often plans the next holiday on the return flight.',
+                hi: 'Jo tab zindagi mein ek baar ka adventure tha, woh aaj routine hai. Kam se kam sattar ke dashak se package tours, charter flights aur aakhir mein low-cost airlines ne safar ko sabke liye khol diya. Aaj jo Frankfurt se Delhi udta hai, woh lagbhag aath ghante mein pahunch jaata hai aur aksar wapasi ki flight mein hi agli chhutti plan karta hai.'
+              },
+              {
+                de: 'Mit der Geschwindigkeit hat sich auch der Charakter des Reisens gewandelt. Während der Lehrer von 1925 Wochen damit verbracht hatte, sich auf die fremde Welt vorzubereiten, landen wir heute oft, ohne mehr als den Wetterbericht gelesen zu haben. Das Ziel ist näher gerückt, die Fremde dagegen ist uns ferner geworden.',
+                en: 'With speed, the character of travel has changed too. While the teacher of 1925 had spent weeks preparing for the foreign world, today we often land without having read more than the weather forecast. The destination has moved closer, while the foreign has moved further away from us.',
+                hi: 'Raftaar ke saath safar ka swabhaav bhi badla hai. Jahan 1925 ke teacher ne anjaani duniya ki taiyaari mein hafte bitaaye the, wahan aaj hum aksar sirf weather report padhkar utar jaate hain. Manzil paas aa gayi hai, lekin anjaanapan humse aur door ho gaya hai.'
+              },
+              {
+                de: 'Diese Entwicklung hat allerdings ihre Schattenseiten. Der Luftverkehr zählt zu den am schnellsten wachsenden Emissionsquellen, und Städte wie Venedig oder Amsterdam ringen darum, den Ansturm der Besucher zu begrenzen.',
+                en: 'This development has its downsides, however. Air traffic is one of the fastest-growing sources of emissions, and cities such as Venice or Amsterdam are struggling to limit the rush of visitors.',
+                hi: 'Lekin is vikaas ke andhere pehlu bhi hain. Hawai yaatayaat sabse tezi se badhte emission sources mein se hai, aur Venice ya Amsterdam jaise shehar visitors ki bheed seemit karne ke liye jojh rahe hain.'
+              },
+              {
+                de: 'Wie werden wir in zwanzig Jahren reisen? Vieles spricht dafür, dass sich ein bewussteres Reisen durchsetzen wird: weniger Kurztrips, längere Aufenthalte, mehr Nachtzüge. Ob die Luftfahrt bis dahin klimaneutral geworden sein wird, ist ungewiss. Sicher ist nur: Künftige Generationen werden auf unsere Wochenendflüge ähnlich staunend zurückblicken wie wir auf die neuntägige Überfahrt von 1925.',
+                en: 'How will we travel in twenty years? There is much to suggest that more conscious travel will prevail: fewer short trips, longer stays, more night trains. Whether aviation will have become climate-neutral by then is uncertain. Only one thing is sure: future generations will look back on our weekend flights with the same astonishment as we look back on the nine-day crossing of 1925.',
+                hi: 'Bees saal mein hum kaise safar karenge? Bahut kuch is baat ki taraf ishaara karta hai ki zyada soch-samajh wala safar haavi hoga: kam chhoti trips, lambe pravaas, zyada night trains. Kya tab tak aviation climate-neutral ho chuka hoga, yeh anishchit hai. Bas ek baat pakki hai: aane wali peedhiyaan hamari weekend flights ko usi hairaani se dekhengi jaise hum 1925 ke nau din ke safar ko dekhte hain.'
+              }
+            ],
+            notes: [],
+            why: {
+              en: 'The article uses six tenses, and each has a narrative job: the historic present (geht an Bord) pulls the reader into 1925, Futur I inside that scene (wird dauern) creates suspense, the Plusquamperfekt (hatte gespart) supplies the backstory, Perfekt and Präsens trace the change to today, and Futur II (geworden sein wird) speculates about a completed future. The closing sentence returns to the 1925 crossing, so the tenses also build the frame of the text.',
+              hi: 'Article chhe tenses use karta hai, aur har ek ka kahani mein kaam hai: historic present (geht an Bord) reader ko 1925 mein le jaata hai, us drishya ke andar Futur I (wird dauern) utsukta banata hai, Plusquamperfekt (hatte gespart) pichhli kahani deta hai, Perfekt aur Präsens aaj tak ka badlaav dikhaate hain, aur Futur II (geworden sein wird) poore ho chuke bhavishya par anumaan lagaata hai. Aakhri sentence 1925 ke safar par lautta hai, isliye tenses text ka frame bhi banaate hain.'
+            }
+          }
+        ],
+        review: {
+          status: 'claude-draft-reviewed',
+          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.',
+          flags: [
+            'Historical details (steamer crossing ~9 days, Hamburg–New York >1 week in the 1920s; Venice entry fee on certain days since 2024; Frankfurt–Delhi ~8 h) are general knowledge, not sourced — reviewer to confirm.'
+          ]
+        }
+      }
+    ]
   },
 
   // ---------- Exercises ----------

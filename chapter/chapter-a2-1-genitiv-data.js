@@ -536,10 +536,138 @@ const CHAPTER = {
 
   // ---------- Writing prompt ----------
   writing: {
-    prompt: 'Write five sentences about your family\u2019s and friends\u2019 belongings using Name + s \u2014 for example your dad\u2019s car, your sister\u2019s phone, a friend\u2019s bicycle. Use at least one name ending in s, x or z (apostrophe only!), and try words from this chapter: das Handy, die Note, der Verein, gemeinsam, ganz.',
-    starters: ['Papas Auto ist \u2026', 'Mamas Handy liegt \u2026', 'Das ist \u2026s Buch.', 'Max\u2019 Fahrrad \u2026'],
-    placeholder: 'Papas Auto ist ganz neu. Anitas Handy liegt auf dem Tisch \u2026',
-    minWords: 20
+    tasks: [
+      {
+        id: 'w1',
+        kind: 'sentences',
+        mode: 'practice',
+        prompt: 'Write five sentences about your family’s and friends’ belongings using Name + s — for example your dad’s car, your sister’s phone, a friend’s bicycle. Use at least one name ending in s, x or z (apostrophe only!), and try words from this chapter: das Handy, die Note, der Verein, gemeinsam, ganz.',
+        situation: {
+          en: 'After a family trip, everyone’s things are mixed up in the car. You sort out what belongs to whom.',
+          hi: 'Family trip ke baad sabki cheezein car mein mix ho gayi hain. Aap sort karte ho ki kya kiska hai.'
+        },
+        promptHi: 'Family aur dosto ki cheezon ke baare mein Name + s ke saath paanch sentences — jaise papa ki car, behen ka phone, dost ki cycle. Kam se kam ek naam jo s, x ya z par khatam ho (sirf apostrophe!), aur chapter ke words: das Handy, die Note, der Verein, gemeinsam, ganz.',
+        minWords: 20,
+        points: [
+          { en: 'Five belongings with Name + s', hi: 'Name + s ke saath paanch cheezein' },
+          {
+            en: 'One name ending in s, x or z (apostrophe only)',
+            hi: 's, x ya z par khatam ek naam (sirf apostrophe)'
+          },
+          { en: 'Words from the chapter', hi: 'Chapter ke words' }
+        ],
+        starters: ['Papas Auto ist …', 'Mamas Handy liegt …', 'Das ist …s Buch.', 'Max’ Fahrrad …'],
+        redemittel: [
+          {
+            label: 'Name + s',
+            items: [
+              { de: 'Papas Auto', en: 'Dad’s car', hi: 'Papa ki car' },
+              { de: 'Priyas Handy', en: 'Priya’s phone', hi: 'Priya ka phone' },
+              { de: 'Klaus’ Rucksack', en: 'Klaus’s backpack', hi: 'Klaus ka backpack' }
+            ]
+          },
+          {
+            label: 'Wem gehört das? · whose?',
+            items: [
+              { de: 'Wessen Jacke ist das?', en: 'Whose jacket is that?', hi: 'Yeh kiski jacket hai?' },
+              { de: 'Das ist Omas Tasche.', en: 'That is Grandma’s bag.', hi: 'Yeh daadi ka bag hai.' },
+              { de: 'die Jacke von meinem Bruder', en: 'my brother’s jacket', hi: 'mere bhai ki jacket' }
+            ]
+          }
+        ],
+        hints: [
+          {
+            point: 0,
+            steps: [
+              {
+                en: 'Add -s with no apostrophe: Annas Buch, Papas Auto.',
+                hi: 'Bina apostrophe -s jodo: Annas Buch, Papas Auto.'
+              },
+              '…s Handy liegt …',
+              'Priyas Handy liegt unter dem Sitz.'
+            ]
+          },
+          {
+            point: 1,
+            steps: [
+              {
+                en: 'Names ending in s, ß, x, z only get an apostrophe: Max’ Ball.',
+                hi: 's, ß, x, z wale naamon par sirf apostrophe: Max’ Ball.'
+              },
+              '…’ … ist …',
+              'Klaus’ Rucksack ist ganz nass.'
+            ]
+          },
+          {
+            point: 2,
+            steps: [
+              {
+                en: 'No article before Name + s: Papas Auto, not das Papas Auto.',
+                hi: 'Name + s se pehle article nahi: Papas Auto, das Papas Auto nahi.'
+              },
+              'Wessen … ist das? — Das ist …s …',
+              'Wessen Trikot ist das? — Das ist Rohans Trikot vom Fußballverein.'
+            ]
+          }
+        ],
+        checklist: [
+          { en: 'No apostrophe in Annas, Papas.', hi: 'Annas, Papas mein apostrophe nahi.' },
+          { en: 'Apostrophe only after s/x/z names.', hi: 's/x/z naamon ke baad sirf apostrophe.' },
+          { en: 'No der/die/das before Name + s.', hi: 'Name + s se pehle der/die/das nahi.' }
+        ],
+        models: [
+          {
+            label: 'Model',
+            lines: [
+              {
+                de: 'Nach dem Ausflug ist das Auto ganz voll.',
+                en: 'After the trip the car is completely full.',
+                hi: 'Trip ke baad car poori bhari hui hai.'
+              },
+              {
+                de: 'Priyas Handy liegt unter dem Sitz, und Mamas Sonnenbrille ist im Kofferraum.',
+                en: 'Priya’s phone is under the seat, and Mum’s sunglasses are in the boot.',
+                hi: 'Priya ka phone seat ke neeche hai, aur mummy ke sunglasses dicky mein hain.'
+              },
+              {
+                de: 'Klaus’ Rucksack ist ganz nass – er war am See.',
+                en: 'Klaus’s backpack is completely wet — he was at the lake.',
+                hi: 'Klaus ka backpack poora geela hai — woh jheel par tha.'
+              },
+              {
+                de: 'Wessen Trikot ist das? Das ist Rohans Trikot vom Fußballverein.',
+                en: 'Whose shirt is this? It is Rohan’s football-club shirt.',
+                hi: 'Yeh kiski jersey hai? Yeh Rohan ki football club wali jersey hai.'
+              },
+              {
+                de: 'Papas Auto ist jetzt leer, und wir räumen gemeinsam auf.',
+                en: 'Dad’s car is empty now, and we tidy up together.',
+                hi: 'Papa ki car ab khaali hai, aur hum saath mein saaf karte hain.'
+              }
+            ],
+            notes: [
+              {
+                en: 'Priyas, Mamas, Rohans, Papas — plain -s, no apostrophe.',
+                hi: 'Priyas, Mamas, Rohans, Papas — seedha -s, apostrophe nahi.'
+              },
+              {
+                en: 'Klaus’: the name ends in s, so only an apostrophe.',
+                hi: 'Klaus’: naam s par khatam, isliye sirf apostrophe.'
+              },
+              {
+                en: 'Wessen …? asks “whose” — the answer uses Name + s.',
+                hi: 'Wessen …? “kiska” poochhta hai — jawab Name + s se.'
+              }
+            ]
+          }
+        ],
+        placeholder: 'Papas Auto ist ganz neu. Anitas Handy liegt auf dem Tisch …',
+        review: {
+          status: 'claude-draft-reviewed',
+          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.'
+        }
+      }
+    ]
   },
 
   // ---------- Exercises (4 types) ----------

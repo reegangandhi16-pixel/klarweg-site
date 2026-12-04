@@ -460,9 +460,130 @@ const CHAPTER = {
   ],
 
   writing: {
-    prompt: 'Spell three German words out loud, then write them: their letters, then the whole word. Use the letter names you learned (e.g. "Buch = bay, oo, tsay, hah").',
-    starters: ['Apfel = …', 'Buch = …', 'Zeit = …'],
-    minWords: 9
+    tasks: [
+      {
+        id: 'w1',
+        kind: 'letter',
+        mode: 'practice',
+        prompt: 'Spell three German words. Say each letter using its German name; write the letters and then the whole word. Example: you say “bay, oo, tsay, hah” and write B – U – C – H → Buch.',
+        situation: {
+          en: 'A German friend asks you on the phone how to write three words. You spell them letter by letter.',
+          hi: 'Ek German dost phone par poochhta hai ki teen words kaise likhte hain. Aap unhe letter-by-letter spell karte ho.'
+        },
+        promptHi: 'Teen German words spell karo. Har letter ko uske German naam se bolo; pehle letters likho, phir poora word. Example: aap “bay, oo, tsay, hah” bolte ho aur B – U – C – H → Buch likhte ho.',
+        minWords: 9,
+        points: [
+          { en: 'Choose three words from the chapter', hi: 'Chapter se teen words chuno' },
+          { en: 'Say each letter by its German name and write the letter', hi: 'Har letter ko German naam se bolo aur letter likho' },
+          { en: 'Write the whole word at the end', hi: 'Aakhir mein poora word likho' }
+        ],
+        starters: ['A – P – F – E – L → …', 'B – U – C – H → …', 'Z – E – I – T → …'],
+        redemittel: [
+          {
+            label: 'Buchstabieren · spelling',
+            items: [
+              { de: 'B wie Buch', en: 'B as in Buch', hi: 'B jaise Buch' },
+              { de: 'Wie schreibt man das?', en: 'How do you write that?', hi: 'Yeh kaise likhte hain?' },
+              { de: 'Noch einmal, bitte.', en: 'Once more, please.', hi: 'Ek baar aur, please.' }
+            ]
+          },
+          {
+            label: 'Besondere Buchstaben · special letters',
+            items: [
+              { de: 'ä (a-Umlaut)', en: 'ä (a umlaut)', hi: 'ä (a umlaut)' },
+              { de: 'ß (Eszett)', en: 'ß (sharp s)', hi: 'ß (eszett)' },
+              { de: 'großes K', en: 'capital K', hi: 'bada K' }
+            ]
+          }
+        ],
+        hints: [
+          {
+            point: 0,
+            steps: [
+              {
+                en: 'Short words are easiest: Eis, Buch, Hund, Zeit.',
+                hi: 'Chhote words sabse aasaan hain: Eis, Buch, Hund, Zeit.'
+              },
+              'Eis: …',
+              'E – I – S → Eis'
+            ]
+          },
+          {
+            point: 1,
+            steps: [
+              {
+                en: 'Say each letter as in the alphabet song: B = bay, U = oo, C = tsay, H = hah.',
+                hi: 'Har letter alphabet song jaisa bolo: B = bay, U = oo, C = tsay, H = hah.'
+              },
+              'B – U – C – H → …',
+              'B – U – C – H → Buch'
+            ]
+          },
+          {
+            point: 2,
+            steps: [
+              {
+                en: 'Nouns start with a capital letter — also when you write them at the end.',
+                hi: 'Nouns capital letter se shuru hote hain — end mein likhte waqt bhi.'
+              },
+              'K – Ä – S – E → …',
+              'K – Ä – S – E → Käse'
+            ]
+          }
+        ],
+        checklist: [
+          {
+            en: 'Every word has all its letters, none missing.',
+            hi: 'Har word ke saare letters hain, koi missing nahi.'
+          },
+          {
+            en: 'Umlauts (ä, ö, ü) and ß are written correctly.',
+            hi: 'Umlauts (ä, ö, ü) aur ß sahi likhe hain.'
+          },
+          { en: 'Each noun starts with a capital letter.', hi: 'Har noun capital letter se shuru hota hai.' }
+        ],
+        models: [
+          {
+            label: 'Model',
+            lines: [
+              {
+                de: 'B – U – C – H → Buch',
+                en: 'Book. Say: bay – oo – tsay – hah.',
+                hi: 'Kitaab. Bolo: bay – oo – tsay – hah.'
+              },
+              {
+                de: 'K – Ä – S – E → Käse',
+                en: 'Cheese. Say: kah – ä (a-Umlaut) – ess – eh.',
+                hi: 'Cheese. Bolo: kah – ä (a-Umlaut) – ess – eh.'
+              },
+              {
+                de: 'S – T – R – A – ß – E → Straße',
+                en: 'Street. Say: ess – tay – err – ah – Eszett – eh.',
+                hi: 'Sadak. Bolo: ess – tay – err – ah – Eszett – eh.'
+              }
+            ],
+            notes: [
+              {
+                en: 'ä is one letter: say “a-Umlaut”, not “a, e”.',
+                hi: 'ä ek hi letter hai: “a-Umlaut” bolo, “a, e” nahi.'
+              },
+              {
+                en: 'ß has its own name: Eszett. It never starts a word.',
+                hi: 'ß ka apna naam hai: Eszett. Yeh kabhi word ki shuruaat mein nahi aata.'
+              },
+              {
+                en: 'Buch, Käse and Straße are nouns, so they start with a capital letter.',
+                hi: 'Buch, Käse aur Straße nouns hain, isliye capital letter se shuru hote hain.'
+              }
+            ]
+          }
+        ],
+        review: {
+          status: 'claude-draft-reviewed',
+          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.'
+        }
+      }
+    ]
   },
 
   exercises: {

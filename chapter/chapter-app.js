@@ -428,8 +428,8 @@
      One sentence at a time: starting one clears the channel; any other audio
      request (Story, Reading, Listening, word audio) or stop pauses this
      sentence's own <audio> and resets the button. A finished/stopped run can
-     never touch a button again (run identity check). No word highlighting is
-     added: none of these clips had any before.
+     never touch a button again (run identity check). Word highlighting only
+     where the caller passes opts.sync (Reading, vocabulary examples).
      Used by Speaking (Hear Question / Hear & Repeat Aloud), Story lines and the
      popup word speaker on every chapter; all of them play existing recordings.
      window.KW_SENTENCE_PLAY = false (set before this script) turns it off and the
@@ -2026,7 +2026,10 @@
           // Every chapter: the example sentence gets the sentence audio control.
           // recordedOnly: these sentences are all recorded — a failed clip
           // offers Retry, never browser speech.
-          SentencePlay.row(box, SentencePlay.button(w.ex.trim(), { recordedOnly: true }), body);
+          // Word highlighting follows the clip, like Story lines (kw-word-sync.js).
+          const deEl = body.firstChild;
+          const sync = window.KW_wordSync ? (a) => window.KW_wordSync.attach(a, exampleWordEls(deEl)) : undefined;
+          SentencePlay.row(box, SentencePlay.button(w.ex.trim(), { recordedOnly: true, sync: sync }), body);
         }
         if (hasTr) {
           // Translation stays hidden until asked for (per card, or every card
@@ -2162,6 +2165,35 @@
   // Highlight the target word's exact form (img.hl) in the rendered example
   // sentence — works on both the token and the plain-string rendering, across
   // token boundaries, without changing any text.
+  // Vocabulary example → its word spans in reading order, for word-synchronised
+  // highlighting. Clickable words are already spans (.rw from exTokens,
+  // .de-link from the linkify sweep); a word with no dictionary entry is still
+  // plain text, so it gets a bare, non-interactive span here (once) — the
+  // highlight must move through every spoken word, not skip the plain ones.
+  function exampleWordEls(deEl) {
+    if (!deEl) return [];
+    const WORD = '.rw, .de-link, .kw-exw';
+    const walker = document.createTreeWalker(deEl, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        if (!/[\p{L}\p{N}]/u.test(n.nodeValue || '')) return NodeFilter.FILTER_REJECT;
+        return n.parentElement && n.parentElement.closest(WORD) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const txt = node.nodeValue, re = /[\p{L}\p{N}][\p{L}\p{N}'’\-]*/gu, frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = re.exec(txt))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        frag.appendChild(el('span', { class: 'kw-exw' }, m[0]));
+        last = m.index + m[0].length;
+      }
+      if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+    return Array.from(deEl.querySelectorAll(WORD));
+  }
   function highlightExample(box, hl) {
     if (!box || typeof hl !== 'string' || !hl.trim()) return;
     const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);

@@ -1061,14 +1061,17 @@ img { max-width: 100%; display: block; }
    tint of its own role colour — same language as the homepage .speaking, but
    no scale/lift, so running text never reflows or jitters. */
 .story-line .rw, .reading-passage .rw { border-radius: 5px; transition: background var(--dur-fast) var(--ease); }
-.story-line .rw.speaking, .reading-passage .rw.speaking {
+.vword-ex-de .rw, .vword-ex-de .de-link, .vword-ex-de .kw-exw { border-radius: 4px; transition: background var(--dur-fast) var(--ease); }
+.story-line .rw.speaking, .reading-passage .rw.speaking,
+.vword-ex-de .rw.speaking, .vword-ex-de .de-link.speaking, .vword-ex-de .kw-exw.speaking {
   background: color-mix(in srgb, currentColor 16%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent);
 }
 .reading-passage .sentence-inline-unit { border-radius: 6px; transition: background var(--dur-base) var(--ease); }
 .reading-passage .sentence-inline-unit.is-speaking-sentence { background: rgba(14,14,16,0.045); }
 @media (prefers-reduced-motion: reduce) {
-  .story-line .rw, .reading-passage .rw, .reading-passage .sentence-inline-unit { transition: none; }
+  .story-line .rw, .reading-passage .rw, .reading-passage .sentence-inline-unit,
+  .vword-ex-de .rw, .vword-ex-de .de-link, .vword-ex-de .kw-exw { transition: none; }
 }
 /* Word popup, in-popup word links (.de-link) and the audio speed menu: see ../public/kw-word-pop.css (shared with the homepage). */
 /* Chapter titles (hero h1 + Up Next title) read as one black heading, not as

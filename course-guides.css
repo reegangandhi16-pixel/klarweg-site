@@ -419,3 +419,58 @@
   align-items: center;
   min-height: 44px;
 }
+
+/* One-page preview of the verbs guide visual style. */
+.kw-keyword-workshop .wrap {
+  max-width: 1050px;
+}
+.kw-keyword-workshop .kw-workshop-hero {
+  width: 100%;
+  margin: 0;
+  box-shadow: 0 12px 32px #1f4e4a0a;
+}
+.kw-keyword-workshop .wrap h1,
+.kw-keyword-workshop .wrap h2 {
+  font-family: var(--font-display, Georgia, serif);
+  color: #14231f;
+}
+.kw-keyword-workshop .guide-hero .lede {
+  color: #14231f;
+}
+.kw-keyword-workshop .panel {
+  color: #14231f;
+  border-color: #dce5df;
+  box-shadow: 0 12px 32px #1f4e4a0a;
+}
+.kw-keyword-workshop .guide-course-card {
+  background: #f1f6ef;
+}
+.kw-keyword-workshop .wrap a {
+  color: #1f4e4a;
+}
+.kw-keyword-workshop .wrap a.btn {
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #1f4e4a;
+  border-radius: 9px;
+  background: #1f4e4a;
+  color: #fff;
+  font: 650 1rem/1.4 var(--font-ui, system-ui, sans-serif);
+  text-decoration: none;
+}
+.kw-keyword-workshop .wrap a.btn:hover {
+  background: #173d37;
+  border-color: #173d37;
+}
+.kw-keyword-workshop .wrap a:focus-visible {
+  outline: 3px solid #1f4e4a;
+  outline-offset: 3px;
+}
+.kw-keyword-workshop .content {
+  align-items: start;
+}
+.kw-keyword-workshop .footer {
+  background: #fff;
+  border-color: #dce5df;
+}

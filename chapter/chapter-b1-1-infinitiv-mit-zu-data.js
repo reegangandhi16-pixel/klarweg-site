@@ -905,8 +905,8 @@ const CHAPTER = {
         ],
         placeholder: 'Liebe Priya, ich habe vor, diesen Sommer nach Deutschland zu fahren …',
         review: {
-          status: 'claude-draft-reviewed',
-          note: 'Drafted and critically reviewed by Claude on 2026-11-30. Not yet checked by a human German expert.'
+          status: 'human-reviewed',
+          note: 'Drafted by Claude, then checked and approved by a fluent human German reviewer on 2026-12-04.'
         }
       }
     ]

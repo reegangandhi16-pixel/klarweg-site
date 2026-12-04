@@ -687,8 +687,8 @@ readingBArchive: {
           }
         ],
         review: {
-          status: 'claude-draft-reviewed',
-          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.'
+          status: 'human-reviewed',
+          note: 'Drafted by Claude, then checked and approved by a fluent human German reviewer on 2026-12-04.'
         }
       },
       {
@@ -860,8 +860,8 @@ readingBArchive: {
           }
         ],
         review: {
-          status: 'claude-draft-reviewed',
-          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.',
+          status: 'human-reviewed',
+          note: 'Drafted by Claude, then checked and approved by a fluent human German reviewer on 2026-12-04.',
           flags: [
             'Historical details (steamer crossing ~9 days, Hamburg–New York >1 week in the 1920s; Venice entry fee on certain days since 2024; Frankfurt–Delhi ~8 h) are general knowledge, not sourced — reviewer to confirm.'
           ]

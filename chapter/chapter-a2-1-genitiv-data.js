@@ -663,8 +663,8 @@ const CHAPTER = {
         ],
         placeholder: 'Papas Auto ist ganz neu. Anitas Handy liegt auf dem Tisch …',
         review: {
-          status: 'claude-draft-reviewed',
-          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.'
+          status: 'human-reviewed',
+          note: 'Drafted by Claude, then checked and approved by a fluent human German reviewer on 2026-12-04.'
         }
       }
     ]

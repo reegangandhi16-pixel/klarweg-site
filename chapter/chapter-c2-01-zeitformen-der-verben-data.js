@@ -461,8 +461,8 @@ const CHAPTER = {
           }
         ],
         review: {
-          status: 'claude-draft-reviewed',
-          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.'
+          status: 'human-reviewed',
+          note: 'Drafted by Claude, then checked and approved by a fluent human German reviewer on 2026-12-04.'
         }
       },
       {
@@ -576,8 +576,8 @@ const CHAPTER = {
           }
         ],
         review: {
-          status: 'claude-draft-reviewed',
-          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.',
+          status: 'human-reviewed',
+          note: 'Drafted by Claude, then checked and approved by a fluent human German reviewer on 2026-12-04.',
           flags: [
             'Literary liberties: his belief that he could repair the engine, „fror bis in die Knochen“ (source: „leicht unterkühlt“) and the closing thought are invented inner perspective, as the task requires; no new events are added.'
           ]
@@ -770,8 +770,8 @@ const CHAPTER = {
           }
         ],
         review: {
-          status: 'claude-draft-reviewed',
-          note: 'Drafted and critically reviewed by Claude. Not yet checked by a human German expert.'
+          status: 'human-reviewed',
+          note: 'Drafted by Claude, then checked and approved by a fluent human German reviewer on 2026-12-04.'
         }
       }
     ]

@@ -55,7 +55,8 @@ async function boot() {
     if (open) return resume(open.attempt_id);
     const choice = startChoice(av);
     const parts = partPracticeSection(partChoices(av));
-    if (!choice && !parts) return message('Nicht verfügbar', 'Der Prüfungsbereich ist für Ihr Konto noch nicht freigeschaltet.');
+    /* OD-42: the Modelltests come with an active B1 or Lifetime access (no separate purchase) */
+    if (!choice && !parts) return message('Nicht verfügbar', 'Der Prüfungsbereich ist für Ihr Konto noch nicht freigeschaltet. Die B1-Modelltests sind im B1-Zugang und im Lifetime-Zugang von Klarweg enthalten.', `<a class="kx-btn" href="../b1.html#pricing">B1-Zugang ansehen</a>`);
     let history = '';
     if (av.last_completed) { try { history = attemptHistory(await api.myAttempts()); } catch { /* the start screen works without it */ } }
     screen(startScreen(choice, { lastCompleted: av.last_completed, history, parts }));
@@ -99,6 +100,11 @@ function reacquireLease(staleLease = null) {
   })();
   return reacquiring;
 }
+/* A request that carried the lease this tab has since replaced itself (reacquired after expiry) can reach the server
+   after the new lease exists; the server then answers lease_superseded. That is not another tab: wait for an
+   in-flight reacquire, and if our lease changed, the old one was simply ours. Another tab taking over after our
+   reacquire still fails on the retry with the current lease. */
+async function replacedByUs(lease) { if (reacquiring) await reacquiring; return !!lease && lease !== S.lease; }
 /* Another tab holding the attempt now is the same situation as a superseded lease: offer "Hier fortsetzen". */
 const leaseLost = (e) => (e && e.code === 'lease_held' ? new ExamApiError(409, 'lease_superseded') : e);
 function onLeaseExpired(staleLease = null) { reacquireLease(staleLease).then((e) => { if (e) { clearInterval(S.hb); fail(leaseLost(e)); } }); }
@@ -111,6 +117,7 @@ for (const name of LEASED_CALLS) {
   const call = api[name];
   api[name] = async (id, lease, ...rest) => {
     try { return await call(id, lease, ...rest); } catch (e) {
+      if (e && e.code === 'lease_superseded' && await replacedByUs(lease)) return call(id, S.lease, ...rest);
       if (!e || e.code !== 'lease_expired') throw e;
       const err = await reacquireLease(lease);
       if (err) throw leaseLost(err);
@@ -124,7 +131,7 @@ function startHeartbeat() {
   S.hb = setInterval(async () => {
     const sent = S.lease;
     try { const r = await api.heartbeat(S.attempt.attempt_id, sent); const before = S.module; S.attempt = r; const m = r.modules.find((x) => x.module === before); if (before && m && m.status === 'submitted') route(); }
-    catch (e) { if (e.code === 'lease_superseded' || e.code === 'auth_required' || e.code === 'exam_access_required') { clearInterval(S.hb); clearInterval(S.timer); fail(e); } else if (e.code === 'lease_expired') onLeaseExpired(sent); }
+    catch (e) { if (e.code === 'lease_superseded' && await replacedByUs(sent)) return; if (e.code === 'lease_superseded' || e.code === 'auth_required' || e.code === 'exam_access_required') { clearInterval(S.hb); clearInterval(S.timer); fail(e); } else if (e.code === 'lease_expired') onLeaseExpired(sent); }
   }, 15_000);
 }
 
@@ -930,7 +937,9 @@ app.addEventListener('click', async (e) => {
     }
     if (act === 'mic-test') {
       b.disabled = true; const msg = $('#kx-mic-msg'); if (msg) msg.textContent = 'Mikrofon wird getestet … bitte kurz sprechen.';
-      const r = await testMicrophone(); S.micOk = r.ok; b.disabled = false;
+      // a permission prompt the learner has not answered yet (common on phones) must not look like a hang
+      const hint = setTimeout(() => { if (msg && b.disabled) msg.textContent = 'Bitte erlauben Sie den Mikrofonzugriff, wenn Ihr Browser danach fragt. Danach sprechen Sie kurz.'; }, 8000);
+      const r = await testMicrophone(); clearTimeout(hint); S.micOk = r.ok; b.disabled = false;
       if (msg) msg.textContent = r.ok ? 'Mikrofon funktioniert.' : (MIC_FIX[r.error] || 'Das Mikrofon konnte nicht gestartet werden. Prüfen Sie das Gerät und testen Sie erneut.');
       return;
     }

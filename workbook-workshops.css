@@ -231,3 +231,9 @@
   .kw-workshop-cards { grid-template-columns: 1fr; }
   .kw-workshop .kw-workshop-levels { gap: 8px; }
 }
+
+.kw-workshop-listen-audio {
+  display: block;
+  width: min(100%, 320px);
+  margin-block: 0.75rem;
+}

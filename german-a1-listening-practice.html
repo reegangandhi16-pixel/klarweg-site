@@ -45,8 +45,6 @@
 @media(max-width:760px){.guide-contents ul{display:grid;grid-template-columns:minmax(0,1fr)}.guide-contents a{padding-left:0}}
 @media(max-width:480px){.guide-hero .btn,.guide-next .btn{width:100%;text-align:center}.guide-table table{min-width:24rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-[data-speak][hidden]{display:none}
-.guide-content .btn{min-height:44px}
 .guide-check fieldset{margin:1rem 0 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.75rem}
 .guide-check legend{padding:0 .3rem;font-weight:650;max-width:100%}
 .guide-check label{display:flex;gap:.6rem;align-items:flex-start;min-height:44px;padding:.35rem 0;cursor:pointer}
@@ -78,37 +76,37 @@
 <main class="wrap" id="main" tabindex="-1">
 <nav class="crumb" aria-label="Breadcrumb"><a href="resources#german-learning-guides">German learning guides</a></nav>
 <section class="hero guide-hero kw-workshop-hero"><h1>German A1 Listening Practice with Audio and Answers</h1>
-<div class="guide-answer"><strong>Quick answer</strong><p class="lede">Do six short A1 listening exercises on this page: appointments, platforms, prices, phone numbers, dates and weather. Press Play, choose an answer and check it instantly with an explanation. Audio uses a German voice on your device; every transcript is included if your device has none.</p></div>
+<div class="guide-answer"><strong>Quick answer</strong><p class="lede">Do six short A1 listening exercises on this page: appointments, platforms, prices, phone numbers, dates and weather. Press Play, choose an answer and check it instantly with an explanation. Play the German audio directly and open the transcript when you want to check what you heard.</p></div>
 <div class="actions"><a class="btn" href="chapter/chapter-a1-1-alphabet">Practise more in Klarweg A1</a></div></section>
 <nav class="panel guide-contents" id="on-this-page" aria-labelledby="contents-title"><h2 id="contents-title">On this page</h2><ul><li><a href="#guide-section-1">Six A1 listening exercises with instant answers</a></li><li><a href="#guide-section-2">Transcripts and explained answers</a></li><li><a href="#guide-section-3">Build a 10-minute daily listening routine</a></li></ul></nav>
 <div class="content guide-content"><div class="stack">
 <section class="panel" id="guide-section-1"><h2>Six A1 listening exercises with instant answers</h2>
-<p>Press Play, listen for the one detail in the question, then choose your answer. Each clip is short and spoken at a steady beginner pace. Play it a second time before checking, as you would in most parts of the A1 exam. All clips are original Klarweg practice. They are spoken by a German voice on your device.</p>
-<p id="listening-status" role="status">If your device has no German voice, ask a partner to read the transcripts aloud.</p>
+<p>Press Play, listen for the one detail in the question, then choose your answer. Each clip is short and spoken at a steady beginner pace. Play it a second time before checking. These original Klarweg practice clips use a synthesized German voice.</p>
+
 <noscript><p>Audio playback and instant checking need JavaScript. The transcripts and explained answers below still work.</p></noscript>
 <form class="guide-check" data-guide-check aria-label="A1 listening exercises">
 <fieldset data-answer="a"><legend>1. Appointment: When does the German course start?</legend>
-<p><button type="button" class="btn secondary" data-speak="listen-appointment" hidden>Play exercise 1</button></p>
+<p><audio class="guide-listening-audio" controls preload="none" aria-label="Play exercise 1" src="listening-media/german-a1-listening-practice-listen-appointment.mp3"></audio></p>
 <label><input type="radio" name="a1l1" value="a"> Tuesday, 08:45</label><label><input type="radio" name="a1l1" value="b"> Tuesday, 09:15</label><label><input type="radio" name="a1l1" value="c"> Thursday, 08:45</label>
 <p class="check-why" hidden><span lang="de">Viertel vor neun</span> is a quarter to nine: 08:45. <span lang="de">Dienstag</span> is Tuesday; Thursday is <span lang="de">Donnerstag</span>.</p></fieldset>
 <fieldset data-answer="b"><legend>2. Station announcement: Which platform does the train to Bonn leave from today?</legend>
-<p><button type="button" class="btn secondary" data-speak="listen-station" hidden>Play exercise 2</button></p>
+<p><audio class="guide-listening-audio" controls preload="none" aria-label="Play exercise 2" src="listening-media/german-a1-listening-practice-listen-station.mp3"></audio></p>
 <label><input type="radio" name="a1l2" value="a"> Platform 4</label><label><input type="radio" name="a1l2" value="b"> Platform 7</label><label><input type="radio" name="a1l2" value="c"> Platform 11</label>
 <p class="check-why" hidden>You hear two platforms. <span lang="de">statt</span> means “instead of”, so platform 4 is the one being replaced.</p></fieldset>
 <fieldset data-answer="b"><legend>3. At a market stall: What is not available today?</legend>
-<p><button type="button" class="btn secondary" data-speak="listen-shop" hidden>Play exercise 3</button></p>
+<p><audio class="guide-listening-audio" controls preload="none" aria-label="Play exercise 3" src="listening-media/german-a1-listening-practice-listen-shop.mp3"></audio></p>
 <label><input type="radio" name="a1l3" value="a"> Soup</label><label><input type="radio" name="a1l3" value="b"> Bread</label><label><input type="radio" name="a1l3" value="c"> Water</label>
 <p class="check-why" hidden><span lang="de">nicht mehr</span> means “no longer”: there is no bread left. The soup costs €5.</p></fieldset>
 <fieldset data-answer="a"><legend>4. Phone message: Which number should you call back?</legend>
-<p><button type="button" class="btn secondary" data-speak="listen-number" hidden>Play exercise 4</button></p>
+<p><audio class="guide-listening-audio" controls preload="none" aria-label="Play exercise 4" src="listening-media/german-a1-listening-practice-listen-number.mp3"></audio></p>
 <label><input type="radio" name="a1l4" value="a"> 0152 43 68 12</label><label><input type="radio" name="a1l4" value="b"> 0152 34 86 12</label><label><input type="radio" name="a1l4" value="c"> 0152 43 86 21</label>
 <p class="check-why" hidden>German says the unit before the ten: <span lang="de">dreiundvierzig</span> is “three and forty”, 43. Write the second digit first as you listen, then add the first.</p></fieldset>
 <fieldset data-answer="a"><legend>5. Invitation: When is the party?</legend>
-<p><button type="button" class="btn secondary" data-speak="listen-date" hidden>Play exercise 5</button></p>
+<p><audio class="guide-listening-audio" controls preload="none" aria-label="Play exercise 5" src="listening-media/german-a1-listening-practice-listen-date.mp3"></audio></p>
 <label><input type="radio" name="a1l5" value="a"> 3 May</label><label><input type="radio" name="a1l5" value="b"> 30 May</label><label><input type="radio" name="a1l5" value="c"> 3 March</label>
 <p class="check-why" hidden><span lang="de">am dritten Mai</span> is 3 May. 30 would be <span lang="de">dreißigsten</span>. March is <span lang="de">März</span>, which sounds different from <span lang="de">Mai</span>.</p></fieldset>
 <fieldset data-answer="b"><legend>6. Weather report: What will the weather be on Sunday?</legend>
-<p><button type="button" class="btn secondary" data-speak="listen-weather" hidden>Play exercise 6</button></p>
+<p><audio class="guide-listening-audio" controls preload="none" aria-label="Play exercise 6" src="listening-media/german-a1-listening-practice-listen-weather.mp3"></audio></p>
 <label><input type="radio" name="a1l6" value="a"> Warm, 25 degrees</label><label><input type="radio" name="a1l6" value="b"> Rain</label><label><input type="radio" name="a1l6" value="c"> Snow</label>
 <p class="check-why" hidden>25 degrees is Saturday. For Sunday you hear <span lang="de">am Sonntag regnet es</span>: it rains. Listen for the day before the detail.</p></fieldset>
 <div class="actions"><button type="button" class="btn" data-check-button hidden>Check my answers</button> <button type="button" class="btn secondary" data-reset-button hidden>Try again</button></div>
@@ -131,7 +129,6 @@
 <li><strong>Shadow (2 min):</strong> read the transcript aloud with the audio to fix the rhythm in your memory.</li></ol>
 <p>When you get five or six right, try the <a href="goethe-a1-mock-test">Goethe A1 mini mock test</a>. It mixes listening with reading, writing and speaking. To train German sounds with recorded audio, start <a href="chapter/chapter-a1-1-alphabet">Klarweg A1 Chapter 1 (the alphabet) free</a>.</p></section>
 <section class="panel" id="guide-section-4"><h2>Official references</h2><ul><li><a href="https://www.goethe.de/en/spr/prf/ueb/pa1.html">Goethe-Institut A1 practice materials with exam audio</a></li></ul></section>
-<script src="kw-a1-listening-voice.js" defer></script>
 <script src="kw-guide-check.js?v=20261122a" defer></script>
 <section class="panel guide-next"><h2>Continue with Klarweg</h2><div class="actions"><a class="btn" href="chapter/chapter-a1-1-alphabet">Practise more in Klarweg A1</a> <a class="guide-back" href="#on-this-page">Back to contents</a></div></section>
 </div><aside class="side keyword-guide-sidebar" aria-label="Klarweg courses and related guides">

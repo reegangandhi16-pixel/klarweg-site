@@ -516,3 +516,9 @@ body.kw-muessen-guide {
   background: #f3f7f3;
   color: #173d37;
 }
+
+.guide-listening-audio {
+  display: block;
+  width: min(100%, 320px);
+  margin-block: 0.75rem;
+}

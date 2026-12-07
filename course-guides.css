@@ -523,7 +523,7 @@ body.kw-muessen-guide {
   margin-block: 0.75rem;
 }
 
-/* Keep the vocabulary guides in the workshop palette across screen sizes. */
+/* Keep the Practice Library guides in the workshop palette across screen sizes. */
 #practice-library {
   --guide-page: #fafaf7;
   --guide-ink: #14231f;
@@ -531,10 +531,10 @@ body.kw-muessen-guide {
   --guide-border: #dce5df;
   --guide-mint: #f2f5ef;
 }
-.kw-vocabulary-guide .kg {
+:is(.kw-vocabulary-guide, .kw-topic-guide) .kg {
   max-width: 898px;
 }
-.kw-vocabulary-guide .kg-hero {
+:is(.kw-vocabulary-guide, .kw-topic-guide) .kg-hero {
   margin-block-end: clamp(20px, 4vw, 32px);
   padding: clamp(20px, 5vw, 44px);
   border: 1px solid var(--guide-border);
@@ -542,34 +542,34 @@ body.kw-muessen-guide {
   background: var(--guide-mint);
   box-shadow: 0 12px 32px #1f4e4a0a;
 }
-.kw-vocabulary-guide .kg-hero .kg-meta {
+:is(.kw-vocabulary-guide, .kw-topic-guide) .kg-hero .kg-meta {
   margin-block-end: 0;
 }
-.kw-vocabulary-guide .kg-hero .kg-lede {
+:is(.kw-vocabulary-guide, .kw-topic-guide) .kg-hero .kg-lede {
   color: var(--guide-ink);
 }
-.kw-vocabulary-guide .kg-actions {
+:is(.kw-vocabulary-guide, .kw-topic-guide) .kg-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-block-start: 20px;
 }
-.kw-vocabulary-guide .kg-actions .btn {
+:is(.kw-vocabulary-guide, .kw-topic-guide) .kg-actions .btn {
   align-items: center;
   justify-content: center;
   text-decoration: none;
 }
-.kw-vocabulary-guide .kg :is(.kg-summary, .kg-toc, .kg-model, .kg-table-wrap, .kg-note, .kg-course) {
+:is(.kw-vocabulary-guide, .kw-topic-guide) .kg :is(.kg-summary, .kg-toc, .kg-model, .kg-table-wrap, .kg-note, .kg-course) {
   border-color: var(--guide-border);
   border-radius: 16px;
 }
-.kw-vocabulary-guide .kg :is(.kg-summary, .kg-note, .kg-course) {
+:is(.kw-vocabulary-guide, .kw-topic-guide) .kg :is(.kg-summary, .kg-note, .kg-course) {
   background: var(--guide-mint);
 }
-.kw-vocabulary-guide .kg :is(h2, .kg-course) {
+:is(.kw-vocabulary-guide, .kw-topic-guide) .kg :is(h2, .kg-course) {
   scroll-margin-top: 90px;
 }
-.kw-vocabulary-guide .kg :is(.eyebrow, .kg-toc a) {
+:is(.kw-vocabulary-guide, .kw-topic-guide) .kg :is(.eyebrow, .kg-toc a) {
   color: var(--guide-forest);
 }
 
@@ -715,7 +715,7 @@ body.kw-muessen-guide {
   #practice-library .practice-topic-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 440px) {
-  .kw-vocabulary-guide .kg-actions .btn,
+  :is(.kw-vocabulary-guide, .kw-topic-guide) .kg-actions .btn,
   #practice-library .resource-shortcuts a { width: 100%; }
   #practice-library .resource-shortcuts a { justify-content: center; }
 }
@@ -726,33 +726,33 @@ body.kw-muessen-guide {
   margin-block: 0.75rem;
 }
 
-/* Vocabulary guides keep the full word, form and meanings together on phones. */
-.kw-vocabulary-guide .topic-vocabulary-table caption {
+/* Keep German examples and their meanings together on phones. */
+:is(.kw-vocabulary-guide, .kw-topic-guide) :is(.topic-vocabulary-table, .topic-study-table) caption {
   padding: 14px 16px;
   color: var(--guide-ink);
   font-weight: 650;
 }
-.kw-vocabulary-guide .topic-vocabulary-table thead th {
+:is(.kw-vocabulary-guide, .kw-topic-guide) :is(.topic-vocabulary-table, .topic-study-table) thead th {
   background: var(--guide-forest);
   color: #fff;
 }
-.kw-vocabulary-guide .topic-vocabulary-table tbody tr:nth-child(even) {
+:is(.kw-vocabulary-guide, .kw-topic-guide) :is(.topic-vocabulary-table, .topic-study-table) tbody tr:nth-child(even) {
   background: var(--guide-mint);
 }
 .topic-vocabulary-label {
   display: none;
 }
 @media screen and (max-width: 640px) {
-  .kw-vocabulary-guide .topic-vocabulary-table {
+  :is(.kw-vocabulary-guide, .kw-topic-guide) :is(.topic-vocabulary-table, .topic-study-table) {
     display: block;
     min-width: 0;
     position: relative;
   }
-  .kw-vocabulary-guide .topic-vocabulary-table caption {
+  :is(.kw-vocabulary-guide, .kw-topic-guide) :is(.topic-vocabulary-table, .topic-study-table) caption {
     display: block;
     border-bottom: 1px solid var(--guide-border);
   }
-  .kw-vocabulary-guide .topic-vocabulary-table thead {
+  :is(.kw-vocabulary-guide, .kw-topic-guide) :is(.topic-vocabulary-table, .topic-study-table) thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -760,24 +760,24 @@ body.kw-muessen-guide {
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .kw-vocabulary-guide .topic-vocabulary-table tbody {
+  :is(.kw-vocabulary-guide, .kw-topic-guide) :is(.topic-vocabulary-table, .topic-study-table) tbody {
     display: block;
   }
-  .kw-vocabulary-guide .topic-vocabulary-table tbody tr {
+  :is(.kw-vocabulary-guide, .kw-topic-guide) :is(.topic-vocabulary-table, .topic-study-table) tbody tr {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px 12px;
     padding: 14px 16px;
   }
-  .kw-vocabulary-guide .topic-vocabulary-table tbody tr + tr {
+  :is(.kw-vocabulary-guide, .kw-topic-guide) :is(.topic-vocabulary-table, .topic-study-table) tbody tr + tr {
     border-top: 1px solid var(--guide-border);
   }
-  .kw-vocabulary-guide .topic-vocabulary-table :is(td, tbody th) {
+  :is(.kw-vocabulary-guide, .kw-topic-guide) :is(.topic-vocabulary-table, .topic-study-table) :is(td, tbody th) {
     padding: 0;
     border: 0;
     overflow-wrap: anywhere;
   }
-  .kw-vocabulary-guide .topic-vocabulary-table tbody th {
+  :is(.kw-vocabulary-guide, .kw-topic-guide) :is(.topic-vocabulary-table, .topic-study-table) tbody th {
     grid-column: 1 / -1;
     font-size: 1.12rem;
   }
@@ -788,4 +788,17 @@ body.kw-muessen-guide {
     font-size: .78rem;
     font-weight: 700;
   }
+}
+
+@media screen and (max-width: 640px) {
+  .kw-topic-guide .topic-study-table-pair tbody tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.kw-topic-guide .kg-note summary {
+  min-height: 44px;
+  cursor: pointer;
+}
+.kw-topic-guide .study-lab :is(.lab-passage, .lab-answer) {
+  background: var(--guide-mint);
 }

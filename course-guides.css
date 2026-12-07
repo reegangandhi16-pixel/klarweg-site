@@ -522,3 +522,270 @@ body.kw-muessen-guide {
   width: min(100%, 320px);
   margin-block: 0.75rem;
 }
+
+/* Keep the vocabulary guides in the workshop palette across screen sizes. */
+#practice-library {
+  --guide-page: #fafaf7;
+  --guide-ink: #14231f;
+  --guide-forest: #1f4e4a;
+  --guide-border: #dce5df;
+  --guide-mint: #f2f5ef;
+}
+.kw-vocabulary-guide .kg {
+  max-width: 898px;
+}
+.kw-vocabulary-guide .kg-hero {
+  margin-block-end: clamp(20px, 4vw, 32px);
+  padding: clamp(20px, 5vw, 44px);
+  border: 1px solid var(--guide-border);
+  border-radius: 20px;
+  background: var(--guide-mint);
+  box-shadow: 0 12px 32px #1f4e4a0a;
+}
+.kw-vocabulary-guide .kg-hero .kg-meta {
+  margin-block-end: 0;
+}
+.kw-vocabulary-guide .kg-hero .kg-lede {
+  color: var(--guide-ink);
+}
+.kw-vocabulary-guide .kg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 20px;
+}
+.kw-vocabulary-guide .kg-actions .btn {
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.kw-vocabulary-guide .kg :is(.kg-summary, .kg-toc, .kg-model, .kg-table-wrap, .kg-note, .kg-course) {
+  border-color: var(--guide-border);
+  border-radius: 16px;
+}
+.kw-vocabulary-guide .kg :is(.kg-summary, .kg-note, .kg-course) {
+  background: var(--guide-mint);
+}
+.kw-vocabulary-guide .kg :is(h2, .kg-course) {
+  scroll-margin-top: 90px;
+}
+.kw-vocabulary-guide .kg :is(.eyebrow, .kg-toc a) {
+  color: var(--guide-forest);
+}
+
+/* Static topic guides use a native disclosure for mobile navigation. */
+.topic-guide-menu {
+  display: none;
+  position: relative;
+}
+.topic-guide-menu summary {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 1px solid var(--guide-border);
+  border-radius: 9px;
+  color: var(--guide-forest);
+  cursor: pointer;
+  font-weight: 650;
+  font-size: .85rem;
+}
+.topic-guide-menu summary::-webkit-details-marker {
+  display: none;
+}
+.topic-guide-menu summary:focus-visible {
+  outline: 3px solid var(--guide-forest);
+  outline-offset: 2px;
+}
+.topic-guide-menu-links {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 8px);
+  display: grid;
+  width: min(230px, 75vw);
+  padding: 8px;
+  border: 1px solid var(--guide-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 32px #1f4e4a24;
+}
+.topic-guide-menu-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 6px;
+  color: var(--guide-forest);
+}
+.topic-guide-menu-links a:hover,
+.topic-guide-menu-links a:focus-visible {
+  background: var(--guide-mint);
+}
+
+@media (max-width: 1120px) {
+  .topic-guide-menu { display: block; }
+  .nav-inner:has(.topic-guide-menu) .nav-actions {
+    margin-inline-start: auto;
+    margin-inline-end: 0;
+  }
+}
+
+#practice-library {
+  padding-block: clamp(40px, 6vw, 80px);
+  color: var(--guide-ink);
+  background: var(--guide-page);
+  scroll-margin-top: 72px;
+}
+#practice-library .section-head {
+  max-width: none;
+  margin-block-end: 16px;
+  padding: clamp(20px, 5vw, 44px);
+  border: 1px solid var(--guide-border);
+  border-radius: 20px;
+  background: var(--guide-mint);
+}
+#practice-library .section-head .eyebrow {
+  color: var(--guide-forest);
+}
+#practice-library .section-head .lede {
+  max-width: 60ch;
+  margin-block-end: 0;
+}
+#practice-library .resource-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 18px 24px;
+}
+#practice-library .resource-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--guide-forest);
+  border-radius: 9px;
+  background: var(--guide-forest);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+#practice-library .resource-shortcuts a:hover {
+  background: #173d37;
+  border-color: #173d37;
+}
+#practice-library a:focus-visible {
+  outline: 3px solid var(--guide-forest);
+  outline-offset: 3px;
+}
+#practice-library .practice-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+#practice-library .practice-topic-card {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--guide-border);
+  border-radius: 20px;
+  background: #fff;
+}
+#practice-library .practice-topic-card h3 {
+  margin: 0 0 14px;
+  color: var(--guide-ink);
+  font: 600 clamp(1.25rem, 2vw, 1.55rem)/1.2 var(--font-display, Georgia, serif);
+  scroll-margin-top: 96px;
+}
+#practice-library .practice-topic-card ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+#practice-library .practice-topic-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--guide-forest);
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  #practice-library .practice-topic-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 440px) {
+  .kw-vocabulary-guide .kg-actions .btn,
+  #practice-library .resource-shortcuts a { width: 100%; }
+  #practice-library .resource-shortcuts a { justify-content: center; }
+}
+
+.guide-listening-audio {
+  display: block;
+  width: min(100%, 320px);
+  margin-block: 0.75rem;
+}
+
+/* Vocabulary guides keep the full word, form and meanings together on phones. */
+.kw-vocabulary-guide .topic-vocabulary-table caption {
+  padding: 14px 16px;
+  color: var(--guide-ink);
+  font-weight: 650;
+}
+.kw-vocabulary-guide .topic-vocabulary-table thead th {
+  background: var(--guide-forest);
+  color: #fff;
+}
+.kw-vocabulary-guide .topic-vocabulary-table tbody tr:nth-child(even) {
+  background: var(--guide-mint);
+}
+.topic-vocabulary-label {
+  display: none;
+}
+@media screen and (max-width: 640px) {
+  .kw-vocabulary-guide .topic-vocabulary-table {
+    display: block;
+    min-width: 0;
+    position: relative;
+  }
+  .kw-vocabulary-guide .topic-vocabulary-table caption {
+    display: block;
+    border-bottom: 1px solid var(--guide-border);
+  }
+  .kw-vocabulary-guide .topic-vocabulary-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .kw-vocabulary-guide .topic-vocabulary-table tbody {
+    display: block;
+  }
+  .kw-vocabulary-guide .topic-vocabulary-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    padding: 14px 16px;
+  }
+  .kw-vocabulary-guide .topic-vocabulary-table tbody tr + tr {
+    border-top: 1px solid var(--guide-border);
+  }
+  .kw-vocabulary-guide .topic-vocabulary-table :is(td, tbody th) {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .kw-vocabulary-guide .topic-vocabulary-table tbody th {
+    grid-column: 1 / -1;
+    font-size: 1.12rem;
+  }
+  .topic-vocabulary-label {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--guide-forest);
+    font-size: .78rem;
+    font-weight: 700;
+  }
+}

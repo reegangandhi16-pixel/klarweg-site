@@ -134,6 +134,43 @@
     margin-block: 0;
   }
 
+  .kw-public-design .pdf-free-chapters {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block: 16px 10px;
+  }
+
+  .kw-public-design .pdf-free-chapters .pdf-free-chapter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--kw-forest);
+    border-radius: var(--kw-action-radius);
+    background: var(--kw-surface);
+    color: var(--kw-forest);
+    font-size: .875rem;
+    font-weight: 650;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .kw-public-design .pdf-free-chapters .pdf-free-chapter:hover {
+    background: var(--kw-mint);
+    color: var(--kw-forest-hover);
+  }
+
+  @media (max-width: 540px) {
+    .kw-public-design .pdf-free-chapters {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   .kw-public-design .kw-compact-menu {
     display: none;
   }

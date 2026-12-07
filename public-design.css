@@ -1,0 +1,225 @@
+/* Shared Klarweg styling for the public pages. The learning tools and
+   course pages continue to own their layout and interaction states. */
+@media screen {
+  .kw-public-design {
+    --kw-paper: #fafaf7;
+    --kw-surface: #fff;
+    --kw-mint: #f2f5ef;
+    --kw-ink: #14231f;
+    --kw-forest: #1f4e4a;
+    --kw-forest-hover: #173d39;
+    --kw-border: #dce5df;
+    --kw-card-radius: 20px;
+    --kw-action-radius: 12px;
+    --kw-card-shadow: 0 12px 32px rgb(31 78 74 / 4%);
+  }
+
+  body.kw-public-design:not(.kw-design-chapter) {
+    background-color: var(--kw-paper);
+    color: var(--kw-ink);
+  }
+
+  .kw-public-design :is(a, button, summary, input, select, textarea, [tabindex="0"]):focus-visible {
+    outline: 3px solid var(--kw-forest);
+    outline-offset: 3px;
+  }
+
+  .kw-design-chapter :is(a, button, summary, input, select, textarea, [tabindex="0"]):focus-visible {
+    outline-color: currentColor;
+  }
+
+  .kw-public-design h1 {
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  .kw-public-design main :is(.actions, .hero-actions, .kg-actions, .kw-workshop-actions, .lab-controls, .hero-ctas) {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .kw-public-design :is(.nav-cta, .kwm-cta, .kw-workshop-header nav a, .topic-guide-menu summary),
+  .kw-public-design main :is(.btn, .lab-btn, .mk-btn, .kw-workshop-primary, .pdf-download, .cta) {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .kw-public-design main :is(.btn, .lab-btn, .mk-btn, .kw-workshop-primary, .cta):not(.btn-small, .sp-btn),
+  .kw-public-design .study-lab .lab-controls button {
+    min-height: 44px;
+    border-radius: var(--kw-action-radius);
+  }
+
+  /* Readable mint cards for lessons, downloads and exam reading guides. */
+  .kw-design-reading main :is(.hero, .kg-hero, .kw-workshop-hero, .netzwerk-hero, .lab-hero, .b1-hero) {
+    background: var(--kw-mint);
+    border-color: var(--kw-border);
+    border-radius: var(--kw-card-radius);
+    box-shadow: var(--kw-card-shadow);
+  }
+
+  .kw-design-reading main :is(.panel, .netzwerk-panel, .lab-card, .lab-tool, .lab-next, .kw-workshop, .b1-card):not(.hero) {
+    background-color: var(--kw-surface);
+    border-color: var(--kw-border);
+    border-radius: var(--kw-card-radius);
+  }
+
+  .kw-design-reading main :is(h1, h2, h3) {
+    font-family: var(--font-display, Georgia, serif);
+    color: var(--kw-ink);
+  }
+
+  .kw-design-reading main :is(.pdf-hero, .lab-hero, .kg-hero) h1 {
+    max-width: 29ch;
+  }
+
+  .kw-design-reading main :is(.quick, .study-lab .lab-passage, .ba-resource, .ba-book-card) {
+    background-color: var(--kw-mint);
+    border-color: var(--kw-border);
+  }
+
+  .kw-design-reading main .quick {
+    border-inline-start: 0;
+  }
+
+  /* Only existing navigation, lesson and purchase CTAs use this palette. */
+  .kw-public-design:not(.kw-design-chapter) :is(.nav-cta, .kwm-cta),
+  .kw-public-design:not(.kw-design-chapter) main :is(.btn-primary, .btn-cta-green, .kw-workshop-primary, .mk-btn-primary),
+  .kw-design-reading main :is(a.btn, a.lab-btn, .study-lab .lab-controls button, .exam-wrap a.cta):not(.secondary, .btn-secondary, .btn-ghost, .btn-soft, .btn-outline, [disabled], [aria-disabled="true"]) {
+    background-color: var(--kw-forest);
+    border-color: var(--kw-forest);
+    color: #fff;
+  }
+
+  .kw-public-design:not(.kw-design-chapter) :is(.nav-cta, .kwm-cta):hover,
+  .kw-public-design:not(.kw-design-chapter) main :is(.btn-primary, .btn-cta-green, .kw-workshop-primary, .mk-btn-primary):not(:disabled, [aria-disabled="true"]):hover,
+  .kw-design-reading main :is(a.btn, a.lab-btn, .study-lab .lab-controls button, .exam-wrap a.cta):not(.secondary, .btn-secondary, .btn-ghost, .btn-soft, .btn-outline, [disabled], [aria-disabled="true"]):hover {
+    background-color: var(--kw-forest-hover);
+    border-color: var(--kw-forest-hover);
+    color: #fff;
+  }
+
+  .kw-design-reading main :is(a.btn, a.lab-btn, .study-lab .lab-controls button):is(.secondary, .btn-secondary, .btn-ghost, .btn-outline),
+  .kw-public-design main :is(.mk-btn-ghost, .hero-ctas .btn-ghost) {
+    background-color: var(--kw-surface);
+    border-color: var(--kw-forest);
+    color: var(--kw-forest);
+  }
+
+  /* Full-width course heroes keep their own grid; the cards use the same
+     finish as the guide, without changing grammar colours or dark mode. */
+  .kw-design-marketing main :is(.page-hero, .mk-hero),
+  .kw-design-reading main > .page-hero,
+  .kw-design-course main > .hero {
+    background-color: var(--kw-mint);
+  }
+
+  .kw-design-marketing main :is(.resource-choice, .practice-topic-card, .course-card),
+  .kw-design-reading main .exam-card,
+  .kw-design-course main :is(.path-station, .price-card) {
+    border-color: var(--kw-border);
+    border-radius: var(--kw-card-radius);
+  }
+
+  .kw-public-design .kw-table-scroll {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    margin-block: 1rem;
+    border-radius: var(--kw-action-radius);
+  }
+
+  .kw-public-design .kw-table-scroll > table {
+    margin-block: 0;
+  }
+
+  .kw-public-design .kw-compact-menu {
+    display: none;
+  }
+
+  @media (max-width: 540px) {
+    .kw-public-design .kw-compact-header {
+      display: flex;
+      position: relative;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kw-public-design .kw-compact-header > nav {
+      display: none;
+    }
+
+    .kw-public-design .kw-compact-header .kw-compact-menu {
+      display: block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .kw-public-design .kw-compact-menu summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--kw-border);
+      border-radius: var(--kw-action-radius);
+      background: var(--kw-surface);
+      color: var(--kw-forest);
+      font: 650 .95rem/1.3 var(--font-ui, system-ui, sans-serif);
+      cursor: pointer;
+    }
+
+    .kw-public-design .kw-compact-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .kw-public-design .kw-compact-menu > nav {
+      position: absolute;
+      z-index: 5;
+      inset: calc(100% - 2px) 16px auto auto;
+      display: grid;
+      width: min(270px, calc(100% - 32px));
+      gap: 2px;
+      padding: 8px;
+      background: var(--kw-surface);
+      border: 1px solid var(--kw-border);
+      border-radius: var(--kw-action-radius);
+      box-shadow: var(--kw-card-shadow);
+    }
+
+    .kw-public-design .kw-compact-menu > nav a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--kw-forest);
+      text-decoration: none;
+    }
+
+    .kw-public-design .kw-compact-menu > nav a:is(:hover, :focus-visible) {
+      background: var(--kw-mint);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .kw-design-reading main :is(.pdf-hero, .kg-hero, .lab-hero) h1 {
+      font-size: clamp(1.65rem, 7vw, 2.2rem);
+      line-height: 1.15;
+    }
+
+    .kw-design-reading main :is(.pdf-hero, .kg-hero, .lab-hero, .lab-card) {
+      padding-inline: clamp(16px, 5vw, 24px);
+    }
+
+    .kw-design-reading main :is(.hero-actions, .kg-actions) a {
+      justify-content: center;
+      text-align: center;
+    }
+  }
+}

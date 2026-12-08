@@ -4551,8 +4551,8 @@
       b.addEventListener('click', () => {
         if (answered) return; answered = true;
         $$('.mcq-option', opts).forEach(x => x.disabled = true);
-        if (oi === q.answer) { b.classList.add('is-correct'); feedback.className = 'exercise-feedback ok'; feedback.textContent = '✓ ' + (q.explain || 'Correct!'); }
-        else { b.classList.add('is-wrong'); opts.querySelector('[data-oi="' + q.answer + '"]').classList.add('is-correct'); feedback.className = 'exercise-feedback no'; feedback.textContent = '✗ ' + (q.explain || 'Not quite.'); }
+        if (oi === q.answer) { b.classList.add('is-correct'); feedback.className = 'exercise-feedback ok'; feedback.innerHTML = '✓ ' + (q.explain || 'Correct!'); }
+        else { b.classList.add('is-wrong'); opts.querySelector('[data-oi="' + q.answer + '"]').classList.add('is-correct'); feedback.className = 'exercise-feedback no'; feedback.innerHTML = '✗ ' + (q.explain || 'Not quite.'); }
       });
       opts.appendChild(b);
     });
@@ -6399,7 +6399,7 @@
       fb.appendChild(el('div', { style: 'display:flex;gap:10px;align-items:center' },
         el('span', { class: 'mistake-mark right' }, '✓'),
         el('span', { class: 'mistake-text' }, mistakeSide('de', ansText))));
-      if (opts.explain) fb.appendChild(el('div', { class: 'muted', style: 'font-size:12px;margin-top:6px;padding-left:32px' }, opts.explain));
+      if (opts.explain) fb.appendChild(el('div', { class: 'muted', style: 'font-size:12px;margin-top:6px;padding-left:32px', html: opts.explain }));
     }
     checkBtn.addEventListener('click', () => {
       const v = inp.value;
@@ -6409,7 +6409,7 @@
         fb.className = 'exercise-feedback ok';
         fb.innerHTML = '';
         fb.appendChild(el('div', {}, '✓ Correct.'));
-        if (opts.explain) fb.appendChild(el('div', { class: 'muted', style: 'font-size:12px;margin-top:6px' }, opts.explain));
+        if (opts.explain) fb.appendChild(el('div', { class: 'muted', style: 'font-size:12px;margin-top:6px', html: opts.explain }));
         return;
       }
       wrongChecks++;
@@ -6454,11 +6454,11 @@
     check.addEventListener('click', () => {
       const ok = kwAnswerMatches(inp.value, item.right);
       fb.className = 'exercise-feedback ' + (ok ? 'ok' : 'no');
-      fb.textContent = ok ? '✓ Correct. ' + (item.explain || '') : '✗ Not yet — try again or show the correction.';
+      if (ok) { fb.textContent = '✓ Correct. '; fb.appendChild(el('span', { html: item.explain || '' })); } else fb.textContent = '✗ Not yet — try again or show the correction.';
     });
     show.addEventListener('click', () => {
       fb.className = 'exercise-feedback ok';
-      fb.textContent = '✓ ' + item.right + (item.explain ? ' — ' + item.explain : '');
+      fb.textContent = '✓ ' + item.right + (item.explain ? ' — ' : ''); if (item.explain) fb.appendChild(el('span', { html: item.explain }));
     });
     wrap.append(el('div', { class: 'kw-answer-row' }, inp, check, show), fb);
     return wrap;
@@ -6482,7 +6482,7 @@
   // {title, prompt, answer, explain} — answer may be a string or an ordered array.
   function promptExerciseBlock(it, itemId) {
     return answerCheckBlock({
-      promptNode: el('div', { class: 'exercise-q' }, it.prompt), answer: it.answer, accepts: it.accepts, explain: it.explain, itemId,
+      promptNode: el('div', { class: 'exercise-q', html: it.prompt }), answer: it.answer, accepts: it.accepts, explain: it.explain, itemId,
       revealLabel: 'Show answer', inputLabel: 'Your answer', canPractise: false
     });
   }
@@ -6535,7 +6535,7 @@
         inp.classList.toggle('is-correct', ok); inp.classList.toggle('is-wrong', !ok); if (!ok) allOk = false;
       });
       gapFb.className = 'exercise-feedback ' + (allOk ? 'ok' : 'no');
-      gapFb.textContent = allOk ? '✓ ' + E.gap.explain : '✗ ' + E.gap.explain;
+      gapFb.innerHTML = (allOk ? '✓ ' : '✗ ') + E.gap.explain;
       if (!allOk) {
         gapWrong++;
         if (!gapAi && !IS_EXAM) {
@@ -6550,12 +6550,12 @@
 
     // 3. Matching
     const c3 = el('div', { class: 'card' }); c3.appendChild(el('div', { class: 'eyebrow', style: 'margin-bottom:6px' }, '03 · Match'));
-    c3.appendChild(el('p', { class: 'exercise-q' }, E.match.q));
+    c3.appendChild(el('p', { class: 'exercise-q', html: E.match.q }));
     c3.appendChild(matchWidget(E.match)); wrap.appendChild(c3);
 
     // 4. Sentence builder
     const c4 = el('div', { class: 'card' }); c4.appendChild(el('div', { class: 'eyebrow', style: 'margin-bottom:6px' }, '04 · Build the sentence'));
-    c4.appendChild(el('p', { class: 'builder-target' }, E.builder.target));
+    c4.appendChild(el('p', { class: 'builder-target', html: E.builder.target }));
     c4.appendChild(builderWidget(E.builder)); wrap.appendChild(c4);
 
     // 5. Checkpoint error-correction set — {wrong, right, ref} pairs authored

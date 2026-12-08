@@ -673,7 +673,7 @@ const CHAPTER = {
   // ---------- Exercises (4 types) ----------
   exercises: {
     mcq: {
-      q: 'Choose the correct form for "Max\u2019s phone":',
+      q: 'Choose the correct form for <i>Max’s phone</i>:',
       options: ['Maxs Handy', 'Max\u2019 Handy', 'Max\u2019s Handy', 'Handy Max'],
       answer: 1,
       explain: 'Max ends in x \u2192 apostrophe only, no extra s: Max\u2019 Handy.'
@@ -694,7 +694,7 @@ const CHAPTER = {
       ]
     },
     builder: {
-      target: 'Build: "That is Anna\u2019s book."',
+      target: 'Build: <i>That is Anna’s book.</i>',
       bank: ['Das', 'ist', 'Annas', 'Buch'],
       answer: ['Das', 'ist', 'Annas', 'Buch'],
       roles: { 'Das': 'r-subject', 'ist': 'r-verb', 'Annas': 'r-genitiv', 'Buch': 'r-object' }

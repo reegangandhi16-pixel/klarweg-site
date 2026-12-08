@@ -881,7 +881,7 @@ readingBArchive: {
     gap: {
       sentence: ['Die Forscher ', ' die Daten schon ausgewertet haben.'],
       gaps: [ { answer: 'werden', accepts: ['werden'] } ],
-      explain: '"werden...ausgewertet haben" forms the Futur II, expressing a speculative assumption about a completed past action.'
+      explain: '<i>werden...ausgewertet haben</i> forms the Futur II, expressing a speculative assumption about a completed past action.'
     },
     match: {
       q: 'Match each context to its preferred tense.',
@@ -893,7 +893,7 @@ readingBArchive: {
       ]
     },
     builder: {
-      target: 'Build: "The event had already happened." (Plusquamperfekt)',
+      target: 'Build: <i>The event had already happened.</i> (Plusquamperfekt)',
       bank: ['Das', 'Ereignis', 'war', 'bereits', 'geschehen', '.'],
       answer: ['Das', 'Ereignis', 'war', 'bereits', 'geschehen', '.'],
       roles: { 'Das': 'r-plusquam', 'war': 'r-plusquam', 'geschehen': 'r-plusquam' }

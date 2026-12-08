@@ -588,10 +588,10 @@ const CHAPTER = {
 
   exercises: {
     mcq: {
-      q: 'How is "Zeit" pronounced?',
+      q: 'How is <i>Zeit</i> pronounced?',
       options: ['ZAYT', 'TSAIT', 'ZEET', 'SAIT'],
       answer: 1,
-      explain: 'z = "ts" and ei = "eye", so Zeit = "TSAIT".'
+      explain: 'z = <i>ts</i> and ei = <i>eye</i>, so Zeit = <i>TSAIT</i>.'
     },
     gap: {
       sentence: ['A wie ', ', B wie ', '.'],
@@ -608,7 +608,7 @@ const CHAPTER = {
       ]
     },
     builder: {
-      target: 'Build: "A as in apple."',
+      target: 'Build: <i>A as in apple.</i>',
       bank: ['Apfel', 'A', 'wie'],
       answer: ['A', 'wie', 'Apfel'],
       roles: { 'A': 'r-subject', 'wie': 'r-preposition', 'Apfel': 'r-object' }

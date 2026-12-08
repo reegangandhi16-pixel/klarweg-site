@@ -780,10 +780,10 @@ const CHAPTER = {
   // ---------- Exercises (4 types + transformations, per spec) ----------
   exercises: {
     mcq: {
-      q: 'Complete: "Anna ___ gestern lange Deutsch gelernt." (identify the left bracket)',
+      q: 'Complete: <i>Anna ___ gestern lange Deutsch gelernt.</i> (identify the left bracket)',
       options: ['hat', 'gelernt', 'lange'],
       answer: 0,
-      explain: 'The finite verb "hat" forms the left bracket, in position 2.'
+      explain: 'The finite verb <i>hat</i> forms the left bracket, in position 2.'
     },
     gap: {
       sentence: ['Anna muss morgen lange ', '.'],
@@ -800,7 +800,7 @@ const CHAPTER = {
       ]
     },
     builder: {
-      target: 'Build: "Anna stands up early every morning."',
+      target: 'Build: <i>Anna stands up early every morning.</i>',
       bank: ['Anna', 'steht', 'jeden', 'Morgen', 'früh', 'auf', '.'],
       answer: ['Anna', 'steht', 'jeden', 'Morgen', 'früh', 'auf', '.'],
       roles: { 'steht': 'r-verb', 'auf': 'r-verb' }

@@ -915,15 +915,15 @@ const CHAPTER = {
   // ---------- Exercises (4 types) ----------
   exercises: {
     mcq: {
-      q: 'Complete: "Ich habe vor, nach Deutschland ___."',
+      q: 'Complete: <i>Ich habe vor, nach Deutschland ___.</i>',
       options: ['fahren', 'zu fahren', 'fährt', 'gefahren'],
       answer: 1,
-      explain: 'vorhaben + zu + Infinitiv: "Ich habe vor, nach Deutschland zu fahren."'
+      explain: 'vorhaben + zu + Infinitiv: <i>Ich habe vor, nach Deutschland zu fahren.</i>'
     },
     gap: {
       sentence: ['Ich vergesse immer, den Lehrer an', '.'],
       gaps: [ { answer: 'zurufen', accepts: ['zurufen', 'zu rufen'] } ],
-      explain: 'anrufen is separable — zu goes between an and rufen: anzurufen. (You already typed "an", so complete it with "zurufen".)'
+      explain: 'anrufen is separable — zu goes between an and rufen: anzurufen. (You already typed <i>an</i>, so complete it with <i>zurufen</i>.)'
     },
     match: {
       q: 'Match each separable verb to its zu-Infinitiv form.',
@@ -935,7 +935,7 @@ const CHAPTER = {
       ]
     },
     builder: {
-      target: 'Build: "He tries to arrive on time."',
+      target: 'Build: <i>He tries to arrive on time.</i>',
       bank: ['Er', 'versucht', ',', 'pünktlich', 'zu', 'kommen', '.'],
       answer: ['Er', 'versucht', ',', 'pünktlich', 'zu', 'kommen', '.'],
       roles: { 'Er': 'r-subject', 'versucht': 'r-verb', 'zu': 'r-preposition', 'kommen': 'r-verb' }

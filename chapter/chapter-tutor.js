@@ -93,6 +93,36 @@
     else fn();
   }
 
+  /* ---------- anonymous browser id (free Chapter 1 only) ----------
+     Signed-out visitors get Klarweg AI on Chapter 1 of each level on the
+     same free allowance as the homepage chat (owner 2026-12-08). Same
+     random id and storage key as kw-ai-chat.js (32 hex, no personal data,
+     sent in a header, never in a URL); the server stores only a daily-
+     rotating hash. Never sent from any other chapter. */
+  var ANON_KEY = 'kw-ai-anon-id';
+  var FREE_CHAPTER = /^[a-c][12]-1-/.test(String((C && C.id) || ''));
+  var anonIdCache = null;
+  function anonId() {
+    if (anonIdCache) return anonIdCache;
+    var id = null;
+    try { id = global.localStorage.getItem(ANON_KEY); } catch (e) {}
+    if (!/^[0-9a-f]{32}$/.test(id || '')) {
+      var c = global.crypto;
+      if (!c || typeof c.getRandomValues !== 'function') return null;
+      var bytes = c.getRandomValues(new Uint8Array(16));
+      id = '';
+      for (var i = 0; i < bytes.length; i++) id += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
+      try { global.localStorage.setItem(ANON_KEY, id); } catch (e) {}
+    }
+    return (anonIdCache = id);
+  }
+  function withAnon(h) {
+    if (!FREE_CHAPTER) return h;
+    var id = anonId();
+    if (id) h['X-Klarweg-Anon'] = id;
+    return h;
+  }
+
   /* ---------- status: one request per page ---------- */
   var statusPromise = null;
   function status() {
@@ -100,7 +130,7 @@
     // No Access Worker address yet: off for now, but not remembered —
     // a missing config is never cached as "AI disabled".
     if (!api() || typeof fetch !== 'function') return Promise.resolve({ enabled: false });
-    statusPromise = fetch(api() + '/ai/status?chapter=' + encodeURIComponent(C.id), { credentials: 'include' })
+    statusPromise = fetch(api() + '/ai/status?chapter=' + encodeURIComponent(C.id), { credentials: 'include', headers: withAnon({}) })
       .then(function (r) { return r.ok ? r.json() : { enabled: false }; })
       .catch(function () { return { enabled: false }; });
     return statusPromise;
@@ -112,7 +142,7 @@
     return fetch(api() + '/ai/' + action, {
       method: 'POST',
       credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
+      headers: withAnon({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(body)
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { j = j || {}; j.httpStatus = r.status; return j; });

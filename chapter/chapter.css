@@ -186,12 +186,13 @@ img { max-width: 100%; display: block; }
 }
 .btn-primary:hover { transform: translateY(-1px); background: #163A37; box-shadow: 0 12px 32px -8px rgba(31,78,74,0.44); }
 .btn-primary:active { transform: translateY(0); }
-/* Conversion CTA exception (visual-system §3.9): "Unlock to continue" stays coral. */
+/* "Unlock to continue" uses the same dark green as every primary action
+   (owner request 2026-12-08: no orange on lock/unlock CTAs). */
 .btn-primary.btn-unlock {
-  background: var(--coral);
-  box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 8px 24px -8px rgba(229,90,63,0.42);
+  background: var(--accent);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 8px 24px -8px rgba(31,78,74,0.42);
 }
-.btn-primary.btn-unlock:hover { background: var(--coral); box-shadow: 0 0 32px -6px rgba(229,90,63,0.34), 0 12px 32px -8px rgba(229,90,63,0.44); }
+.btn-primary.btn-unlock:hover { background: #163A37; box-shadow: 0 12px 32px -8px rgba(31,78,74,0.44); }
 .btn-ghost { background: transparent; color: var(--ink-primary); border: 1px solid var(--hairline-strong); border-radius: var(--r-md); }
 .btn-ghost:hover { background: var(--bg-surface); border-color: var(--ink-tertiary); }
 .btn-soft { background: var(--bg-elevated); color: var(--ink-primary); border: 1px solid var(--hairline); border-radius: var(--r-md); }

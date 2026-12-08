@@ -360,7 +360,7 @@ const CHAPTER = {
       { w: 'seit', role: 'plain', en: 'for', hi: 'से', type: 'Preposition · Dat.' },
       { w: 'fünf', role: 'plain', en: 'five', hi: 'पाँच', type: 'Number' },
       { w: 'Jahren', role: 'plain', en: 'years (Satzende)', hi: 'सालों (Satzende)', type: 'Noun · plural' },
-      { w: 'hatten', role: 'r-plusquam', en: 'had (Plusquamperfekt)', hi: 'थे', type: 'Verb · haben (Plusquamperfekt)', why: 'Plusquamperfekt steps back before the news-lead\'s "today" to give background (this chapter).' },
+      { w: 'hatten', role: 'r-plusquam', en: 'had (Plusquamperfekt)', hi: 'थे', type: 'Verb · haben (Plusquamperfekt)', why: 'Plusquamperfekt steps back before the news-lead\'s <i>today</i> to give background (this chapter).' },
       { w: 'die', role: 'plain', en: 'the', hi: 'ये', type: 'Article' },
       { w: 'Forscher', role: 'plain', en: 'researchers', hi: 'शोधकर्ता', type: 'Noun · plural' },
       { w: 'an', role: 'plain', en: 'on', hi: 'पर', type: 'Preposition · Dat.' },
@@ -422,9 +422,9 @@ const CHAPTER = {
     ],
     translation: 'A team from the Technical University of Dresden presents today the results of an extraordinary study on energy storage. The researchers had already been working on the new material for five years before the breakthrough succeeded. According to the study leader, they had at first reckoned with noticeably lower efficiency rates. The expert community reacts with surprise: several institutes want to independently verify the results in the coming months. By then, industry insiders assume, the scientists will already have further developed their method.',
     comprehension: [
-      { q: 'Warum steht "präsentiert" im Präsens, obwohl die Forschung Jahre dauerte?', options: ['Journalistischer Stil für Unmittelbarkeit', 'Weil es die einzig mögliche Form ist', 'Weil es sich um die Zukunft handelt'], answer: 0 },
-      { q: 'Welche Funktion hat "hatten...gearbeitet"?', options: ['Hintergrundinformation vor dem Durchbruch (Plusquamperfekt)', 'Eine Vermutung', 'Eine wörtliche Rede'], answer: 0 },
-      { q: 'Was drückt "werden...weiterentwickelt haben" aus?', options: ['Eine Vermutung über eine künftig abgeschlossene Handlung (Futur II)', 'Eine einfache Zukunft', 'Einen Befehl'], answer: 0 }
+      { q: 'Warum steht <i>präsentiert</i> im Präsens, obwohl die Forschung Jahre dauerte?', options: ['Journalistischer Stil für Unmittelbarkeit', 'Weil es die einzig mögliche Form ist', 'Weil es sich um die Zukunft handelt'], answer: 0 },
+      { q: 'Welche Funktion hat <i>hatten...gearbeitet</i>?', options: ['Hintergrundinformation vor dem Durchbruch (Plusquamperfekt)', 'Eine Vermutung', 'Eine wörtliche Rede'], answer: 0 },
+      { q: 'Was drückt <i>werden...weiterentwickelt haben</i> aus?', options: ['Eine Vermutung über eine künftig abgeschlossene Handlung (Futur II)', 'Eine einfache Zukunft', 'Einen Befehl'], answer: 0 }
     ]
   },
 readingBArchive: {

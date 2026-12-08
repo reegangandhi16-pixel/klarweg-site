@@ -3384,8 +3384,8 @@
     const hasHi = !!(t.hi && t.hi !== '—');
     const hasOther = !!(t.ex || t.examples || t.why || t.conj || t.plural || t.compare || t.case || t.pron || t.ipa);
     const meaning = el('div', {});
-    if (hasEn) meaning.appendChild(el('div', { class: 'wp-meaning' }, t.en));
-    if (hasHi) meaning.appendChild(el('div', { class: 'wp-hi' }, t.hi));
+    if (hasEn) meaning.appendChild(el('div', { class: 'wp-meaning', html: t.en }));
+    if (hasHi) meaning.appendChild(el('div', { class: 'wp-hi', html: t.hi }));
     if (!hasEn && !hasHi) {
       meaning.appendChild(el('div', { class: 'wp-nodata' },
         hasOther ? 'No translation in the dictionary yet — the forms below are what we have.'

@@ -202,7 +202,7 @@ const CHAPTER = {
       { w: 'Von', role: 'r-historisches-praesens', en: 'from this moment on (introduces the historical present)', hi: 'इस पल से', type: 'Präposition · Dat.' },
       { w: 'diesem', role: 'r-historisches-praesens', en: 'this (neut. dat.)', hi: '', type: 'Determiner · Dat.' },
       { w: 'Moment', role: 'r-historisches-praesens', en: 'moment (Satzende)', hi: 'क्षण (Satzende)', type: 'Noun · masc.' },
-      { w: 'an', role: 'r-historisches-praesens', en: '(Satzende, part of "von...an")', hi: '', type: 'Preposition · Dat.' },
+      { w: 'an', role: 'r-historisches-praesens', en: '(Satzende, part of <i>von...an</i>)', hi: '', type: 'Preposition · Dat.' },
       { w: 'erzählt', role: 'plain', en: 'tells', hi: 'बताता है', type: 'Verb · erzählen' },
       { w: 'dieser', role: 'plain', en: 'this (masc.)', hi: 'यह', type: 'Determiner' },
       { w: 'Essay', role: 'plain', en: 'essay (Satzende)', hi: 'निबंध (Satzende)', type: 'Noun · masc.' },
@@ -212,7 +212,7 @@ const CHAPTER = {
       { w: 'Präsens', role: 'plain', en: 'present tense (Satzende)', hi: 'वर्तमान काल (Satzende)', type: 'Noun · neut.' },
       { w: '.', plain: true },
       { w: 'Tausende', role: 'r-historisches-praesens', en: 'thousands (historical present, Satzende)', hi: 'हज़ारों (historical present, Satzende)', type: 'Noun · plural' },
-      { w: 'strömen', role: 'r-historisches-praesens', en: 'stream (historical present — narrating a past event as if unfolding now)', hi: 'उमड़ पड़ते हैं (historical present)', type: 'Verb (Präsens, Historisches Präsens)', why: 'The historical present ("strömen" instead of "strömten") pulls the reader directly into the unfolding night — a deliberate stylistic choice, not automatic grammar (this chapter).' },
+      { w: 'strömen', role: 'r-historisches-praesens', en: 'stream (historical present — narrating a past event as if unfolding now)', hi: 'उमड़ पड़ते हैं (historical present)', type: 'Verb (Präsens, Historisches Präsens)', why: 'The historical present (<i>strömen</i> instead of <i>strömten</i>) pulls the reader directly into the unfolding night — a deliberate stylistic choice, not automatic grammar (this chapter).' },
       { w: 'noch', role: 'plain', en: 'still', hi: 'अभी भी', type: 'Adverb' },
       { w: 'in', role: 'plain', en: 'in', hi: 'में', type: 'Preposition · Dat.' },
       { w: 'derselben', role: 'plain', en: 'the same (fem. dat.)', hi: 'उसी', type: 'Determiner · Dat.' },
@@ -241,8 +241,8 @@ const CHAPTER = {
     ],
     translation: 'It is shortly after seven in the evening when a Politburo member misspeaks. From this moment on, this essay tells the events in the present tense. Thousands stream, that same night, towards the border crossings. What seemed like a misunderstanding back then is today considered one of history\'s most consequential slips of the tongue.',
     comprehension: [
-      { q: 'Warum wechselt der Essay ins Präsens ("strömen")?', options: ['Für narrative Unmittelbarkeit (Historisches Präsens)', 'Weil das Präteritum grammatisch falsch wäre', 'Aus Versehen'], answer: 0 },
-      { q: 'Welche Funktion hat "wirkte" im Kontrast zu "strömen"?', options: ['Es markiert die reflektierende, distanzierte Erzählstimme', 'Es zeigt eine Vermutung', 'Es ist ein Fehler'], answer: 0 },
+      { q: 'Warum wechselt der Essay ins Präsens (<i>strömen</i>)?', options: ['Für narrative Unmittelbarkeit (Historisches Präsens)', 'Weil das Präteritum grammatisch falsch wäre', 'Aus Versehen'], answer: 0 },
+      { q: 'Welche Funktion hat <i>wirkte</i> im Kontrast zu <i>strömen</i>?', options: ['Es markiert die reflektierende, distanzierte Erzählstimme', 'Es zeigt eine Vermutung', 'Es ist ein Fehler'], answer: 0 },
       { q: 'Ist die Wahl der Zeitform hier automatisch oder bewusst?', options: ['Eine bewusste stilistische Entscheidung', 'Rein automatisch', 'Zufällig'], answer: 0 }
     ]
   },

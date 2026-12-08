@@ -2426,7 +2426,7 @@
           el('div', { style: 'display:flex;flex-direction:column;gap:6px;flex:1' },
             el('div', { style: 'display:flex;gap:10px;align-items:center' }, el('span', { class: 'mistake-mark wrong' }, '✕'), el('span', { class: 'mistake-text' }, mistakeSide('de strike', m.wrong, m.wrongTokens))),
             el('div', { style: 'display:flex;gap:10px;align-items:center' }, el('span', { class: 'mistake-mark right' }, '✓'), el('span', { class: 'mistake-text' }, mistakeSide('de', m.right, m.rightTokens))),
-            el('div', { class: 'muted mistake-why', style: 'font-size:13.5px;padding-left:32px' }, m.why)))));
+            el('div', { class: 'muted mistake-why', style: 'font-size:13.5px;padding-left:32px', html: m.why })))));
       if (g.compare) { const c = el('div', { class: 'gr-compare' }, grLabel('Compare'));
         if (g.compare.intro) c.appendChild(el('p', { class: 'gr-why-text', html: g.compare.intro }));
         if (g.compare.head) { const t2 = el('table', { class: 'case-table' });

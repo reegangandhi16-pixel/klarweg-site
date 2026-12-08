@@ -243,7 +243,7 @@ const CHAPTER = {
         'Rohan + s  \u2192  <b>Rohans</b> Tasche',
         'Frau Weber + s  \u2192  <b>Frau Webers</b> B\u00fcro   (-s on the LAST word)'
       ],
-      memoryTrick: 'Hindi "Anna <b>ki</b> kitaab" ka order same hai \u2014 naam pehle, cheez baad mein. Sirf <b>-s</b> naya hai, aur apostrophe kabhi nahi.',
+      memoryTrick: 'Hindi <i>Anna <b>ki</b> kitaab</i> ka order same hai — naam pehle, cheez baad mein. Sirf <b>-s</b> naya hai, aur apostrophe kabhi nahi.',
       recap: [
         '<b>Annas Buch</b> \u2014 name, then <b>-s</b>, then the thing.',
         'No apostrophe (that is English) and no article.',
@@ -262,7 +262,7 @@ const CHAPTER = {
         ]
       },
       note: 'Unlike English, German writes the s <b>without</b> an apostrophe: <b>Annas</b> Buch, not <span class="strike">Anna\u2019s Buch</span>. And no article before the name: <b>Annas Buch</b>, never <span class="strike">die Annas Buch</span>. With titles and full names the -s goes on the <b>last</b> word: Frau Weber<b>s</b> B\u00fcro.',
-      hinglish: 'Hindi ke "Anna <b>ki</b> kitaab" jaisa hi hai \u2014 bas order ulta: naam pehle, phir -s, phir cheez: <b>Annas Buch</b>. English jaisa apostrophe <b>nahi</b> lagta: "Anna\u2019s Buch" galat. Naam se pehle article bhi nahi: "die Annas Buch" galat.'
+      hinglish: 'Hindi ke <i>Anna <b>ki</b> kitaab</i> jaisa hi hai — bas order ulta: naam pehle, phir -s, phir cheez: <b>Annas Buch</b>. English jaisa apostrophe <b>nahi</b> lagta: <i>Anna’s Buch</i> galat. Naam se pehle article bhi nahi: <i>die Annas Buch</i> galat.'
     },
     {
       title: 'Names ending in s, \u00df, x, z \u2014 apostrophe only',
@@ -276,7 +276,7 @@ const CHAPTER = {
       memoryTrick: 'Chaar akshar yaad rakho \u2014 <b>s, \u00df, x, z</b>. Inke baad sirf apostrophe, extra <b>s</b> nahi. Aur bolne mein koi farak nahi padta.',
       recap: [
         'After <b>s, \u00df, x, z</b>: apostrophe only.',
-        'The pronunciation is unchanged \u2014 <span class="de">Max\u2019 Handy</span> sounds like "Max Handy".',
+        'The pronunciation is unchanged — <span class="de">Max’ Handy</span> sounds like <i>Max Handy</i>.',
         'Because you cannot hear it, speech often prefers <span class="de">das Handy von Max</span>.'
       ],
       body: [
@@ -291,7 +291,7 @@ const CHAPTER = {
           ['z', '<span class="de"><span class="r-genitiv">Moritz\u2019</span> Buch</span>', 'Moritz\u2019s book']
         ]
       },
-      note: 'Pronunciation does not change: <b>Max\u2019 Handy</b> sounds exactly like "Max Handy". Because you can\u2019t hear the difference, spoken German often prefers <b>das Handy von Max</b> \u2014 both are correct. Never write an extra s: <span class="strike">Maxs Handy</span>, <span class="strike">Max\u2019s Handy</span>.',
+      note: 'Pronunciation does not change: <b>Max’ Handy</b> sounds exactly like <i>Max Handy</i>. Because you can’t hear the difference, spoken German often prefers <b>das Handy von Max</b> — both are correct. Never write an extra s: <span class="strike">Maxs Handy</span>, <span class="strike">Max’s Handy</span>.',
       hinglish: 'Agar naam s, \u00df, x ya z par khatam hota hai, toh sirf apostrophe: <b>Max\u2019 Handy</b>, <b>Hans\u2019 Auto</b>. Bolne mein koi farak nahi \u2014 isliye bolchal mein log aksar <b>das Handy von Max</b> kehte hain. Dono sahi hain.'
     },
     {
@@ -326,7 +326,7 @@ const CHAPTER = {
         'Ich sehe <b>Rohans Tasche</b>.     \u2192 accusative',
         'Wir fahren mit <b>Papas Auto</b>.  \u2192 dative (after mit)'
       ],
-      memoryTrick: 'Name + s ek <b>block</b> hai jo saath-saath chalta hai \u2014 aur block ke andar article kabhi nahi aata: <b>mit Papas Auto</b>, "mit dem Papas Auto" nahi.',
+      memoryTrick: 'Name + s ek <b>block</b> hai jo saath-saath chalta hai — aur block ke andar article kabhi nahi aata: <b>mit Papas Auto</b>, <i>mit dem Papas Auto</i> nahi.',
       recap: [
         'The Name + s block travels together.',
         'The owned noun keeps its normal case.',
@@ -344,12 +344,12 @@ const CHAPTER = {
           ['<span class="de">Wir fahren mit <span class="r-genitiv">Papas</span> Auto.</span>', 'dative \u2014 after mit']
         ]
       },
-      note: 'Notice there is <b>no article</b> in the block: "mit Papas Auto", not <span class="strike">mit dem Papas Auto</span>. Everything you learned about Akkusativ and Dativ in A1 still applies around it.',
-      hinglish: 'Naam pe -s lagta hai, lekin cheez apna normal case rakhti hai: "Ich sehe Rohans Tasche" (Akkusativ), "mit Papas Auto" (Dativ). Block ke andar article nahi aata.'
+      note: 'Notice there is <b>no article</b> in the block: <i>mit Papas Auto</i>, not <span class="strike">mit dem Papas Auto</span>. Everything you learned about Akkusativ and Dativ in A1 still applies around it.',
+      hinglish: 'Naam pe -s lagta hai, lekin cheez apna normal case rakhti hai: <i>Ich sehe Rohans Tasche</i> (Akkusativ), <i>mit Papas Auto</i> (Dativ). Block ke andar article nahi aata.'
     },
     {
-      title: 'Asking "whose?" \u2014 wessen',
-      whatIsIt: 'Now that you can <i>say</i> whose something is, you need the question that asks it. <b>Wessen?</b> = "whose?" \u2014 and it is the question word that goes with everything in this chapter.',
+      title: 'Asking whose? — wessen',
+      whatIsIt: 'Now that you can <i>say</i> whose something is, you need the question that asks it. <b>Wessen?</b> = <i>whose?</i> — and it is the question word that goes with everything in this chapter.',
       body: [
         'It behaves like any other W-word: it takes slot 1, the verb follows in slot 2. What is new is that <b>wessen</b> comes directly before the noun, with no article \u2014 exactly like Name + s.'
       ],
@@ -367,8 +367,8 @@ const CHAPTER = {
           ['<span class="de">Wem geh\u00f6rt das Handy?</span>', '<span class="de">Das geh\u00f6rt Anna.</span>', 'the everyday spoken alternative']
         ]
       },
-      note: 'In everyday speech Germans very often avoid <b>wessen</b> and ask <b>Wem geh\u00f6rt das?</b> ("who does this belong to?") instead \u2014 with <b>geh\u00f6ren + Dativ</b>, which you already know from A1. Both are correct; <b>wessen</b> is the more written, more precise form, and it is what you will see in exercises.',
-      hinglish: 'Ab jab tum bata sakte ho ki cheez kiski hai, to poochhne ka tarika bhi aana chahiye. <b>Wessen?</b> ka matlab hai \u201ckiska\u201d ya \u201ckiski\u201d, aur yeh baaki W-words jaise hi chalta hai \u2014 pehli seat par <b>wessen</b>, aur doosri seat par verb. Naya sirf itna hai ki <b>wessen</b> ke baad seedha noun aata hai, article nahi \u2014 bilkul Name + s jaisa hi. Jawaab tum Name + s se dete ho: <span class="de">Wessen Handy ist das? \u2014 Das ist Annas Handy.</span> Bolchal mein log aksar <b>Wem geh\u00f6rt das?</b> keh dete hain, jo <b>geh\u00f6ren</b> + Dativ hai aur A1 se tumhe aata hai. Woh bhi sahi hai, par likhne mein aur exercises mein <b>wessen</b> hi aata hai.',
+      note: 'In everyday speech Germans very often avoid <b>wessen</b> and ask <b>Wem gehört das?</b> (<i>who does this belong to?</i>) instead — with <b>gehören + Dativ</b>, which you already know from A1. Both are correct; <b>wessen</b> is the more written, more precise form, and it is what you will see in exercises.',
+      hinglish: 'Ab jab tum bata sakte ho ki cheez kiski hai, to poochhne ka tarika bhi aana chahiye. <b>Wessen?</b> ka matlab hai <i>kiska</i> ya <i>kiski</i>, aur yeh baaki W-words jaise hi chalta hai — pehli seat par <b>wessen</b>, aur doosri seat par verb. Naya sirf itna hai ki <b>wessen</b> ke baad seedha noun aata hai, article nahi — bilkul Name + s jaisa hi. Jawaab tum Name + s se dete ho: <span class="de">Wessen Handy ist das? — Das ist Annas Handy.</span> Bolchal mein log aksar <b>Wem gehört das?</b> keh dete hain, jo <b>gehören</b> + Dativ hai aur A1 se tumhe aata hai. Woh bhi sahi hai, par likhne mein aur exercises mein <b>wessen</b> hi aata hai.',
       memoryTrick: '<b>wessen</b> ke baad article nahi lagta \u2014 jaise Name + s ke baad nahi lagta. Sawaal aur jawaab dono <b>article-free</b> hain.',
       recap: [
         '<b>Wessen</b> + noun, no article, verb in slot 2.',
@@ -385,9 +385,9 @@ const CHAPTER = {
         { wrong: 'Anna\u2019s Buch', right: 'Annas Buch', why: 'German writes Name + s together, without an apostrophe \u2014 unlike English.' },
         { wrong: 'Maxs Handy', right: 'Max\u2019 Handy', why: 'Names ending in s, \u00df, x, z take an apostrophe only, no extra s.' },
         { wrong: 'die Annas Buch', right: 'Annas Buch', why: 'No article before the possessive name.' },
-        { wrong: 'das Buch Annas', right: 'Annas Buch', why: 'The name comes first, then the thing \u2014 like Hindi "Anna ki kitaab".' }
+        { wrong: 'das Buch Annas', right: 'Annas Buch', why: 'The name comes first, then the thing — like Hindi <i>Anna ki kitaab</i>.' }
       ],
-      hinglish: 'Char galtiyan aksar hoti hain. Pehli, English wala apostrophe lagana \u2014 sahi hai <b>Annas Buch</b>, na ki \u201cAnna\u2019s Buch\u201d. Doosri, jo naam <b>s, \u00df, x</b> ya <b>z</b> par khatam hote hain unme sirf apostrophe aata hai: <b>Max\u2019 Handy</b>. Teesri, naam se pehle article lagana \u2014 \u201cdie Annas Buch\u201d galat hai. Aur chauthi, order ulta kar dena \u2014 naam pehle aata hai aur cheez baad mein, bilkul jaise Hindi mein \u201cAnna ki kitaab\u201d.'
+      hinglish: 'Char galtiyan aksar hoti hain. Pehli, English wala apostrophe lagana — sahi hai <b>Annas Buch</b>, na ki <i>Anna’s Buch</i>. Doosri, jo naam <b>s, ß, x</b> ya <b>z</b> par khatam hote hain unme sirf apostrophe aata hai: <b>Max’ Handy</b>. Teesri, naam se pehle article lagana — <i>die Annas Buch</i> galat hai. Aur chauthi, order ulta kar dena — naam pehle aata hai aur cheez baad mein, bilkul jaise Hindi mein <i>Anna ki kitaab</i>.'
     }
   ],
 

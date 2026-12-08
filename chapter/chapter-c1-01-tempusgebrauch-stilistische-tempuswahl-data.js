@@ -240,12 +240,12 @@ const CHAPTER = {
     {
       title: 'Warum die Tempuswahl zählt',
       body: [ 'Correct German → Natural German → Elegant German → Professional German. Several tenses may be grammatically correct, but only one may sound stylistically appropriate.' ],
-      hinglish: 'C1 par sawaal badal jaata hai. B2 tak tum poochhte the \u201ckaunsa tense sahi hai?\u201d, aur ab poochhna hai \u201ckaunsa tense yahan sabse achha lagta hai?\u201d Kai tenses grammar ke hisaab se sahi ho sakte hain, par har context mein ek hi natural lagta hai.'
+      hinglish: 'C1 par sawaal badal jaata hai. B2 tak tum poochhte the <i>kaunsa tense sahi hai?</i>, aur ab poochhna hai <i>kaunsa tense yahan sabse achha lagta hai?</i> Kai tenses grammar ke hisaab se sahi ho sakte hain, par har context mein ek hi natural lagta hai.'
     },
     {
       title: 'Präsens jenseits der Gegenwart',
       body: [ 'Präsens is used for present facts, historic present (vivid past narration), scientific writing, instructions, universal truths, and newspaper headlines — not only literal present time.' ],
-      hinglish: 'Pr\u00e4sens sirf \u201cabhi\u201d ke liye nahi hota. Yeh scientific writing mein aata hai, instructions mein, universal sach batane mein, newspaper headlines mein, aur historic present mein \u2014 jahan purani ghatna ko jaan-boojhkar present mein sunaya jaata hai taaki woh jeevit lage.'
+      hinglish: 'Präsens sirf <i>abhi</i> ke liye nahi hota. Yeh scientific writing mein aata hai, instructions mein, universal sach batane mein, newspaper headlines mein, aur historic present mein — jahan purani ghatna ko jaan-boojhkar present mein sunaya jaata hai taaki woh jeevit lage.'
     },
     {
       title: 'Präteritum vs Perfekt (stilistisch)',
@@ -269,13 +269,13 @@ const CHAPTER = {
     },
     {
       title: 'Futur I: stilistischer Gebrauch',
-      body: [ 'Futur I is not merely "future" — it expresses assumptions, predictions, academic forecasts, planning, and formal announcements.' ],
+      body: [ 'Futur I is not merely <i>future</i> — it expresses assumptions, predictions, academic forecasts, planning, and formal announcements.' ],
       hinglish: 'Futur I sirf future ke liye nahi hai. Yeh andaaza lagane, prediction karne, planning batane aur formal announcements mein bhi aata hai \u2014 aur B2 se yaad hoga ki <i>jetzt</i> ke saath iska matlab present ka andaaza ho jaata hai.'
     },
     {
       title: 'Futur II: Vermutung über Vergangenes',
-      body: [ 'Futur II expresses completed future events, assumptions about the past, academic interpretation, and journalistic speculation — e.g. "Die Forscher werden die Daten schon ausgewertet haben."' ],
-      hinglish: 'Futur II do kaam karta hai. Ek, woh kaam batata hai jo kisi future point tak poora ho chuka hoga. Aur do, past ke baare mein andaaza \u2014 <span class="de">Die Forscher werden die Daten schon ausgewertet haben</span> matlab \u201cshaayad unhone data analyse kar hi liya hoga\u201d. Academic aur journalistic writing mein yeh doosra use zyada aata hai.'
+      body: [ 'Futur II expresses completed future events, assumptions about the past, academic interpretation, and journalistic speculation — e.g. <i>Die Forscher werden die Daten schon ausgewertet haben.</i>' ],
+      hinglish: 'Futur II do kaam karta hai. Ek, woh kaam batata hai jo kisi future point tak poora ho chuka hoga. Aur do, past ke baare mein andaaza — <span class="de">Die Forscher werden die Daten schon ausgewertet haben</span> matlab <i>shaayad unhone data analyse kar hi liya hoga</i>. Academic aur journalistic writing mein yeh doosra use zyada aata hai.'
     },
     {
       title: 'Futur II: die Form',
@@ -291,8 +291,8 @@ const CHAPTER = {
           ['wir haben besprochen', 'wir <b>werden</b> besprochen <b>haben</b>', 'we will have discussed (by then)']
         ]
       },
-      note: 'Two readings, decided by context: with a future time marker it means \u201ccompleted by then\u201d; with <i>wohl</i>, <i>schon</i> or <i>sicher</i> it means \u201cprobably has already happened\u201d \u2014 an assumption about the past.',
-      hinglish: 'Futur II hi ek aisa tense hai jo tumne pehle nahi banaya, isliye iski shape dekh lo: <b>werden</b> (conjugated, position 2) + <b>Partizip II</b> + <b>haben</b> ya <b>sein</b>, dono sabse end mein. Auxiliary ka faisla wahi hai jo Perfekt mein hota hai \u2014 movement aur state change wale verbs <b>sein</b> lete hain, baaki <b>haben</b>. Aur iske do matlab hote hain, jo context se tay hote hain: agar future ka time word ho to matlab hai \u201ctab tak ho chuka hoga\u201d, aur agar <i>wohl</i>, <i>schon</i> ya <i>sicher</i> ho to matlab hai \u201cshaayad ho hi chuka hai\u201d \u2014 yani past ke baare mein andaaza.'
+      note: 'Two readings, decided by context: with a future time marker it means <i>completed by then</i>; with <i>wohl</i>, <i>schon</i> or <i>sicher</i> it means <i>probably has already happened</i> — an assumption about the past.',
+      hinglish: 'Futur II hi ek aisa tense hai jo tumne pehle nahi banaya, isliye iski shape dekh lo: <b>werden</b> (conjugated, position 2) + <b>Partizip II</b> + <b>haben</b> ya <b>sein</b>, dono sabse end mein. Auxiliary ka faisla wahi hai jo Perfekt mein hota hai — movement aur state change wale verbs <b>sein</b> lete hain, baaki <b>haben</b>. Aur iske do matlab hote hain, jo context se tay hote hain: agar future ka time word ho to matlab hai <i>tab tak ho chuka hoga</i>, aur agar <i>wohl</i>, <i>schon</i> ya <i>sicher</i> ho to matlab hai <i>shaayad ho hi chuka hai</i> — yani past ke baare mein andaaza.'
     },
     {
       title: 'Narrative Tempuswechsel',
@@ -330,7 +330,7 @@ const CHAPTER = {
     {
       title: 'Goethe-Prüfungstipps & Entscheidungshilfe',
       body: [ 'Need to describe an event? Conversation → Perfekt. Literature → Präteritum. Research → Präsens. Prediction → Futur I. Deduction → Futur II.' ],
-      note: 'Memory trick: B2 asks "Which tense is correct?" C1 asks "Which tense sounds best?" Mastering stylistic tense choice is the first major step from B2 to C1.',
+      note: 'Memory trick: B2 asks <i>Which tense is correct?</i> C1 asks <i>Which tense sounds best?</i> Mastering stylistic tense choice is the first major step from B2 to C1.',
       hinglish: 'Koi ghatna batani hai? Baatcheet mein <b>Perfekt</b>, novel ya kahani mein <b>Pr\u00e4teritum</b>, research aur academic writing mein <b>Pr\u00e4sens</b>, prediction ke liye <b>Futur I</b>, aur past ke andaaze ke liye <b>Futur II</b>. Pehle context dekho, phir tense chuno.'
     }
   ],

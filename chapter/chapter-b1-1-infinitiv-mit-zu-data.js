@@ -400,7 +400,7 @@ const CHAPTER = {
         { html: '<span class="de">Es ist sinnvoll, früh <span class="r-preposition">zu</span> buchen.</span>' },
         { html: '<span class="de">Es ist möglich, das bis Freitag <span class="r-preposition">zu</span> schaffen.</span>' }
       ],
-      hinglish: '"Es ist + adjective" ke baad bhi zu + Infinitiv aata hai — jaise <b>wichtig</b> (zaroori), <b>schwer</b> (mushkil), <b>leicht</b> (aasan), <b>sinnvoll</b> (samajhdaari ki baat) aur <b>möglich</b> (possible).'
+      hinglish: '<i>Es ist + adjective</i> ke baad bhi zu + Infinitiv aata hai — jaise <b>wichtig</b> (zaroori), <b>schwer</b> (mushkil), <b>leicht</b> (aasan), <b>sinnvoll</b> (samajhdaari ki baat) aur <b>möglich</b> (possible).'
     },
     {
       title: 'Nomen-Konstruktionen: Ich habe … , zu + Infinitiv',
@@ -413,7 +413,7 @@ const CHAPTER = {
         { html: '<span class="de">Sie hat Angst, den Fehler <span class="r-preposition">zu</span> wiederholen.</span>' },
         { html: '<span class="de">Wir haben die Möglichkeit, früher <span class="r-preposition">zu</span> fliegen.</span>' }
       ],
-      hinglish: '"Ich habe + noun" ke baad bhi zu + Infinitiv aata hai — jaise <b>Lust</b> (man karna), <b>Zeit</b> (time), <b>Angst</b> (dar) aur <b>die Möglichkeit</b> (chance).'
+      hinglish: '<i>Ich habe + noun</i> ke baad bhi zu + Infinitiv aata hai — jaise <b>Lust</b> (man karna), <b>Zeit</b> (time), <b>Angst</b> (dar) aur <b>die Möglichkeit</b> (chance).'
     },
     {
       title: 'Trennbare Verben: zu geht zwischen Präfix und Verb',
@@ -438,7 +438,7 @@ const CHAPTER = {
     {
       title: 'Typische Fehler (common learner mistakes)',
       body: [
-        'These four mistakes appear constantly at B1 — because in English "to" often comes before the FIRST verb, not the second, learners forget zu entirely or place it in the wrong spot.'
+        'These four mistakes appear constantly at B1 — because in English <i>to</i> often comes before the FIRST verb, not the second, learners forget zu entirely or place it in the wrong spot.'
       ],
       mistakes: [
         { wrong: 'Ich hoffe Deutsch lernen.', right: 'Ich hoffe, Deutsch zu lernen.', why: 'zu is required before the second verb — it never disappears.' },
@@ -446,7 +446,7 @@ const CHAPTER = {
         { wrong: 'Ich habe Lust ins Kino gehen.', right: 'Ich habe Lust, ins Kino zu gehen.', why: 'Noun triggers like Lust also need zu before the Infinitiv.' },
         { wrong: 'Ich plane früher gehen.', right: 'Ich plane, früher zu gehen.', why: 'planen needs zu before the Infinitiv. (The comma is optional when the zu-phrase is bare, but required once it carries its own elements, as here.)' }
       ],
-      hinglish: 'Yeh galtiyaan isliye hoti hain kyunki English mein "to" pehle verb ke pehle aata hai, German mein zu doosre verb ke pehle aata hai. Isliye zu bhoolna ya galat jagah lagana sabse aam galti hai.'
+      hinglish: 'Yeh galtiyaan isliye hoti hain kyunki English mein <i>to</i> pehle verb ke pehle aata hai, German mein zu doosre verb ke pehle aata hai. Isliye zu bhoolna ya galat jagah lagana sabse aam galti hai.'
     },
     {
       title: 'Wortstellung & Entscheidungshilfe',

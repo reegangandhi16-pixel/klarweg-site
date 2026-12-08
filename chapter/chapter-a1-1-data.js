@@ -236,18 +236,18 @@ const CHAPTER = {
           ['M m', 'em', 'Z z', 'tset']
         ]
       },
-      note: 'Watch three letter names: <b>J</b> = "yot", <b>V</b> = "fow", <b>W</b> = "vay". They are the ones English speakers get wrong most often.',
-      hinglish: 'German bilkul jaise likha hai waise hi bola jaata hai — isliye reading aasaan hai. Bas har letter ka <b>naam</b> yaad karo, kyunki apna naam aur email spell karne mein yahi kaam aayega. Teen letters dhyaan se: <b>J</b> = "yot", <b>V</b> = "fow", <b>W</b> = "vay".',
-      memoryTrick: 'J-V-W = "yot–fow–vay". Teen naam, ek saans mein. Baaki alphabet English jaisa hi hai.',
+      note: 'Watch three letter names: <b>J</b> = <i>yot</i>, <b>V</b> = <i>fow</i>, <b>W</b> = <i>vay</i>. They are the ones English speakers get wrong most often.',
+      hinglish: 'German bilkul jaise likha hai waise hi bola jaata hai — isliye reading aasaan hai. Bas har letter ka <b>naam</b> yaad karo, kyunki apna naam aur email spell karne mein yahi kaam aayega. Teen letters dhyaan se: <b>J</b> = <i>yot</i>, <b>V</b> = <i>fow</i>, <b>W</b> = <i>vay</i>.',
+      memoryTrick: 'J-V-W = <i>yot–fow–vay</i>. Teen naam, ek saans mein. Baaki alphabet English jaisa hi hai.',
       recap: [
         'Same 26 letters as English — only the <b>names</b> are new.',
         'German spells what it says: sounds → reading, no guessing.',
-        'The three traps are <b>J</b> "yot", <b>V</b> "fow", <b>W</b> "vay".'
+        'The three traps are <b>J</b> <i>yot</i>, <b>V</b> <i>fow</i>, <b>W</b> <i>vay</i>.'
       ]
     },
     {
-      title: 'Spelling out loud: "A wie Apfel"',
-      whatIsIt: 'On the phone, at a bank, at a government office — just saying "B" is often not clear enough, because B and P (or D and T) sound almost the same down a phone line. So Germans anchor each letter to a word: <b>A wie Apfel</b> ("A as in Apfel").',
+      title: 'Spelling out loud: A wie Apfel',
+      whatIsIt: 'On the phone, at a bank, at a government office — just saying <i>B</i> is often not clear enough, because B and P (or D and T) sound almost the same down a phone line. So Germans anchor each letter to a word: <b>A wie Apfel</b> (<i>A as in Apfel</i>).',
       body: [
         'You will hear this every single time you give your name or address over the phone, and you are expected to do it back. There is no fixed official list you must memorise — any well-known word works, so use the vocabulary you already have.'
       ],
@@ -260,32 +260,32 @@ const CHAPTER = {
         { html: '<span class="de">Weber — mit W, nicht mit V.</span>' },
         { html: '<span class="de">Z wie Zeit, S wie Schule, K wie Käse.</span>' }
       ],
-      hinglish: 'Phone par sirf letter ka naam bolne se confusion hoti hai (B aur P, D aur T ek jaise sunte hain). Isliye Germans letter ke saath ek word bolte hain: <b>A wie Apfel</b> = "A jaisa Apfel mein". Koi official list nahi hai — jo word aata ho, wahi bol do.',
-      memoryTrick: '"wie" = "jaisa". Letter + wie + word. Bas.',
+      hinglish: 'Phone par sirf letter ka naam bolne se confusion hoti hai (B aur P, D aur T ek jaise sunte hain). Isliye Germans letter ke saath ek word bolte hain: <b>A wie Apfel</b> = <i>A jaisa Apfel mein</i>. Koi official list nahi hai — jo word aata ho, wahi bol do.',
+      memoryTrick: '<i>wie</i> = <i>jaisa</i>. Letter + wie + word. Bas.',
       connect: { from: 'the Story', text: 'Frau Weber does exactly this when she says <span class="de">Weber, mit W</span> — she is clearing up W vs V before Rohan writes it down wrong.' }
     },
     {
       title: 'The umlauts (ä ö ü) and the ß',
-      whatIsIt: 'Beyond A–Z German has four extra signs. Three are <b>umlauts</b> — a vowel with two dots, which changes the sound — and one is the <b>ß</b> (Eszett), a sharp "ss".',
+      whatIsIt: 'Beyond A–Z German has four extra signs. Three are <b>umlauts</b> — a vowel with two dots, which changes the sound — and one is the <b>ß</b> (Eszett), a sharp <i>ss</i>.',
       body: [
-        'These are not decoration. <i>Umlaut</i> dots change the word: <span class="de">Mutter</span> is "mother", <span class="de">Mütter</span> is "mothers". Drop the dots and you have said something else.'
+        'These are not decoration. <i>Umlaut</i> dots change the word: <span class="de">Mutter</span> is <i>mother</i>, <span class="de">Mütter</span> is <i>mothers</i>. Drop the dots and you have said something else.'
       ],
       goldenRule: 'The dots are part of the letter, not an accent you may leave off. If you cannot type them, write <b>ae oe ue ss</b> — never bare <i>a o u s</i>.',
       table: {
         head: ['Sign', 'How to make the sound', 'Example', 'Meaning'],
         rows: [
-          ['<b>ä</b>', 'like "e" in <i>bed</i> — long in <i>Käse</i>, short in <i>Äpfel</i>', '<span class="de r-subject" data-type="Noun · masc. singular">Käse</span>', 'cheese'],
-          ['<b>ö</b>', 'lips rounded as for "o", but say "e"', '<span class="de r-subject">schön</span>', 'beautiful'],
-          ['<b>ü</b>', 'lips rounded as for "u", but say "ee"', '<span class="de r-subject">über</span>', 'over'],
-          ['<b>ß</b>', 'one sharp, voiceless "ss" — never a "z" sound', '<span class="de r-subject">Straße</span>', 'street']
+          ['<b>ä</b>', 'like <i>e</i> in <i>bed</i> — long in <i>Käse</i>, short in <i>Äpfel</i>', '<span class="de r-subject" data-type="Noun · masc. singular">Käse</span>', 'cheese'],
+          ['<b>ö</b>', 'lips rounded as for <i>o</i>, but say <i>e</i>', '<span class="de r-subject">schön</span>', 'beautiful'],
+          ['<b>ü</b>', 'lips rounded as for <i>u</i>, but say <i>ee</i>', '<span class="de r-subject">über</span>', 'over'],
+          ['<b>ß</b>', 'one sharp, voiceless <i>ss</i> — never a <i>z</i> sound', '<span class="de r-subject">Straße</span>', 'street']
         ]
       },
-      note: 'Two facts about <b>ß</b>: it <b>never starts a word</b>, and it only appears after a <b>long vowel</b> (<span class="de">Straße</span>, <span class="de">Fuß</span>) or a <b>vowel pair</b> like ei / au (<span class="de">heißen</span>, <span class="de">weiß</span>, <span class="de">außen</span>). After a short vowel German writes <b>ss</b> instead: <span class="de">Fluss</span>, <span class="de">müssen</span>. Saying them out loud: <b>ä</b> = "A-Umlaut", <b>ö</b> = "O-Umlaut", <b>ü</b> = "U-Umlaut", <b>ß</b> = "Eszett" (or "scharfes S"). So <span class="de">Käse</span> is spelled "kah – A-Umlaut – ess – ay".',
-      hinglish: 'Char extra signs hain: <b>ä ö ü</b> (do dots = umlaut) aur <b>ß</b> (sharp "ss"). <b>ö</b> aur <b>ü</b> ka trick: honth "o"/"u" ke shape mein rakho, par andar se "e"/"ee" bolo. Dots optional nahi hain — <span class="de">Mutter</span> (maa) aur <span class="de">Mütter</span> (maayein) do alag words hain. Type na kar pao to <b>ae oe ue ss</b> likho.',
-      memoryTrick: 'Umlaut ka formula: <b>honth pehle wale vowel ke, aawaaz "e" family ki</b> — ö = honth O + "e", ü = honth U + "ee", ä = seedha "e". Aur ß vs ss: <b>lamba vowel → ß, chhota vowel → ss</b>.',
+      note: 'Two facts about <b>ß</b>: it <b>never starts a word</b>, and it only appears after a <b>long vowel</b> (<span class="de">Straße</span>, <span class="de">Fuß</span>) or a <b>vowel pair</b> like ei / au (<span class="de">heißen</span>, <span class="de">weiß</span>, <span class="de">außen</span>). After a short vowel German writes <b>ss</b> instead: <span class="de">Fluss</span>, <span class="de">müssen</span>. Saying them out loud: <b>ä</b> = <i>A-Umlaut</i>, <b>ö</b> = <i>O-Umlaut</i>, <b>ü</b> = <i>U-Umlaut</i>, <b>ß</b> = <i>Eszett</i> (or <i>scharfes S</i>). So <span class="de">Käse</span> is spelled <i>kah – A-Umlaut – ess – ay</i>.',
+      hinglish: 'Char extra signs hain: <b>ä ö ü</b> (do dots = umlaut) aur <b>ß</b> (sharp <i>ss</i>). <b>ö</b> aur <b>ü</b> ka trick: honth <i>o</i>/<i>u</i> ke shape mein rakho, par andar se <i>e</i>/<i>ee</i> bolo. Dots optional nahi hain — <span class="de">Mutter</span> (maa) aur <span class="de">Mütter</span> (maayein) do alag words hain. Type na kar pao to <b>ae oe ue ss</b> likho.',
+      memoryTrick: 'Umlaut ka formula: <b>honth pehle wale vowel ke, aawaaz <i>e</i> family ki</b> — ö = honth O + <i>e</i>, ü = honth U + <i>ee</i>, ä = seedha <i>e</i>. Aur ß vs ss: <b>lamba vowel → ß, chhota vowel → ss</b>.',
       recap: [
         '<b>ä ö ü</b> change the meaning — the dots are not optional.',
-        '<b>ß</b> = sharp "ss"; it never begins a word.',
+        '<b>ß</b> = sharp <i>ss</i>; it never begins a word.',
         'Long vowel or vowel pair → <b>ß</b>. Short vowel → <b>ss</b>.'
       ]
     },
@@ -295,28 +295,28 @@ const CHAPTER = {
       body: [
         'Seven of the eight are completely regular — the spelling always makes the same sound. Only <b>v</b> has a second setting, and it is easy to spot.'
       ],
-      goldenRule: 'Two moves cover almost all of it: in <b>ei</b>/<b>ie</b> say the <b>second</b> vowel, and at the <b>start of a word</b> the s-family softens — s = "z", st = "sht", sp = "shp".',
+      goldenRule: 'Two moves cover almost all of it: in <b>ei</b>/<b>ie</b> say the <b>second</b> vowel, and at the <b>start of a word</b> the s-family softens — s = <i>z</i>, st = <i>sht</i>, sp = <i>shp</i>.',
       formula: [
-        'ei → "eye"   ·   ie → "ee"',
-        'z → "ts"   ·   sch → "sh"',
-        'v → "f"   ·   w → "v"',
-        's- → "z"   ·   st- → "sht"   ·   sp- → "shp"'
+        'ei → <i>eye</i>   ·   ie → <i>ee</i>',
+        'z → <i>ts</i>   ·   sch → <i>sh</i>',
+        'v → <i>f</i>   ·   w → <i>v</i>',
+        's- → <i>z</i>   ·   st- → <i>sht</i>   ·   sp- → <i>shp</i>'
       ],
       mistakes: [
-        { wrong: 'ei → "ee"', right: 'ei → "eye"', why: 'Say the second vowel: Eis = "ice", mein = "mine".',
-          wrongTokens: [ { w: 'ei', role: 'r-letter', en: 'the "ei" sound', hi: '"ei" ध्वनि', pron: 'eye', type: 'Sound', why: 'ei is a spelling pair, not a word: it sounds like the English word "eye".', ex: 'Eis beginnt mit ei.', exEn: 'Eis begins with ei.' }, { w: '→ "ee"', plain: true } ],
-          rightTokens: [ { w: 'ei', role: 'r-letter', en: 'the "ei" sound', hi: '"ei" ध्वनि', pron: 'eye', type: 'Sound', why: 'ei is a spelling pair, not a word: it sounds like the English word "eye".', ex: 'Eis beginnt mit ei.', exEn: 'Eis begins with ei.' }, { w: '→ "eye"', plain: true } ] },
-        { wrong: 'ie → "eye"', right: 'ie → "ee"', why: 'Again the second vowel: Liebe = "LEE-buh", vier = "feer".',
-          wrongTokens: [ { w: 'ie', role: 'r-letter', en: 'the "ie" sound', hi: '"ie" ध्वनि', pron: 'ee', type: 'Sound', why: 'ie is a spelling pair, not a word: read the second vowel, so it sounds like "ee".', ex: 'Liebe schreibt man mit ie.', exEn: 'Liebe is written with ie.' }, { w: '→ "eye"', plain: true } ],
-          rightTokens: [ { w: 'ie', role: 'r-letter', en: 'the "ie" sound', hi: '"ie" ध्वनि', pron: 'ee', type: 'Sound', why: 'ie is a spelling pair, not a word: read the second vowel, so it sounds like "ee".', ex: 'Liebe schreibt man mit ie.', exEn: 'Liebe is written with ie.' }, { w: '→ "ee"', plain: true } ] },
-        { wrong: 'z → "z"', right: 'z → "ts"', why: 'z is always "ts": Zeit = "TSAIT", zehn = "TSAYN".' },
-        { wrong: 'sch → "sk"', right: 'sch → "sh"', why: 'sch is the English "sh": Schule = "SHOO-luh".',
-          wrongTokens: [ { w: 'sch', role: 'r-letter', en: 'the "sch" sound', hi: '"sch" ध्वनि', pron: 'sh', type: 'Sound', why: 'sch is a spelling group, not a word: it is the English "sh".', ex: 'Schule beginnt mit sch.', exEn: 'Schule begins with sch.' }, { w: '→ "sk"', plain: true } ],
-          rightTokens: [ { w: 'sch', role: 'r-letter', en: 'the "sch" sound', hi: '"sch" ध्वनि', pron: 'sh', type: 'Sound', why: 'sch is a spelling group, not a word: it is the English "sh".', ex: 'Schule beginnt mit sch.', exEn: 'Schule begins with sch.' }, { w: '→ "sh"', plain: true } ] },
-        { wrong: 'v → "v"', right: 'v → "f"', why: 'In old German words v is always "f": Vater = "FAH-ter", vier = "feer", von, viel. ⚠️ One exception: in words German borrowed from other languages, v keeps its "v" sound — Video ("VEE-day-oh"), Vase, Klavier, November. If the word looks international, say "v".' },
-        { wrong: 'w → "w"', right: 'w → "v"', why: 'w is the English "v": Wasser = "VA-ser", wie = "vee". German has no English "w" sound at all.' },
-        { wrong: 's → "s"', right: 's → "z" (at the start of a word)', why: 'sagen = "ZAH-gen", sieben = "ZEE-ben", Sonne = "ZO-nuh". Between two vowels too: Käse = "KAY-zuh". But a double ss stays sharp: Wasser = "VA-ser".' },
-        { wrong: 'St- → "st"', right: 'St- → "sht"', why: 'At the start of a word st = "sht" and sp = "shp": Straße = "SHTRAH-suh", Stift = "shtift", Sport = "shport". That is why buchstabieren sounds like "BOOKH-shta-BEE-ren".' }
+        { wrong: 'ei → <i>ee</i>', right: 'ei → <i>eye</i>', why: 'Say the second vowel: Eis = <i>ice</i>, mein = <i>mine</i>.',
+          wrongTokens: [ { w: 'ei', role: 'r-letter', en: 'the ei sound', hi: 'ei ध्वनि', pron: 'eye', type: 'Sound', why: 'ei is a spelling pair, not a word: it sounds like the English word eye.', ex: 'Eis beginnt mit ei.', exEn: 'Eis begins with ei.' }, { w: '→ ee', plain: true } ],
+          rightTokens: [ { w: 'ei', role: 'r-letter', en: 'the ei sound', hi: 'ei ध्वनि', pron: 'eye', type: 'Sound', why: 'ei is a spelling pair, not a word: it sounds like the English word eye.', ex: 'Eis beginnt mit ei.', exEn: 'Eis begins with ei.' }, { w: '→ eye', plain: true } ] },
+        { wrong: 'ie → <i>eye</i>', right: 'ie → <i>ee</i>', why: 'Again the second vowel: Liebe = <i>LEE-buh</i>, vier = <i>feer</i>.',
+          wrongTokens: [ { w: 'ie', role: 'r-letter', en: 'the ie sound', hi: 'ie ध्वनि', pron: 'ee', type: 'Sound', why: 'ie is a spelling pair, not a word: read the second vowel, so it sounds like ee.', ex: 'Liebe schreibt man mit ie.', exEn: 'Liebe is written with ie.' }, { w: '→ eye', plain: true } ],
+          rightTokens: [ { w: 'ie', role: 'r-letter', en: 'the ie sound', hi: 'ie ध्वनि', pron: 'ee', type: 'Sound', why: 'ie is a spelling pair, not a word: read the second vowel, so it sounds like ee.', ex: 'Liebe schreibt man mit ie.', exEn: 'Liebe is written with ie.' }, { w: '→ ee', plain: true } ] },
+        { wrong: 'z → <i>z</i>', right: 'z → <i>ts</i>', why: 'z is always <i>ts</i>: Zeit = <i>TSAIT</i>, zehn = <i>TSAYN</i>.' },
+        { wrong: 'sch → <i>sk</i>', right: 'sch → <i>sh</i>', why: 'sch is the English <i>sh</i>: Schule = <i>SHOO-luh</i>.',
+          wrongTokens: [ { w: 'sch', role: 'r-letter', en: 'the sch sound', hi: 'sch ध्वनि', pron: 'sh', type: 'Sound', why: 'sch is a spelling group, not a word: it is the English sh.', ex: 'Schule beginnt mit sch.', exEn: 'Schule begins with sch.' }, { w: '→ sk', plain: true } ],
+          rightTokens: [ { w: 'sch', role: 'r-letter', en: 'the sch sound', hi: 'sch ध्वनि', pron: 'sh', type: 'Sound', why: 'sch is a spelling group, not a word: it is the English sh.', ex: 'Schule beginnt mit sch.', exEn: 'Schule begins with sch.' }, { w: '→ sh', plain: true } ] },
+        { wrong: 'v → <i>v</i>', right: 'v → <i>f</i>', why: 'In old German words v is always <i>f</i>: Vater = <i>FAH-ter</i>, vier = <i>feer</i>, von, viel. ⚠️ One exception: in words German borrowed from other languages, v keeps its <i>v</i> sound — Video (<i>VEE-day-oh</i>), Vase, Klavier, November. If the word looks international, say <i>v</i>.' },
+        { wrong: 'w → <i>w</i>', right: 'w → <i>v</i>', why: 'w is the English <i>v</i>: Wasser = <i>VA-ser</i>, wie = <i>vee</i>. German has no English <i>w</i> sound at all.' },
+        { wrong: 's → <i>s</i>', right: 's → <i>z</i> (at the start of a word)', why: 'sagen = <i>ZAH-gen</i>, sieben = <i>ZEE-ben</i>, Sonne = <i>ZO-nuh</i>. Between two vowels too: Käse = <i>KAY-zuh</i>. But a double ss stays sharp: Wasser = <i>VA-ser</i>.' },
+        { wrong: 'St- → <i>st</i>', right: 'St- → <i>sht</i>', why: 'At the start of a word st = <i>sht</i> and sp = <i>shp</i>: Straße = <i>SHTRAH-suh</i>, Stift = <i>shtift</i>, Sport = <i>shport</i>. That is why buchstabieren sounds like <i>BOOKH-shta-BEE-ren</i>.' }
       ],
       compare: {
         intro: 'The <b>v</b> / <b>w</b> swap is the one that changes words, so keep the pair side by side:',
@@ -326,13 +326,13 @@ const CHAPTER = {
           ['<b>w</b>', 'v', '<span class="de">Wasser</span>', 'VA-ser']
         ]
       },
-      hinglish: 'Ye rules yaad rakhne hi padenge, par logic simple hai: German mein ek spelling aksar ek hi tarah boli jaati hai — English ki tarah har word ka guess nahi karna padta. <b>ei</b> = "eye" (Eis = ice), <b>ie</b> = "ee" (Liebe = LEE-buh), <b>z</b> = "ts" (Zeit = TSAIT), <b>sch</b> = English "sh" (Schule = SHOO-luh), <b>v</b> = "f" (Vater = FAH-ter), <b>w</b> = "v" (Wasser = VA-ser), aur shuru ka <b>s</b> = "z" (sagen = ZAH-gen), <b>st-</b> = "sht" (Straße = SHTRAH-suh). Sirf <b>v</b> ka ek exception hai: international words mein v = "v" hi rehta hai (Video, Vase).',
+      hinglish: 'Ye rules yaad rakhne hi padenge, par logic simple hai: German mein ek spelling aksar ek hi tarah boli jaati hai — English ki tarah har word ka guess nahi karna padta. <b>ei</b> = <i>eye</i> (Eis = ice), <b>ie</b> = <i>ee</i> (Liebe = LEE-buh), <b>z</b> = <i>ts</i> (Zeit = TSAIT), <b>sch</b> = English <i>sh</i> (Schule = SHOO-luh), <b>v</b> = <i>f</i> (Vater = FAH-ter), <b>w</b> = <i>v</i> (Wasser = VA-ser), aur shuru ka <b>s</b> = <i>z</i> (sagen = ZAH-gen), <b>st-</b> = <i>sht</i> (Straße = SHTRAH-suh). Sirf <b>v</b> ka ek exception hai: international words mein v = <i>v</i> hi rehta hai (Video, Vase).',
       memoryTrick: '<b>ei</b>/<b>ie</b> — doosra vowel bolo. <b>v</b> aur <b>w</b> ek step aage khisak jaate hain: v se f, w se v. Aur shuru mein <b>s</b> soft ho jaata hai: s se z, st se sht.',
       recap: [
-        'ei = "eye", ie = "ee" — always the <b>second</b> vowel.',
-        'z = "ts", sch = "sh" — these never change.',
-        'v = "f", w = "v" — except in international words, where v stays "v".',
-        'Word start: s- = "z", st- = "sht", sp- = "shp".'
+        'ei = <i>eye</i>, ie = <i>ee</i> — always the <b>second</b> vowel.',
+        'z = <i>ts</i>, sch = <i>sh</i> — these never change.',
+        'v = <i>f</i>, w = <i>v</i> — except in international words, where v stays <i>v</i>.',
+        'Word start: s- = <i>z</i>, st- = <i>sht</i>, sp- = <i>shp</i>.'
       ],
       connect: { from: 'the next chapter', text: 'Chapter 2 (<i>Vokale &amp; Laute</i>) takes these single letters further: long vs short vowels, and the sounds <b>ch</b> and <b>-ig</b> that need their own rule.' }
     }

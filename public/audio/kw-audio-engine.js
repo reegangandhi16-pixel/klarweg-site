@@ -1198,6 +1198,8 @@ function wordFormUrl(text) {
   // release its "playing" state; internal callers (playUrl) use stopCurrent
   // directly and stay silent, since starting the next clip is not a stop.
   global.KW_stopAudio = function () { stopCurrent(); emit('stop', {}); };
+  // The <audio> element now playing (or null): lets animation follow currentTime.
+  global.KW_currentAudio = function () { return current; };
   global.KW_prepare = prepare;
   global.KW_audioPreload = preload;
   global.KW_audioState = audioStateSync;

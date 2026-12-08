@@ -5,6 +5,8 @@
    Runs BEFORE chapter-story.js so GSAP sees a populated DOM.
 ============================================================ */
 (function () {
+  // This file's own URL (story-stage.js is loaded from the same folder).
+  const APP_SRC = (document.currentScript && document.currentScript.src) || '';
   // POPUP-ONLY HOST (the homepage). A page that is not a chapter but shows
   // word popups sets window.KW_WORD_POP_HOST = { lexiconSrc } before loading
   // this file. It then gets the SAME popup (renderWordPop) through the SAME
@@ -1648,7 +1650,12 @@
       const c = cards[i];
       if (!c || followOff) return;
       const r = c.card.getBoundingClientRect();
-      const top = Math.max(stickyOffset(), controls.getBoundingClientRect().bottom + 12);
+      // With a Story stage (story-stage.js) the controls sit under the picture:
+      // beside the lines on desktop (not above them), pinned above them on
+      // narrow screens while playing.
+      const side = controls.closest('.kws-side');
+      const ctlBottom = side ? (side.classList.contains('is-pinned') ? side.getBoundingClientRect().bottom : 0) : controls.getBoundingClientRect().bottom;
+      const top = Math.max(stickyOffset(), ctlBottom + 12);
       const bottom = window.innerHeight - 16;
       // Above the view: align under the controls. Below it: bring it to about
       // a third of the free height, so the previous line stays in view as
@@ -7667,6 +7674,17 @@
     renderChapter();
   }
 
+  /* Story stage (story-stage.js): an animated scene that acts out the Story
+     while it plays. It mounts itself only if chapter/stage/<chapter id>.json
+     exists, and only watches the Story cards — audio is untouched. */
+  function loadStoryStage() {
+    if (!C.story || document.getElementById('kw-story-stage-js')) return;
+    const s = document.createElement('script');
+    s.id = 'kw-story-stage-js'; s.defer = true;
+    s.src = new URL('story-stage.js?v=1', APP_SRC || location.href).toString();
+    document.head.append(s);
+  }
+
   function renderChapter() {
     // Klarweg AI output is rendered through the SAME deterministic word
     // renderer as the lesson (lexicon look-up, role colours) — the model
@@ -7676,6 +7694,7 @@
     renderHeader();
     renderNav();
     mountSections();
+    loadStoryStage();
     setupScrollspy();
     setupTopbar();
     setupHeaderActions();

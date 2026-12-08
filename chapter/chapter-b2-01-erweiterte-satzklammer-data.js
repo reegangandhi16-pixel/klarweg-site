@@ -815,13 +815,13 @@ const CHAPTER = {
 
   // ---------- Quiz (5 questions) ----------
   quiz: [
-    { q: 'Complete: "Das Auto wird morgen ___."', options: ['reparieren', 'repariert', 'reparierte'], answer: 1,
+    { q: 'Complete: <i>Das Auto wird morgen ___.</i>', options: ['reparieren', 'repariert', 'reparierte'], answer: 1,
       explain: 'Passiv needs Partizip II (repariert) as the right bracket.' },
-    { q: 'Complete: "Wir haben das Problem nicht lösen ___."', options: ['können', 'gekonnt', 'kann'], answer: 0,
+    { q: 'Complete: <i>Wir haben das Problem nicht lösen ___.</i>', options: ['können', 'gekonnt', 'kann'], answer: 0,
       explain: 'When two verbs stack, the modal infinitive (können) comes last.' },
     { q: 'Which sentence has correct word order?', options: ['..., weil ich gearbeitet habe.', '..., weil ich habe gearbeitet.', '..., weil habe ich gearbeitet.'], answer: 0,
       explain: 'In a Nebensatz, only the finite verb (habe) moves to the very end.' },
-    { q: 'Complete: "Anna versucht jeden Tag Deutsch ___."', options: ['lernen', 'zu lernen', 'gelernt'], answer: 1,
+    { q: 'Complete: <i>Anna versucht jeden Tag Deutsch ___.</i>', options: ['lernen', 'zu lernen', 'gelernt'], answer: 1,
       explain: 'Infinitiv mit zu closes the sentence as the right bracket.' },
     { q: 'Which sentence contains an error?', options: ['Anna muss morgen arbeiten.', 'Anna muss arbeitet.', 'Der Zug kommt pünktlich an.'], answer: 1,
       explain: 'A modal verb needs the infinitive (arbeiten), not a conjugated form (arbeitet).' }

@@ -703,15 +703,15 @@ const CHAPTER = {
 
   // ---------- Quiz (5 questions) ----------
   quiz: [
-    { q: 'How do you say "Anna\u2019s book" in German?', options: ['Anna\u2019s Buch', 'Annas Buch', 'die Annas Buch', 'Buch Annas'], answer: 1,
+    { q: 'How do you say <i>Anna’s book</i> in German?', options: ['Anna\u2019s Buch', 'Annas Buch', 'die Annas Buch', 'Buch Annas'], answer: 1,
       explain: 'Name + s, together, no apostrophe, no article: Annas Buch.' },
     { q: 'The name ends in s, \u00df, x or z. What do you add?', options: ['an extra -s', 'nothing at all', 'an apostrophe only', '-es'], answer: 2,
       explain: 'Apostrophe only: Max\u2019 Handy, Hans\u2019 Auto, Felix\u2019 Fahrrad.' },
-    { q: 'Complete: "___ Fahrrad ist neu." (the bike belongs to Felix)', options: ['Felixs', 'Felix\u2019', 'Felix\u2019s', 'Felixes'], answer: 1,
+    { q: 'Complete: <i>___ Fahrrad ist neu.</i> (the bike belongs to Felix)', options: ['Felixs', 'Felix\u2019', 'Felix\u2019s', 'Felixes'], answer: 1,
       explain: 'Felix ends in x \u2192 apostrophe only: Felix\u2019 Fahrrad.' },
-    { q: '"Das Auto von Anna" and "Annas Auto" \u2014 which is correct?', options: ['only "das Auto von Anna"', 'only "Annas Auto"', 'both are correct', 'neither'], answer: 2,
+    { q: '<i>Das Auto von Anna</i> and <i>Annas Auto</i> — which is correct?', options: ['only <i>das Auto von Anna</i>', 'only <i>Annas Auto</i>', 'both are correct', 'neither'], answer: 2,
       explain: 'Both are correct. Name + s is shorter and preferred in writing; von is very common in speech.' },
-    { q: 'Complete: "Ich melde uns im Verein ___." (anmelden)', options: ['an', 'auf', 'ab', 'aus'], answer: 0,
+    { q: 'Complete: <i>Ich melde uns im Verein ___.</i> (anmelden)', options: ['an', 'auf', 'ab', 'aus'], answer: 0,
       explain: 'anmelden is separable \u2014 the prefix an goes to the end: Ich melde uns an.' }
   ],
 

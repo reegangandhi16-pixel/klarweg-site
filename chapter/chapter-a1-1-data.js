@@ -616,16 +616,16 @@ const CHAPTER = {
   },
 
   quiz: [
-    { q: 'How do you say the letter "W" in German?', options: ['"double-u"', '"vay"', '"way"', '"vee"'], answer: 1,
-      explain: 'W is named "vay" — and it sounds like an English "v".' },
-    { q: 'The letters "ei" sound like…', options: ['"ee"', '"ay"', '"eye"', '"oy"'], answer: 2,
-      explain: 'ei = "eye": Eis = "ice".' },
-    { q: 'Which sign is the "sharp s"?', options: ['ä', 'ö', 'ü', 'ß'], answer: 3,
-      explain: 'ß (Eszett) is the sharp s; it sounds like "ss".' },
-    { q: 'How is "z" pronounced in German?', options: ['"z"', '"ts"', '"s"', '"sh"'], answer: 1,
-      explain: 'z is always "ts": Zeit = "TSAIT".' },
-    { q: 'Which word correctly demonstrates "V → f"?', options: ['Wasser', 'Vater', 'Zeit', 'Buch'], answer: 1,
-      explain: 'Vater is pronounced "FAH-ter" — v sounds like "f".' }
+    { q: 'How do you say the letter <i>W</i> in German?', options: ['<i>double-u</i>', '<i>vay</i>', '<i>way</i>', '<i>vee</i>'], answer: 1,
+      explain: 'W is named <i>vay</i> — and it sounds like an English <i>v</i>.' },
+    { q: 'The letters <i>ei</i> sound like…', options: ['<i>ee</i>', '<i>ay</i>', '<i>eye</i>', '<i>oy</i>'], answer: 2,
+      explain: 'ei = <i>eye</i>: Eis = <i>ice</i>.' },
+    { q: 'Which sign is the <i>sharp s</i>?', options: ['ä', 'ö', 'ü', 'ß'], answer: 3,
+      explain: 'ß (Eszett) is the sharp s; it sounds like <i>ss</i>.' },
+    { q: 'How is <i>z</i> pronounced in German?', options: ['<i>z</i>', '<i>ts</i>', '<i>s</i>', '<i>sh</i>'], answer: 1,
+      explain: 'z is always <i>ts</i>: Zeit = <i>TSAIT</i>.' },
+    { q: 'Which word correctly demonstrates <i>V → f</i>?', options: ['Wasser', 'Vater', 'Zeit', 'Buch'], answer: 1,
+      explain: 'Vater is pronounced <i>FAH-ter</i> — v sounds like <i>f</i>.' }
   ],
 
   takeaways: [

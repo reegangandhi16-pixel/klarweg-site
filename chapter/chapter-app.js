@@ -6360,7 +6360,7 @@
   // Reuses AUTHORED_GERMAN(), the same language gate as prose, so the rule is
   // "explicitly authored German is interactive; dictionary coincidence is not".
   function optionIsGerman(opt) {
-    const words = String(opt || '').match(/[A-Za-z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df][A-Za-z\u00e4\u00f6\u00fc\u00df-]*/g);
+    const words = String(opt || '').replace(/<[^>]*>/g, ' ').match(/[A-Za-z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df][A-Za-z\u00e4\u00f6\u00fc\u00df-]*/g);
     if (!words || !words.length) return false;
     return words.every(w => AUTHORED_GERMAN().has(storyNorm(w)));
   }
@@ -6689,8 +6689,8 @@
           if (answered) return; answered = true;
           chosen[idx] = oi;
           $$('.mcq-option', opts).forEach(x => x.disabled = true);
-          if (oi === q.answer) { b.classList.add('is-correct'); score++; fb.className = 'exercise-feedback ok'; fb.textContent = '✓ ' + q.explain; }
-          else { b.classList.add('is-wrong'); opts.querySelector('[data-oi="' + q.answer + '"]').classList.add('is-correct'); fb.className = 'exercise-feedback no'; fb.textContent = '✗ ' + q.explain; }
+          if (oi === q.answer) { b.classList.add('is-correct'); score++; fb.className = 'exercise-feedback ok'; fb.innerHTML = '✓ ' + q.explain; }
+          else { b.classList.add('is-wrong'); opts.querySelector('[data-oi="' + q.answer + '"]').classList.add('is-correct'); fb.className = 'exercise-feedback no'; fb.innerHTML = '✗ ' + q.explain; }
           setTimeout(() => { nextBtn.style.display = 'inline-flex'; }, 300);
         });
         opts.appendChild(b);

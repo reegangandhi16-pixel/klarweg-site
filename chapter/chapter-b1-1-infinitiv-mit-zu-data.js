@@ -944,11 +944,11 @@ const CHAPTER = {
 
   // ---------- Quiz (5 questions) ----------
   quiz: [
-    { q: 'Complete: "Es ist wichtig, genug ___."', options: ['schlafen', 'zu schlafen', 'geschlafen'], answer: 1,
+    { q: 'Complete: <i>Es ist wichtig, genug ___.</i>', options: ['schlafen', 'zu schlafen', 'geschlafen'], answer: 1,
       explain: 'Adjective construction: Es ist wichtig, … zu + Infinitiv.' },
-    { q: 'Complete: "Ich habe Lust, ins Kino ___."', options: ['gehen', 'zu gehen', 'gegangen'], answer: 1,
+    { q: 'Complete: <i>Ich habe Lust, ins Kino ___.</i>', options: ['gehen', 'zu gehen', 'gegangen'], answer: 1,
       explain: 'Noun construction: Ich habe Lust, … zu + Infinitiv.' },
-    { q: 'What is the correct zu-Infinitiv of the separable verb "mitbringen"?', options: ['zu mitbringen', 'mitzubringen', 'mit zu bringen'], answer: 1,
+    { q: 'What is the correct zu-Infinitiv of the separable verb <i>mitbringen</i>?', options: ['zu mitbringen', 'mitzubringen', 'mit zu bringen'], answer: 1,
       explain: 'Separable verbs insert zu between the prefix and the stem, as one word: mitzubringen.' },
     { q: 'Which sentence is correct?', options: ['Ich versuche komme.', 'Ich versuche, zu kommen.', 'Ich versuche kommen zu.'], answer: 1,
       explain: 'versuchen + zu + Infinitiv, with zu directly before the infinitive at the end.' },

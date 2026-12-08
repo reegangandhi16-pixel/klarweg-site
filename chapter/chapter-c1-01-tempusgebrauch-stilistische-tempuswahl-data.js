@@ -916,7 +916,7 @@ readingBArchive: {
       explain: 'Plusquamperfekt lets writers step further back in time to give background before the main narrative.' },
     { q: 'What can Futur II express besides a completed future event?', options: ['An assumption about the past', 'A simple present fact', 'A command'], answer: 0,
       explain: 'Futur II (werden + Partizip II + haben/sein) is used for speculation about something that already happened.' },
-    { q: 'B2 asks "which tense is correct?" What does C1 ask?', options: ['"Which tense sounds best?"', '"Which tense is easiest?"', '"Which tense is shortest?"'], answer: 0,
+    { q: 'B2 asks <i>which tense is correct?</i> What does C1 ask?', options: ['<i>Which tense sounds best?</i>', '<i>Which tense is easiest?</i>', '<i>Which tense is shortest?</i>'], answer: 0,
       explain: 'Mastering stylistic tense choice is the defining step from B2 to C1 writing.' }
   ],
 

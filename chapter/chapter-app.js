@@ -437,8 +437,8 @@
      window.KW_SENTENCE_PLAY = false (set before this script) turns it off and the
      renderers fall back to their original markup and handlers. Vocabulary
      example sentences get the control on every chapter, A1–C2 (VOCAB_EXAMPLE_AUDIO
-     below: every example is recorded); grammar example lines stay an A1·01
-     pilot (EXAMPLE_AUDIO_PILOT): those lines mostly have no recording. */
+     below: every example is recorded); grammar example lines get no button
+     on any chapter: those lines mostly have no recording. */
   const SentencePlay = (function () {
     const enabled = window.KW_SENTENCE_PLAY !== false;
     const GLYPH = '<span class="kw-sb-glyph" aria-hidden="true">' +
@@ -578,10 +578,8 @@
     function audioOf(btn) { return active && active.btn === btn ? active.audio : null; }
     return { enabled: enabled, button: button, toggle: toggle, row: row, drop: drop, shell: shell, state: setState, audioOf: audioOf };
   })();
-  // Example-sentence buttons (vocabulary card, grammar example lines): A1·01 only.
-  // Almost none of these sentences has a recording (35 of 9,200 vocabulary
-  // examples, 1 of 115 grammar lines), so elsewhere they keep their original form.
-  const EXAMPLE_AUDIO_PILOT = SentencePlay.enabled && C.id === 'a1-1-alphabet';
+  // Grammar example lines have no visible play button on any chapter (the A1·01
+  // pilot was removed 2026-12-08 at the owner's request; almost none has a recording).
   // Vocabulary example sentences: recorded for every chapter A1–C2
   // (reading/<LEVEL>_<NNN>_V<entry>.mp3, de-DE-Neural2-F at the level rate).
   const VOCAB_EXAMPLE_AUDIO = SentencePlay.enabled;
@@ -2419,15 +2417,7 @@
       if (g.example) { inner.appendChild(el('div', { class: 'dash-section-divider', style: 'margin:18px 0' }));
         g.example.forEach(ex => {
           const line = el('div', { class: 'example-line', html: ex.html }); line.style.cursor = 'pointer'; line.title = 'Listen';
-          if (EXAMPLE_AUDIO_PILOT) {
-            // A1·01 pilot: a visible Play/Pause button before the line; a click on the
-            // line itself drives the same button, so both stay in step.
-            const text = line.textContent.split('→')[0];
-            const btn = SentencePlay.button(text);
-            const body = el('span', {}); body.append(...line.childNodes);
-            line.append(body); SentencePlay.row(line, btn, body);
-            line.addEventListener('click', () => SentencePlay.toggle(btn, text));
-          } else line.addEventListener('click', () => Audio.speak(line.textContent.split('→')[0]));
+          line.addEventListener('click', () => Audio.speak(line.textContent.split('→')[0]));
           inner.appendChild(line);
         }); }
       if (g.mistakes) inner.appendChild(el('div', { class: 'gr-label gr-mistakes-label' }, g.mistakes.length > 1 ? 'Common mistakes' : 'Common mistake'));

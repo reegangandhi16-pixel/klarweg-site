@@ -8,8 +8,11 @@
      signed out / check failed .... "Login"
      still checking ("unknown") ... left as it is
 
-   The href is never touched — it always opens the Account page,
-   which shows login or account overview from the same session.
+   Signed in, the link opens the learner dashboard (dashboard/) and
+   reads "Dashboard"; the dashboard links on to the Account page.
+   Signed out it is the original Account link (login), unchanged.
+   The dashboard href is derived from the link's own Account href, so
+   it stays relative-correct on every page depth.
 
    The links start with a `data-auth-pending` attribute: page CSS
    keeps them in place but not shown until the first answer, so a
@@ -35,7 +38,7 @@
   'use strict';
   if (global.KWNavAuth) return;
 
-  var SIGNED_IN = 'My Account';
+  var SIGNED_IN = 'Dashboard';
   var SIGNED_OUT = 'Login';
   var RECHECK_MIN_MS = 5000;   // one re-check per burst of focus/visibility events
   var REVEAL_AFTER_MS = 3000;  // no answer yet: show the static label anyway
@@ -43,11 +46,24 @@
 
   function links() { return document.querySelectorAll('.js-nav-login'); }
 
-  function setLabel(label) {
+  // "account/index.html?next=…" → "dashboard/" at the same depth.
+  function dashboardHref(accountHref) {
+    var m = /^(.*?)account\/index\.html(?:[?#].*)?$/.exec(accountHref || '');
+    return m ? m[1] + 'dashboard/' : null;
+  }
+
+  function setLabel(label, signedIn) {
     var list = links();
     for (var i = 0; i < list.length; i++) {
-      if (list[i].textContent !== label) list[i].textContent = label;
-      list[i].removeAttribute('data-auth-pending');
+      var a = list[i];
+      if (!a.hasAttribute('data-account-href')) a.setAttribute('data-account-href', a.getAttribute('href') || '');
+      var acct = a.getAttribute('data-account-href');
+      var dash = signedIn ? dashboardHref(acct) : null;
+      var href = dash || acct;
+      if (a.getAttribute('href') !== href) a.setAttribute('href', href);
+      var text = dash || !signedIn ? label : 'My Account';
+      if (a.textContent !== text) a.textContent = text;
+      a.removeAttribute('data-auth-pending');
     }
   }
 
@@ -88,7 +104,7 @@
   function render(s) {
     if (!s || s.status === 'unknown') return;          // no answer yet: stay pending
     var signedIn = s.status === 'authenticated' && !!s.authenticated;
-    setLabel(signedIn ? SIGNED_IN : SIGNED_OUT);
+    setLabel(signedIn ? SIGNED_IN : SIGNED_OUT, signedIn);
     renderCtas(signedIn);
   }
 

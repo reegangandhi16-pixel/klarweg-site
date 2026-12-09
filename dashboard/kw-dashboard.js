@@ -1,0 +1,506 @@
+/* ============================================================
+   KLARWEG · DASHBOARD  (dashboard/kw-dashboard.js)
+   ------------------------------------------------------------
+   The learner's home screen. Read-only over learning progress:
+   it never writes a chapter record.
+
+   Sources
+     - Chapters, phases, links: KW_DASHBOARD_LEVELS, generated from
+       the level roadmaps (scripts/build-dashboard-data.mjs).
+     - Progress: the chapter's own localStorage record "kw-ch-<id>",
+       read through KWRoadmapProgress (same rules as the roadmaps);
+       signed in, KWProgressSync.syncAll() first brings this browser
+       in line with the account.
+     - Access: KWAuth.hasLevel() (server answer). Chapter 1 of every
+       level is free. Until auth resolves everything else is locked.
+
+   Stored by this page only (this device, nothing sent anywhere)
+     kw-dash-profile  { level, purpose, timeframe, focus, done, setAt }
+     kw-dash-today    { day, ticked: { chapter|words|skill: true } }
+   ============================================================ */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var DATA = global.KW_DASHBOARD_LEVELS || {};
+  var RP = global.KWRoadmapProgress;
+  var ORDER = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
+  var PROFILE_KEY = 'kw-dash-profile';
+  var TODAY_KEY = 'kw-dash-today';
+  var ROOT = '../';
+
+  var SKILL_PAGES = {
+    lesen:     { a1: 'german-a1-reading-comprehension.html', a2: 'german-a2-reading-comprehension.html', b1: 'german-b1-reading-comprehension.html', b2: 'german-b2-reading-comprehension.html', c1: 'german-reading-match-headings.html', c2: 'german-reading-match-headings.html' },
+    hoeren:    { a1: 'german-a1-listening-practice.html', a2: 'german-a2-listening-practice.html', b1: 'german-b1-listening-key-details.html', b2: 'german-b2-listening-practice.html', c1: 'german-listening-without-subtitles.html', c2: 'german-listening-without-subtitles.html' },
+    schreiben: { a1: 'german-email-to-friend.html', a2: 'german-a2-writing-practice-online.html', b1: 'german-b1-writing-prompts.html', b2: 'german-b2-writing-prompts.html', c1: 'german-letter-writing.html', c2: 'german-letter-writing.html' },
+    sprechen:  { a1: 'german-self-introduction.html', a2: 'german-a2-speaking-questions.html', b1: 'goethe-b1-speaking-partner-topics.html', b2: 'german-b2-speaking-practice-online.html', c1: 'german-conversation-practice-online.html', c2: 'german-conversation-practice-online.html' }
+  };
+  var SKILL_LABEL = { lesen: ['Lesen', 'Reading'], hoeren: ['Hören', 'Listening'], schreiben: ['Schreiben', 'Writing'], sprechen: ['Sprechen', 'Speaking'] };
+  var PURPOSE_LABEL = { exam: 'Goethe / telc exam', ausbildung: 'Ausbildung or a job', study: 'University in Germany', self: 'For myself' };
+  var TIMEFRAME = { '1m': { weeks: 4, label: 'Within a month' }, '3m': { weeks: 12, label: 'In 1 to 3 months' }, '6m': { weeks: 24, label: 'In 3 to 6 months' }, none: { weeks: 0, label: 'No date yet' } };
+
+  var ICON = {
+    arrow: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>',
+    check: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6"/></svg>',
+    lock: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>',
+    clock: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h13"/></svg>',
+    bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+    lesen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>',
+    hoeren: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>',
+    schreiben: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+    sprechen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg>'
+  };
+
+  /* ---------- small helpers ---------- */
+  function $(sel, root) { return (root || doc).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function readJSON(key) { try { var v = JSON.parse(global.localStorage.getItem(key) || 'null'); return v && typeof v === 'object' ? v : null; } catch (e) { return null; } }
+  function writeJSON(key, v) { try { global.localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  function minutes(d) { var m = /(\d+)\s*min/.exec(d || ''); return m ? +m[1] : 0; }
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function auth() { return global.KWAuth ? global.KWAuth.getState() : { status: 'anonymous', authenticated: false }; }
+  function authResolved() { var s = auth().status; return s === 'authenticated' || s === 'anonymous'; }
+
+  /* ---------- progress ---------- */
+  function record(href) {
+    var id = RP && RP.chapterId(href);
+    if (!id) return null;
+    try { var r = JSON.parse(global.localStorage.getItem('kw-ch-' + id) || 'null'); return r && typeof r === 'object' ? r : null; } catch (e) { return null; }
+  }
+  function chapterState(level, c) {
+    var free = c.n === 1;
+    var locked = !free && !(global.KWAuth && global.KWAuth.hasLevel(DATA[level].code));
+    var p = c.href && RP ? RP.read(c.href) : { status: 'not-started', pct: 0 };
+    var rec = c.href ? record(c.href) : null;
+    var words = 0, xp = 0;
+    if (rec) {
+      if (rec.learned && typeof rec.learned === 'object') words = Object.keys(rec.learned).filter(function (k) { return rec.learned[k] === true || (rec.learned[k] && typeof rec.learned[k] === 'object'); }).length;
+      if (typeof rec.xpEarned === 'number' && isFinite(rec.xpEarned) && rec.xpEarned >= 0 && typeof rec.xpMax === 'number' && rec.xpEarned <= rec.xpMax) xp = rec.xpEarned;
+    }
+    return { c: c, free: free, locked: locked, status: p.status, pct: p.pct, words: words, xp: xp };
+  }
+  function levelSummary(level) {
+    var L = DATA[level];
+    var rows = L.chapters.map(function (c) { return chapterState(level, c); });
+    var done = rows.filter(function (r) { return r.status === 'completed'; }).length;
+    var prog = rows.filter(function (r) { return r.status === 'in-progress'; }).length;
+    var next = rows.filter(function (r) { return r.status === 'in-progress'; })[0] ||
+               rows.filter(function (r) { return r.status !== 'completed'; })[0] || null;
+    return {
+      level: level, L: L, rows: rows, done: done, prog: prog, next: next,
+      total: rows.length,
+      words: rows.reduce(function (a, r) { return a + r.words; }, 0),
+      xp: rows.reduce(function (a, r) { return a + r.xp; }, 0),
+      owned: !!(global.KWAuth && global.KWAuth.hasLevel(L.code)),
+      touched: done + prog > 0
+    };
+  }
+  function phaseOf(L, n) {
+    for (var i = 0; i < L.phases.length; i++) { var r = L.phases[i].range; if (n >= r[0] && n <= r[1]) return i; }
+    return 0;
+  }
+
+  /* ---------- profile ---------- */
+  function profile() { return readJSON(PROFILE_KEY) || {}; }
+  function saveProfile(p) { writeJSON(PROFILE_KEY, p); }
+  function currentLevel() {
+    var p = profile();
+    if (p.level && DATA[p.level]) return p.level;
+    var touched = ORDER.filter(function (l) { return DATA[l] && levelSummary(l).touched; });
+    if (touched.length) return touched[touched.length - 1];
+    var owned = ORDER.filter(function (l) { return DATA[l] && global.KWAuth && global.KWAuth.hasLevel(DATA[l].code); });
+    return owned.length ? owned[0] : 'a1';
+  }
+
+  /* ---------- header ---------- */
+  function renderHeader() {
+    var now = new Date(), h = now.getHours();
+    var hello = h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend';
+    var st = auth();
+    var first = st.user && st.user.name ? String(st.user.name).trim().split(/\s+/)[0] : '';
+    $('.js-greet').innerHTML = esc(hello) + (first ? ', <em>' + esc(first) + '</em>.' : '.');
+    try { $('.js-date').textContent = now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) {}
+    $$('.js-avatar').forEach(function (a) { a.textContent = first ? first.charAt(0).toUpperCase() : '?'; });
+    var name = $('.js-who-name'), sub = $('.js-who-sub');
+    if (st.authenticated) {
+      name.textContent = st.user.name || 'Your account';
+      var owned = global.KWAuth.ownedLevels();
+      sub.textContent = st.hasFullAccess ? 'Lifetime access' : owned.length ? owned.join(' · ') + ' unlocked' : 'Free chapters';
+    } else if (authResolved()) {
+      name.textContent = 'Guest';
+      sub.textContent = 'Sign in to sync progress';
+    }
+  }
+
+  /* ---------- hero: next chapter ---------- */
+  function renderHero(S) {
+    var L = S.L, r = S.next;
+    var eyebrow = $('.js-hero-eyebrow'), title = $('.js-hero-title'), text = $('.js-hero-text'), meta = $('.js-hero-meta');
+    var btn = $('.js-hero-btn'), alt = $('.js-hero-alt'), bar = $('.js-hero-bar');
+    alt.textContent = ''; alt.removeAttribute('href'); alt.hidden = true;
+    if (!r) {
+      eyebrow.textContent = L.code + ' · complete';
+      title.innerHTML = 'Every ' + esc(L.code) + ' chapter is <em>done</em>.';
+      text.textContent = 'All ' + S.total + ' chapters complete. The next level starts where this one ends.';
+      meta.innerHTML = '';
+      bar.querySelector('i').style.width = '100%';
+      var nxt = ORDER[ORDER.indexOf(S.level) + 1];
+      if (nxt && DATA[nxt]) { btn.innerHTML = 'Open ' + DATA[nxt].code + ' ' + ICON.arrow; btn.href = '#'; btn.onclick = function (e) { e.preventDefault(); setLevel(nxt); }; }
+      else { btn.innerHTML = 'Review ' + esc(L.code) + ' ' + ICON.arrow; btn.href = ROOT + S.level + '.html'; btn.onclick = null; }
+      return;
+    }
+    btn.onclick = null;
+    var c = r.c, ph = L.phases[phaseOf(L, c.n)];
+    eyebrow.textContent = (r.status === 'in-progress' ? 'Continue · ' : 'Next · ') + L.code + ' · ' + pad(c.n);
+    title.innerHTML = '<em>' + esc(c.title) + '</em>';
+    meta.innerHTML = '<span>' + ICON.clock + esc(c.duration || '') + '</span>' +
+      (ph ? '<span>' + esc(ph.title) + '</span>' : '') +
+      '<span>' + S.done + ' / ' + S.total + ' chapters done</span>';
+    var pct = r.status === 'in-progress' ? (r.pct == null ? 5 : r.pct) : 0;
+    bar.querySelector('i').style.width = pct + '%';
+    bar.setAttribute('aria-valuenow', String(pct));
+    if (r.locked) {
+      text.textContent = authResolved()
+        ? 'This chapter is part of the full ' + L.code + ' course. Chapter 1 stays free.'
+        : 'Checking your access…';
+      btn.innerHTML = 'Unlock ' + esc(L.code) + ' ' + ICON.arrow;
+      btn.href = ROOT + S.level + '.html#pricing';
+      var free = S.rows[0];
+      if (free && free.c.href) { alt.hidden = false; alt.href = ROOT + free.c.href; alt.innerHTML = (free.status === 'completed' ? 'Revisit' : 'Open') + ' free Chapter 1 ' + ICON.arrow; }
+    } else {
+      text.textContent = r.status === 'in-progress'
+        ? (r.pct != null ? r.pct + '% of this chapter done. Pick up where you stopped.' : 'You started this chapter. Pick up where you stopped.')
+        : 'Story, grammar, words and a short quiz, in one chapter.';
+      btn.innerHTML = (r.status === 'in-progress' ? 'Continue chapter ' : 'Begin chapter ') + ICON.arrow;
+      btn.href = ROOT + c.href;
+    }
+  }
+
+  /* ---------- route map ---------- */
+  var openPhase = null;
+  function renderRoute(S) {
+    var L = S.L, route = $('.js-route');
+    $('.js-route-eyebrow').textContent = L.code + ' · ' + L.name;
+    $('.js-route-title').textContent = 'Your route through ' + L.code;
+    var here = S.next ? phaseOf(L, S.next.c.n) : L.phases.length - 1;
+    if (openPhase == null || openPhase >= L.phases.length) openPhase = here;
+    var html = '<span class="fill" aria-hidden="true"></span>';
+    L.phases.forEach(function (p, i) {
+      var rows = S.rows.filter(function (r) { return r.c.n >= p.range[0] && r.c.n <= p.range[1]; });
+      var d = rows.filter(function (r) { return r.status === 'completed'; }).length;
+      var cls = d === rows.length ? 'done' : i === here ? 'here' : '';
+      html += '<div class="stop ' + cls + (i === openPhase ? ' open-sel' : '') + '" role="listitem">' +
+        '<button type="button" data-phase="' + i + '" aria-expanded="' + (i === openPhase) + '" aria-label="Stage ' + (i + 1) + ': ' + esc(p.title) + ', ' + d + ' of ' + rows.length + ' chapters done">' +
+        '<span class="dot">' + (cls === 'done' ? ICON.check : pad(i + 1)) + '</span>' +
+        (i === here && cls !== 'done' ? '<span class="here-tag">You are here</span>' : '') +
+        '<b>' + esc(p.title) + '</b><small>' + d + ' / ' + rows.length + '</small></button></div>';
+    });
+    route.innerHTML = html;
+    $$('button[data-phase]', route).forEach(function (b) {
+      b.addEventListener('click', function () { openPhase = +b.getAttribute('data-phase'); renderRoute(S); });
+    });
+    renderPhaseList(S, openPhase);
+    global.requestAnimationFrame(function () { placeFill(route, here); });
+    var hereEl = route.querySelectorAll('.stop')[here];
+    if (hereEl && route.scrollWidth > route.clientWidth) route.scrollLeft = Math.max(0, hereEl.offsetLeft - route.clientWidth / 2 + hereEl.offsetWidth / 2);
+  }
+  function placeFill(route, here) {
+    var dots = route.querySelectorAll('.dot'), fill = route.querySelector('.fill');
+    if (!dots.length || !fill) return;
+    var r0 = route.getBoundingClientRect();
+    var a = dots[0].getBoundingClientRect(), b = dots[Math.min(here, dots.length - 1)].getBoundingClientRect();
+    var left = a.left - r0.left + route.scrollLeft + a.width / 2;
+    fill.style.left = left + 'px';
+    fill.style.width = Math.max(0, (b.left - a.left)) + 'px';
+  }
+  function chipHTML(S, r) {
+    var c = r.c, cls = '', s = '', href;
+    if (r.locked) { cls = 'locked'; s = ICON.lock; href = ROOT + S.level + '.html#pricing'; }
+    else {
+      href = ROOT + c.href;
+      if (r.status === 'completed') { cls = 'done'; s = ICON.check; }
+      else if (r.status === 'in-progress') { cls = 'prog'; s = r.pct != null ? r.pct + '%' : 'started'; }
+      else s = esc(c.duration || '');
+    }
+    var state = r.locked ? 'locked' : r.status === 'completed' ? 'completed' : r.status === 'in-progress' ? 'in progress' : 'not started';
+    return '<a class="chip ' + cls + '" href="' + href + '" aria-label="Chapter ' + c.n + ': ' + esc(c.title) + ', ' + state + '">' +
+      '<span class="n">' + pad(c.n) + '</span><span class="t">' + esc(c.title) + '</span><span class="s">' + s + '</span></a>';
+  }
+  function renderPhaseList(S, i) {
+    var p = S.L.phases[i], box = $('.js-phase-list');
+    if (!p) { box.innerHTML = ''; return; }
+    var rows = S.rows.filter(function (r) { return r.c.n >= p.range[0] && r.c.n <= p.range[1]; });
+    box.innerHTML = '<h3><span>Stage ' + (i + 1) + ' · ' + esc(p.title) + '</span><span class="small muted">Chapters ' + p.range[0] + '–' + p.range[1] + '</span></h3>' +
+      '<div class="chips">' + rows.map(function (r) { return chipHTML(S, r); }).join('') + '</div>';
+  }
+
+  /* ---------- progress ring ---------- */
+  function renderProgress(S) {
+    var pct = S.total ? Math.round(S.done / S.total * 100) : 0;
+    $('.js-prog-title').textContent = S.L.code + ' progress';
+    var C = 2 * Math.PI * 52;
+    var ring = $('.js-ring');
+    ring.setAttribute('stroke-dasharray', C.toFixed(2));
+    ring.setAttribute('stroke-dashoffset', (C * (1 - pct / 100)).toFixed(2));
+    $('.js-ring-pct').textContent = pct + '%';
+    ring.closest('.ring').setAttribute('aria-label', S.done + ' of ' + S.total + ' ' + S.L.code + ' chapters complete');
+    $('.js-st-done').textContent = S.done + ' / ' + S.total;
+    $('.js-st-prog').textContent = String(S.prog);
+    $('.js-st-words').textContent = String(S.words);
+    $('.js-st-xp').textContent = String(S.xp);
+  }
+
+  /* ---------- today ---------- */
+  function todayState() {
+    var t = readJSON(TODAY_KEY);
+    if (!t || t.day !== dayKey()) t = { day: dayKey(), ticked: {} };
+    if (!t.ticked || typeof t.ticked !== 'object') t.ticked = {};
+    return t;
+  }
+  function renderToday(S) {
+    var P = profile(), t = todayState();
+    var focus = SKILL_PAGES[P.focus] ? P.focus : 'hoeren';
+    var tasks = [];
+    var r = S.next;
+    if (r && !r.locked) tasks.push({ id: 'chapter', icon: ICON.book, title: (r.status === 'in-progress' ? 'Continue ' : 'Begin ') + S.L.code + ' · ' + pad(r.c.n), desc: r.c.title + (r.c.duration ? ' · ' + r.c.duration : ''), href: ROOT + r.c.href });
+    else if (r && r.locked) tasks.push({ id: 'chapter', icon: ICON.book, title: 'Revisit Chapter 1', desc: S.rows[0].c.title, href: ROOT + S.rows[0].c.href });
+    else tasks.push({ id: 'chapter', icon: ICON.book, title: 'Review a finished chapter', desc: 'Pick any ' + S.L.code + ' chapter from your route', href: ROOT + S.level + '.html' });
+    tasks.push({ id: 'words', icon: ICON.bookmark, title: 'Review your saved words', desc: auth().authenticated ? 'Words you saved from chapters' : 'Sign in to keep words across devices', href: ROOT + 'account/saved-words.html' });
+    tasks.push({ id: 'skill', icon: ICON[focus], title: SKILL_LABEL[focus][0] + ' practice', desc: SKILL_LABEL[focus][1] + ' · ' + S.L.code + ' level', href: ROOT + SKILL_PAGES[focus][S.level] });
+
+    var n = tasks.filter(function (k) { return t.ticked[k.id]; }).length;
+    $('.js-today-count').textContent = n + ' / ' + tasks.length;
+    var box = $('.js-today');
+    box.innerHTML = tasks.map(function (k) {
+      var on = !!t.ticked[k.id];
+      return '<div class="task' + (on ? ' ticked' : '') + '">' +
+        '<button class="tick" type="button" data-tick="' + k.id + '" aria-pressed="' + on + '" aria-label="Mark ' + esc(k.title) + ' as done">' + ICON.check + '</button>' +
+        '<span class="ic">' + k.icon + '</span>' +
+        '<a class="body" href="' + esc(k.href) + '" data-go="' + k.id + '"><div class="tt">' + esc(k.title) + '</div><div class="td">' + esc(k.desc) + '</div></a>' +
+        '<span class="go">' + ICON.arrow + '</span></div>';
+    }).join('');
+    $$('[data-tick]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var s = todayState(), id = b.getAttribute('data-tick');
+        if (s.ticked[id]) delete s.ticked[id]; else s.ticked[id] = true;
+        writeJSON(TODAY_KEY, s); renderToday(S);
+      });
+    });
+    // Opening the practice / words task counts as doing it today; the chapter
+    // task is ticked by the learner (finishing a chapter takes longer than a click).
+    $$('[data-go]', box).forEach(function (a) {
+      a.addEventListener('click', function () {
+        var id = a.getAttribute('data-go');
+        if (id === 'chapter') return;
+        var s = todayState(); s.ticked[id] = true; writeJSON(TODAY_KEY, s);
+      });
+    });
+  }
+
+  /* ---------- goal ---------- */
+  function renderGoal(S) {
+    var P = profile(), box = $('.js-goal');
+    var tf = TIMEFRAME[P.timeframe];
+    var remaining = S.rows.filter(function (r) { return r.status !== 'completed'; });
+    var mins = remaining.reduce(function (a, r) { return a + minutes(r.c.duration); }, 0);
+    if (!P.done || !tf) {
+      box.innerHTML = '<div class="goal-big">Set your <em>goal</em></div><p class="muted small">Four quick questions. Your dashboard then works out a weekly pace for ' + esc(S.L.code) + '.</p>' +
+        '<div class="hero-row" style="margin-top:16px"><button class="btn ghost js-goal-set" type="button">Set my goal ' + ICON.arrow + '</button></div>';
+      $('.js-goal-set').addEventListener('click', function () { openOnboarding(); });
+      return;
+    }
+    var html;
+    if (tf.weeks && remaining.length) {
+      var target = new Date(P.setAt || Date.now()); target.setDate(target.getDate() + tf.weeks * 7);
+      var weeksLeft = Math.max(1, Math.ceil((target - Date.now()) / (7 * 864e5)));
+      var perWeek = Math.ceil(remaining.length / weeksLeft);
+      var perDay = Math.max(5, Math.round(mins / (weeksLeft * 7) / 5) * 5);
+      var dateStr = target.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      html = '<div class="goal-big">' + esc(S.L.code) + ' by <em>' + esc(dateStr) + '</em></div>' +
+        '<p class="muted small">' + remaining.length + ' chapters to go. About <b>' + perWeek + ' chapter' + (perWeek === 1 ? '' : 's') + ' a week</b>, roughly ' + perDay + ' minutes a day.</p>';
+    } else if (!remaining.length) {
+      html = '<div class="goal-big">' + esc(S.L.code) + ' <em>complete</em></div><p class="muted small">All chapters done. Time for a mock exam, or the next level.</p>';
+    } else {
+      html = '<div class="goal-big">' + esc(S.L.code) + ' at <em>your pace</em></div><p class="muted small">' + remaining.length + ' chapters to go, about ' + Math.round(mins / 60) + ' hours of study in total.</p>';
+    }
+    html += '<dl class="kv"><dt>For</dt><dd>' + esc(PURPOSE_LABEL[P.purpose] || '—') + '</dd><dt>When</dt><dd>' + esc(tf.label) + '</dd><dt>Focus</dt><dd>' + esc(SKILL_PAGES[P.focus] ? SKILL_LABEL[P.focus][0] : '—') + '</dd></dl>';
+    box.innerHTML = html;
+  }
+
+  /* ---------- levels ---------- */
+  function renderLevels(cur) {
+    $('.js-levels').innerHTML = ORDER.filter(function (l) { return DATA[l]; }).map(function (l) {
+      var S = levelSummary(l), pct = S.total ? Math.round(S.done / S.total * 100) : 0;
+      var tag = S.owned ? '<span class="tag own">Unlocked</span>' : '<span class="tag">Ch. 1 free</span>';
+      return '<button type="button" class="lv' + (l === cur ? ' cur' : '') + '" data-level="' + l + '" aria-pressed="' + (l === cur) + '">' +
+        '<span class="lv-top"><span class="lv-code">' + esc(S.L.code) + '</span>' + tag + '</span>' +
+        '<span class="lv-name">' + esc(S.L.name) + '</span>' +
+        '<span class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="lv-n">' + S.done + ' / ' + S.total + ' chapters</span></button>';
+    }).join('');
+    $$('.js-levels [data-level]').forEach(function (b) {
+      b.addEventListener('click', function () { setLevel(b.getAttribute('data-level')); global.scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+  }
+
+  /* ---------- quick skills ---------- */
+  function renderQuick(level) {
+    $('.js-quick').innerHTML = ['lesen', 'hoeren', 'schreiben', 'sprechen'].map(function (k) {
+      return '<a class="q" href="' + ROOT + SKILL_PAGES[k][level] + '">' + ICON[k] + '<b>' + SKILL_LABEL[k][0] + '</b><small>' + SKILL_LABEL[k][1] + ' · ' + DATA[level].code + '</small></a>';
+    }).join('');
+  }
+
+  /* ---------- render all ---------- */
+  function render() {
+    var level = currentLevel();
+    var S = levelSummary(level);
+    $('#lv-select').value = level;
+    $$('.js-path-link').forEach(function (a) { a.href = ROOT + level + '.html'; });
+    renderHeader();
+    renderHero(S);
+    renderRoute(S);
+    renderProgress(S);
+    renderToday(S);
+    renderGoal(S);
+    renderLevels(level);
+    renderQuick(level);
+  }
+  function setLevel(l) {
+    if (!DATA[l]) return;
+    var p = profile(); p.level = l; saveProfile(p);
+    openPhase = null;
+    render();
+  }
+
+  /* ---------- onboarding ---------- */
+  var STEPS = ['level', 'purpose', 'timeframe', 'focus', 'done'];
+  var ob = { i: 0, answers: {} };
+  function openOnboarding() {
+    var p = profile();
+    ob.i = 0;
+    ob.answers = { level: p.level, purpose: p.purpose, timeframe: p.timeframe, focus: p.focus };
+    $('#ob').classList.add('on');
+    doc.body.style.overflow = 'hidden';
+    showStep();
+  }
+  function closeOnboarding(save) {
+    if (save) {
+      var p = profile();
+      ['level', 'purpose', 'timeframe', 'focus'].forEach(function (k) { if (ob.answers[k]) p[k] = ob.answers[k]; });
+      p.done = true; p.setAt = Date.now();
+      saveProfile(p);
+    } else {
+      var q = profile(); q.dismissed = true; saveProfile(q);
+    }
+    $('#ob').classList.remove('on');
+    doc.body.style.overflow = '';
+    openPhase = null;
+    render();
+  }
+  function showStep() {
+    var key = STEPS[ob.i];
+    $$('.ob-step').forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-step') === key); });
+    $('.js-ob-bar').style.width = Math.round((ob.i + 1) / STEPS.length * 100) + '%';
+    $('.js-ob-back').hidden = ob.i === 0;
+    var next = $('.js-ob-next'), hint = $('.js-ob-hint');
+    if (key === 'done') {
+      var lv = DATA[ob.answers.level];
+      var tf = TIMEFRAME[ob.answers.timeframe] || TIMEFRAME.none;
+      $('.js-ob-done-lead').textContent = 'Your dashboard now opens on ' + lv.code + ' and suggests ' + SKILL_LABEL[ob.answers.focus][1].toLowerCase() + ' practice every day.';
+      $('.js-ob-summary').innerHTML = [
+        ['Level', lv.code + ' · ' + lv.name],
+        ['For', PURPOSE_LABEL[ob.answers.purpose]],
+        ['Ready', tf.label],
+        ['Focus', SKILL_LABEL[ob.answers.focus][0] + ' · ' + SKILL_LABEL[ob.answers.focus][1]]
+      ].map(function (kv) { return '<div class="sum"><span class="k">' + esc(kv[0]) + '</span><span class="v">' + esc(kv[1]) + '</span></div>'; }).join('');
+      next.disabled = false;
+      next.innerHTML = 'Open my dashboard ' + ICON.arrow;
+      hint.textContent = '';
+    } else {
+      $$('.opts[data-key="' + key + '"] .opt').forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-v') === ob.answers[key])); });
+      next.disabled = !ob.answers[key];
+      next.innerHTML = (ob.i === STEPS.length - 2 ? 'Build my plan ' : 'Continue ') + ICON.arrow;
+      hint.textContent = ob.answers[key] ? 'Step ' + (ob.i + 1) + ' of 4' : 'Choose one to continue';
+    }
+    var step = $('.ob-step.on'); if (step) { var h = step.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+    $('#ob').scrollTop = 0;
+  }
+  function wireOnboarding() {
+    $$('.opts').forEach(function (g) {
+      var key = g.getAttribute('data-key');
+      $$('.opt', g).forEach(function (o) {
+        o.addEventListener('click', function () { ob.answers[key] = o.getAttribute('data-v'); showStep(); });
+      });
+    });
+    $('.js-ob-next').addEventListener('click', function () {
+      if (STEPS[ob.i] === 'done') return closeOnboarding(true);
+      if (!ob.answers[STEPS[ob.i]]) return;
+      ob.i++; showStep();
+    });
+    $('.js-ob-back').addEventListener('click', function () { if (ob.i > 0) { ob.i--; showStep(); } });
+    $('.js-ob-close').addEventListener('click', function () { closeOnboarding(false); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#ob').classList.contains('on')) closeOnboarding(false); });
+    $('.js-edit-goal').addEventListener('click', openOnboarding);
+    $('#lv-select').addEventListener('change', function (e) { setLevel(e.target.value); });
+  }
+
+  /* ---------- install as app ---------- */
+  function wireInstall() {
+    var card = $('.js-install'), btn = $('.js-install-btn'), txt = $('.js-install-text');
+    var standalone = (global.matchMedia && global.matchMedia('(display-mode: standalone)').matches) || global.navigator.standalone === true;
+    if (standalone) return;
+    var deferred = null;
+    global.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault(); deferred = e; card.hidden = false;
+    });
+    btn.addEventListener('click', function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; card.hidden = true; }).catch(function () {});
+    });
+    global.addEventListener('appinstalled', function () { card.hidden = true; });
+    var ua = global.navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/.test(ua) && /Safari/.test(ua) && !/CriOS|FxiOS/.test(ua)) {
+      card.hidden = false; btn.hidden = true;
+      txt.textContent = 'In Safari, tap Share, then “Add to Home Screen”. Klarweg then opens full screen, like an app.';
+    }
+  }
+
+  /* ---------- reveal ---------- */
+  function wireReveals() {
+    var els = $$('.reveal');
+    if (!('IntersectionObserver' in global) || (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      els.forEach(function (e) { e.classList.add('in'); }); return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    wireOnboarding();
+    wireInstall();
+    render();
+    wireReveals();
+    var p = profile();
+    if (!p.done && !p.dismissed) openOnboarding();
+    global.addEventListener('resize', function () {
+      var route = $('.js-route'), here = $('.stop.here', route) || $('.stop:last-child', route);
+      if (here) placeFill(route, $$('.stop', route).indexOf(here));
+    });
+    if (global.KWAuth) {
+      global.KWAuth.refresh({ force: true }).then(function (st) {
+        render();
+        if (st && st.authenticated && global.KWProgressSync) global.KWProgressSync.syncAll();
+      }).catch(function () { render(); });
+    }
+    global.addEventListener('kw:progress-synced', render);
+    global.addEventListener('pageshow', function (e) { if (e.persisted) render(); });
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
+})(window);

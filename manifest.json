@@ -2,13 +2,34 @@
   "name": "Klarweg — German A1 to C2",
   "short_name": "Klarweg",
   "description": "The visual, Hindi-first way to clear every Goethe level — A1 to C2.",
-  "start_url": "index.html",
-  "scope": ".",
+  "start_url": "dashboard/?source=pwa",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#FAFAF7",
-  "theme_color": "#E55A3F",
+  "theme_color": "#FAFAF7",
   "icons": [
-    { "src": "site-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "site-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "site-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "site-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "index.html",
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "url": "dashboard/?source=pwa-shortcut"
+    },
+    {
+      "name": "Saved words",
+      "url": "account/saved-words.html?source=pwa-shortcut"
+    }
   ]
 }

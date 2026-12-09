@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your dashboard · Klarweg</title>
+<meta name="description" content="Your Klarweg dashboard: where you are on your path, what to study next, and your progress across A1 to C2.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAFAF7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Klarweg">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#FAFAF7;--surface:#FFFFFF;--elevated:#F4F3EE;--warm:#FFF8EC;
+  --ink-primary:#0E0E10;--ink-secondary:#5A5A60;--ink-tertiary:#6F6F73;--ink-quaternary:#C7C7C2;
+  --accent:#1F4E4A;--accent-bright:#2E6F69;--accent-tint:#E7F0EE;--accent-soft:rgba(31,78,74,.12);--accent-deep:#143331;
+  --hairline:rgba(14,14,16,.08);--hairline-strong:rgba(14,14,16,.14);
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-full:999px;
+  --shadow-soft:0 8px 24px -12px rgba(14,14,16,.10);
+  --shadow-card:0 1px 0 rgba(14,14,16,.02),0 12px 32px -16px rgba(14,14,16,.12);
+  --ease:cubic-bezier(0.16,1,0.3,1);--dur-fast:150ms;--dur-base:240ms;--dur-slow:400ms;--dur-xl:600ms;
+  --font-display:'Fraunces','Times New Roman',serif;--font-ui:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --side-w:248px;--tab-h:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-ui);background:var(--canvas);color:var(--ink-primary);line-height:1.5;font-size:15px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{flex:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- App shell ---------- */
+.shell{display:flex;min-height:100vh;min-height:100dvh}
+.side{position:sticky;top:0;height:100vh;height:100dvh;width:var(--side-w);flex:none;display:flex;flex-direction:column;
+  padding:24px 16px;border-right:1px solid var(--hairline);background:var(--canvas)}
+.brand{display:flex;align-items:center;gap:8px;padding:0 12px 24px;font-family:var(--font-display);font-weight:600;font-size:22px;letter-spacing:-.02em}
+.brand img{width:28px;height:28px;border-radius:8px}
+.side-group{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-tertiary);padding:16px 12px 8px}
+.side a.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:var(--r-md);color:var(--ink-secondary);font-weight:500;font-size:14px;
+  transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
+.side a.nav:hover{background:var(--elevated);color:var(--ink-primary)}
+.side a.nav[aria-current="page"]{background:var(--accent-tint);color:var(--accent-deep)}
+.side a.nav svg{width:20px;height:20px}
+.side-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--hairline)}
+.who{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:var(--r-md);min-height:48px}
+.who:hover{background:var(--elevated)}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--accent-tint);color:var(--accent-deep);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.who b{display:block;font-size:14px;font-weight:600;line-height:1.2}
+.who small{display:block;font-size:12px;color:var(--ink-tertiary)}
+
+.main{flex:1;min-width:0;padding:36px 48px 64px}
+.wrap{max-width:1120px;margin:0 auto}
+
+/* Mobile top bar + bottom tabs */
+.topbar{display:none}
+.tabs{display:none}
+@media (max-width:899px){
+  .side{display:none}
+  .main{padding:16px 16px calc(var(--tab-h) + 36px + env(safe-area-inset-bottom))}
+  .topbar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;margin:-16px -16px 16px;
+    padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:rgba(250,250,247,.86);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);
+    border-bottom:1px solid var(--hairline)}
+  .topbar .brand{padding:0;font-size:20px}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;
+    height:calc(var(--tab-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+    background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-top:1px solid var(--hairline)}
+  .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;color:var(--ink-tertiary);min-height:44px}
+  .tabs a svg{width:22px;height:22px}
+  .tabs a[aria-current="page"]{color:var(--accent)}
+}
+
+/* ---------- Header ---------- */
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-tertiary)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head h1{font-family:var(--font-display);font-weight:600;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.1;margin-top:8px}
+.head h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+.head-actions{display:flex;gap:8px;align-items:center}
+.pill-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r-full);border:1px solid var(--hairline-strong);background:var(--surface);
+  font-size:14px;font-weight:600;transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.pill-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-soft)}
+.pill-btn svg{width:16px;height:16px}
+select.pill-btn{appearance:none;-webkit-appearance:none;padding-right:36px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20' fill='none' stroke='%235A5A60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center}
+
+/* ---------- Cards ---------- */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:24px;min-width:0}
+@media (max-width:1099px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-xl);box-shadow:var(--shadow-card);padding:24px}
+.card h2{font-family:var(--font-display);font-weight:600;font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.link{white-space:nowrap;font-size:14px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:4px;min-height:44px}
+.link:hover{color:var(--accent-deep)}
+.link svg{width:14px;height:14px;transition:transform var(--dur-fast) var(--ease)}
+.link:hover svg{transform:translateX(2px)}
+.muted{color:var(--ink-secondary)}
+.small{font-size:13px}
+
+/* Continue (hero) */
+.hero{position:relative;overflow:hidden;padding:36px;background:linear-gradient(135deg,#FFFFFF 0%,#FFFFFF 55%,var(--accent-tint) 100%)}
+.hero .eyebrow{color:var(--accent)}
+.hero h2{font-size:clamp(24px,3vw,32px);margin:8px 0 8px;letter-spacing:-.03em}
+.hero h2 em{font-style:italic;font-weight:500}
+.hero p{max-width:520px}
+.hero-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-family:var(--font-mono);font-size:12px;color:var(--ink-tertiary)}
+.hero-meta span{display:inline-flex;align-items:center;gap:4px}
+.hero-meta svg{width:14px;height:14px}
+.bar{height:8px;border-radius:var(--r-full);background:var(--elevated);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:inherit;transition:width var(--dur-xl) var(--ease)}
+.hero .bar{margin-top:24px;max-width:520px}
+.hero-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--r-full);background:var(--accent);color:#fff;font-weight:600;font-size:15px;
+  transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease)}
+.btn:hover{background:var(--accent-deep);transform:translateY(-1px);box-shadow:0 12px 24px -12px rgba(31,78,74,.5)}
+.btn svg{width:16px;height:16px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent-soft)}
+.btn.ghost:hover{background:var(--accent-tint);box-shadow:none}
+.hero-art{position:absolute;right:-24px;bottom:-24px;width:280px;height:200px;opacity:.9;pointer-events:none}
+@media (max-width:699px){.hero{padding:24px}.hero-art{display:none}.hero-row .btn{flex:1}}
+
+/* Route map */
+.route{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(120px,1fr);gap:8px;overflow-x:auto;padding:8px 4px 16px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.route::before{content:"";position:absolute;left:44px;right:44px;top:36px;height:2px;background:repeating-linear-gradient(90deg,var(--ink-quaternary) 0 6px,transparent 6px 12px)}
+.route .fill{position:absolute;left:44px;top:36px;height:2px;background:var(--accent);width:0;transition:width var(--dur-xl) var(--ease)}
+.stop{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 4px;scroll-snap-align:center;border-radius:var(--r-lg)}
+.stop button{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:4px 4px 8px;border-radius:var(--r-lg)}
+.stop button:hover .dot{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+.dot{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--ink-quaternary);
+  font-family:var(--font-mono);font-weight:500;font-size:14px;color:var(--ink-tertiary);transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.dot svg{width:22px;height:22px}
+.stop.done .dot{background:var(--accent);border-color:var(--accent);color:#fff}
+.stop.here .dot{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 6px var(--accent-soft)}
+.stop.open-sel .dot{outline:2px solid var(--accent);outline-offset:4px}
+.stop b{font-size:13px;font-weight:600;line-height:1.3;max-width:150px}
+.stop small{font-family:var(--font-mono);font-size:11px;color:var(--ink-tertiary)}
+.here-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:var(--accent-tint);padding:2px 8px;border-radius:var(--r-full)}
+.phase-list{margin-top:8px;border-top:1px solid var(--hairline);padding-top:16px}
+.phase-list h3{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.chip{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:var(--r-md);border:1px solid var(--hairline);background:var(--canvas);
+  transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.chip:hover{transform:translateY(-1px);box-shadow:var(--shadow-soft);border-color:var(--hairline-strong)}
+.chip .n{font-family:var(--font-mono);font-size:12px;color:var(--ink-tertiary);width:24px;flex:none}
+.chip .t{flex:1;min-width:0;font-size:13px;font-weight:500;line-height:1.3}
+.chip .s{flex:none;font-family:var(--font-mono);font-size:11px;color:var(--ink-tertiary);display:flex;align-items:center}
+.chip .s svg{width:16px;height:16px}
+.chip.done .s{color:var(--accent)}
+.chip.prog .s{color:var(--accent)}
+.chip.locked{opacity:.62}
+
+/* Ring + stats */
+.ring-row{display:flex;align-items:center;gap:24px}
+.ring{position:relative;width:120px;height:120px;flex:none}
+.ring svg{width:120px;height:120px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:var(--elevated)}
+.ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset var(--dur-xl) var(--ease)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .c b{font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.ring .c small{display:block;font-size:11px;color:var(--ink-tertiary);margin-top:4px}
+.stats{display:grid;gap:12px;flex:1;min-width:0}
+.stat{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;border-bottom:1px solid var(--hairline);padding-bottom:8px}
+.stat:last-child{border-bottom:0;padding-bottom:0}
+.stat b{font-family:var(--font-mono);font-weight:500;font-size:14px;white-space:nowrap}
+.stat span{min-width:0}
+
+/* Today */
+.today{display:flex;flex-direction:column;gap:8px}
+.task{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px;border-radius:var(--r-lg);border:1px solid var(--hairline);background:var(--canvas)}
+.task .tick{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink-quaternary);display:grid;place-items:center;flex:none;color:transparent;transition:all var(--dur-fast) var(--ease)}
+.task .tick svg{width:14px;height:14px}
+.task.ticked .tick{background:var(--accent);border-color:var(--accent);color:#fff}
+.task.ticked .tt{color:var(--ink-tertiary);text-decoration:line-through;text-decoration-color:var(--ink-quaternary)}
+.task .ic{width:40px;height:40px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--hairline);display:grid;place-items:center;color:var(--ink-secondary);flex:none}
+.task .ic svg{width:20px;height:20px}
+.task a.body{flex:1;min-width:0;display:block}
+.task .tt{font-size:14px;font-weight:600;line-height:1.3}
+.task .td{font-size:12px;color:var(--ink-tertiary);margin-top:2px}
+.task .go{color:var(--ink-tertiary)}
+.task .go svg{width:16px;height:16px}
+
+/* Goal */
+.goal-big{font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:8px 0}
+.goal-big em{font-style:italic;font-weight:500;color:var(--accent)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px;margin-top:16px}
+.kv dt{color:var(--ink-tertiary)}
+.kv dd{font-weight:500}
+
+/* Levels */
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:699px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lv{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:8px;padding:16px;border-radius:var(--r-lg);border:1px solid var(--hairline);background:var(--canvas);
+  transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.lv:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+.lv.cur{border-color:var(--accent);background:var(--surface)}
+.lv-top{display:flex;justify-content:space-between;align-items:center}
+.lv-code{font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:-.02em}
+.tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:var(--r-full);background:var(--elevated);color:var(--ink-secondary)}
+.tag.own{background:var(--accent-tint);color:var(--accent-deep)}
+.lv-name{font-size:13px;color:var(--ink-secondary)}
+.lv .bar{height:6px}
+.lv-n{font-family:var(--font-mono);font-size:11px;color:var(--ink-tertiary)}
+
+/* Quick links */
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.q{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:var(--r-lg);border:1px solid var(--hairline);background:var(--canvas);min-height:96px;
+  transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.q:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+.q svg{width:22px;height:22px;color:var(--accent)}
+.q b{font-size:14px;font-weight:600}
+.q small{font-size:12px;color:var(--ink-tertiary);line-height:1.35}
+
+/* Install */
+.install{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--warm);border-color:rgba(14,14,16,.06)}
+.install img{width:48px;height:48px;border-radius:12px;flex:none}
+.install p{font-size:13px}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity var(--dur-xl) var(--ease),transform var(--dur-xl) var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Onboarding ---------- */
+.ob{position:fixed;inset:0;z-index:100;background:var(--canvas);display:none;flex-direction:column;overflow-y:auto}
+.ob.on{display:flex}
+.ob-top{display:flex;align-items:center;gap:16px;width:100%;max-width:720px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 24px 16px}
+.ob-top .bar{flex:1}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hairline-strong);background:var(--surface);flex:none}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn[hidden]{visibility:hidden;display:grid}
+.ob-body{flex:1;width:100%;max-width:720px;margin:0 auto;padding:24px 24px 120px}
+.ob-step{display:none}
+.ob-step.on{display:block;animation:obIn var(--dur-slow) var(--ease)}
+@keyframes obIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ob h2{font-family:var(--font-display);font-weight:600;font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.15;margin:8px 0}
+.ob h2 em{font-style:italic;font-weight:500;color:var(--accent)}
+.ob .lead{color:var(--ink-secondary);margin-bottom:24px;max-width:560px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:599px){.opts,.opts.three{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:16px;text-align:left;min-height:72px;padding:16px;border-radius:var(--r-lg);border:1.5px solid var(--hairline-strong);background:var(--surface);
+  transition:border-color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.opt:hover{transform:translateY(-1px);border-color:var(--accent-soft)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-tint)}
+.opt .oi{width:44px;height:44px;border-radius:var(--r-md);background:var(--elevated);display:grid;place-items:center;flex:none;color:var(--accent);font-family:var(--font-display);font-weight:600;font-size:18px}
+.opt[aria-pressed="true"] .oi{background:var(--surface)}
+.opt .oi svg{width:22px;height:22px}
+.opt b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.opt small{display:block;font-size:13px;color:var(--ink-secondary);margin-top:2px;line-height:1.35}
+.ob-foot{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,var(--canvas) 70%,rgba(250,250,247,0));padding:24px 24px calc(24px + env(safe-area-inset-bottom))}
+.ob-foot .in{max-width:672px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ob-foot .btn[disabled]{opacity:.4;pointer-events:none}
+.ob-note{margin-top:16px;font-size:13px;color:var(--ink-secondary)}
+.ob-note a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.summary{display:grid;gap:12px;margin-top:24px}
+.sum{display:flex;align-items:center;gap:16px;padding:16px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--hairline)}
+.sum .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-tertiary);width:96px;flex:none}
+.sum .v{font-weight:600}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Main">
+    <a class="brand" href="../"><img src="../site-icon-192.png" alt="" width="28" height="28">Klarweg</a>
+    <nav aria-label="Dashboard">
+      <a class="nav" href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+      <div class="side-group">Learn</div>
+      <a class="nav js-path-link" href="../a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/></svg>My path</a>
+      <a class="nav" href="../german-grammar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h13"/><path d="M9 7h6M9 11h4"/></svg>Grammar</a>
+      <a class="nav" href="../account/saved-words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved words</a>
+      <a class="nav" href="../practice/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Practice</a>
+      <div class="side-group">Exam</div>
+      <a class="nav" href="../exam/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>Goethe B1 mock exam</a>
+      <a class="nav" href="../german-placement-test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Placement test</a>
+    </nav>
+    <div class="side-foot">
+      <a class="who js-who" href="../account/?next=%2Fdashboard%2F">
+        <span class="avatar js-avatar" aria-hidden="true">?</span>
+        <span><b class="js-who-name">Guest</b><small class="js-who-sub">Sign in to sync progress</small></span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="main" id="main">
+    <header class="topbar">
+      <a class="brand" href="../"><img src="../site-icon-192.png" alt="" width="28" height="28">Klarweg</a>
+      <a class="avatar js-avatar js-who" href="../account/?next=%2Fdashboard%2F" aria-label="Account">?</a>
+    </header>
+
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow js-date">&nbsp;</div>
+          <h1 class="js-greet">Willkommen.</h1>
+        </div>
+        <div class="head-actions">
+          <label class="sr-only" for="lv-select">Level</label>
+          <select id="lv-select" class="pill-btn">
+            <option value="a1">Level A1</option><option value="a2">Level A2</option><option value="b1">Level B1</option>
+            <option value="b2">Level B2</option><option value="c1">Level C1</option><option value="c2">Level C2</option>
+          </select>
+          <button class="pill-btn js-edit-goal" type="button" aria-label="Edit your goal"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5l3 3L7 16H4v-3z"/></svg><span>Goal</span></button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="col">
+          <section class="card hero reveal" aria-labelledby="hero-title">
+            <svg class="hero-art" viewBox="0 0 280 200" aria-hidden="true">
+              <path d="M0 170 C60 150 90 120 140 128 S220 150 280 96" fill="none" stroke="#1F4E4A" stroke-opacity=".18" stroke-width="2" stroke-dasharray="6 8"/>
+              <path d="M0 200 L0 160 C40 150 70 140 110 150 S190 170 280 130 L280 200 Z" fill="#1F4E4A" fill-opacity=".06"/>
+              <path d="M150 200 L150 120 L190 70 L230 120 L230 200 Z" fill="#1F4E4A" fill-opacity=".05"/>
+              <circle cx="140" cy="128" r="6" fill="#1F4E4A" fill-opacity=".5"/>
+              <circle cx="280" cy="96" r="5" fill="none" stroke="#1F4E4A" stroke-opacity=".4" stroke-width="2"/>
+            </svg>
+            <div class="eyebrow js-hero-eyebrow">Next on your path</div>
+            <h2 id="hero-title" class="js-hero-title">Loading your path…</h2>
+            <p class="muted js-hero-text"></p>
+            <div class="hero-meta js-hero-meta"></div>
+            <div class="bar js-hero-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Chapter progress"><i></i></div>
+            <div class="hero-row">
+              <a class="btn js-hero-btn" href="#">Begin chapter <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></a>
+              <a class="link js-hero-alt" href="#"></a>
+            </div>
+          </section>
+
+          <section class="card reveal" aria-labelledby="route-title">
+            <div class="card-head">
+              <div>
+                <div class="eyebrow js-route-eyebrow">Your route</div>
+                <h2 id="route-title" class="js-route-title">Your path</h2>
+              </div>
+              <a class="link js-path-link" href="../a1">Full roadmap <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></a>
+            </div>
+            <div class="route js-route" role="list"></div>
+            <div class="phase-list js-phase-list"></div>
+          </section>
+
+          <section class="card reveal" aria-labelledby="levels-title">
+            <div class="card-head"><h2 id="levels-title">All levels</h2><span class="small muted">A1 to C2</span></div>
+            <div class="levels js-levels"></div>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card reveal" aria-labelledby="today-title">
+            <div class="card-head">
+              <h2 id="today-title">Today</h2>
+              <span class="small muted js-today-count">0 / 3</span>
+            </div>
+            <div class="today js-today"></div>
+          </section>
+
+          <section class="card reveal" aria-labelledby="prog-title">
+            <div class="card-head"><h2 id="prog-title" class="js-prog-title">Progress</h2></div>
+            <div class="ring-row">
+              <div class="ring" role="img" aria-label="">
+                <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg js-ring" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
+                <div class="c"><div><b class="js-ring-pct">0%</b><small>of level</small></div></div>
+              </div>
+              <div class="stats">
+                <div class="stat"><span class="muted">Chapters done</span><b class="js-st-done">0</b></div>
+                <div class="stat"><span class="muted">In progress</span><b class="js-st-prog">0</b></div>
+                <div class="stat"><span class="muted">Words learned</span><b class="js-st-words">0</b></div>
+                <div class="stat"><span class="muted">XP earned</span><b class="js-st-xp">0</b></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card reveal" aria-labelledby="goal-title">
+            <div class="eyebrow">Your goal</div>
+            <h2 id="goal-title" class="sr-only">Your goal</h2>
+            <div class="js-goal"></div>
+          </section>
+
+          <section class="card reveal" aria-labelledby="quick-title">
+            <div class="card-head"><h2 id="quick-title">Practise by skill</h2></div>
+            <div class="quick js-quick"></div>
+          </section>
+
+          <section class="card install reveal js-install" hidden>
+            <img src="../site-icon-192.png" alt="" width="48" height="48">
+            <div style="flex:1;min-width:0">
+              <b>Klarweg on your home screen</b>
+              <p class="muted js-install-text">Open Klarweg like an app, full screen, in one tap.</p>
+            </div>
+            <button class="btn ghost js-install-btn" type="button" style="width:100%">Install Klarweg</button>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="Main">
+  <a href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a class="js-path-link" href="../a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/></svg>Path</a>
+  <a href="../account/saved-words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Words</a>
+  <a href="../practice/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Practice</a>
+  <a href="../exam/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>Exam</a>
+</nav>
+
+<!-- Onboarding: four questions, then a summary. Stored on this device only. -->
+<div class="ob" id="ob" role="dialog" aria-modal="true" aria-labelledby="ob-h">
+  <div class="ob-top">
+    <button class="icon-btn js-ob-back" type="button" aria-label="Back" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l-6 6 6 6"/></svg></button>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Setup progress"><i class="js-ob-bar"></i></div>
+    <button class="icon-btn js-ob-close" type="button" aria-label="Skip setup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  </div>
+  <div class="ob-body">
+    <section class="ob-step" data-step="level">
+      <div class="eyebrow">Step 1 of 4</div>
+      <h2 id="ob-h">Where are you <em>right now</em>?</h2>
+      <p class="lead">Pick the level you are working on. Your dashboard starts from its next open chapter.</p>
+      <div class="opts three" data-key="level">
+        <button class="opt" type="button" data-v="a1"><span class="oi">A1</span><span><b>Beginner</b><small>Starting from the alphabet</small></span></button>
+        <button class="opt" type="button" data-v="a2"><span class="oi">A2</span><span><b>Elementary</b><small>Simple everyday sentences</small></span></button>
+        <button class="opt" type="button" data-v="b1"><span class="oi">B1</span><span><b>Intermediate</b><small>Work, study, opinions</small></span></button>
+        <button class="opt" type="button" data-v="b2"><span class="oi">B2</span><span><b>Upper intermediate</b><small>Argue, explain, report</small></span></button>
+        <button class="opt" type="button" data-v="c1"><span class="oi">C1</span><span><b>Advanced</b><small>Academic and professional</small></span></button>
+        <button class="opt" type="button" data-v="c2"><span class="oi">C2</span><span><b>Mastery</b><small>Near-native precision</small></span></button>
+      </div>
+      <p class="ob-note">Not sure? <a href="../german-placement-test">Take the free placement test</a> first.</p>
+    </section>
+
+    <section class="ob-step" data-step="purpose">
+      <div class="eyebrow">Step 2 of 4</div>
+      <h2>What is German <em>for</em>?</h2>
+      <p class="lead">This sets which practice your dashboard suggests.</p>
+      <div class="opts" data-key="purpose">
+        <button class="opt" type="button" data-v="exam"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></span><span><b>A Goethe or telc exam</b><small>Certificate for a visa or admission</small></span></button>
+        <button class="opt" type="button" data-v="ausbildung"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span><b>Ausbildung or a job</b><small>Nursing, trades, work in Germany</small></span></button>
+        <button class="opt" type="button" data-v="study"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h13"/></svg></span><span><b>University</b><small>Study in Germany</small></span></button>
+        <button class="opt" type="button" data-v="self"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 3l-9 9"/><path d="M15 3h6v6"/></svg></span><span><b>For myself</b><small>Travel, family, curiosity</small></span></button>
+      </div>
+    </section>
+
+    <section class="ob-step" data-step="timeframe">
+      <div class="eyebrow">Step 3 of 4</div>
+      <h2>When do you want to <em>be ready</em>?</h2>
+      <p class="lead">Your dashboard works out a weekly pace from the chapters you still have open.</p>
+      <div class="opts" data-key="timeframe">
+        <button class="opt" type="button" data-v="1m"><span class="oi">1</span><span><b>Within a month</b><small>Intensive pace</small></span></button>
+        <button class="opt" type="button" data-v="3m"><span class="oi">3</span><span><b>In 1 to 3 months</b><small>Steady pace</small></span></button>
+        <button class="opt" type="button" data-v="6m"><span class="oi">6</span><span><b>In 3 to 6 months</b><small>Relaxed pace</small></span></button>
+        <button class="opt" type="button" data-v="none"><span class="oi">–</span><span><b>No date yet</b><small>Add one later</small></span></button>
+      </div>
+    </section>
+
+    <section class="ob-step" data-step="focus">
+      <div class="eyebrow">Step 4 of 4</div>
+      <h2>Which skill needs <em>the most work</em>?</h2>
+      <p class="lead">Every chapter trains all four. This one gets an extra practice suggestion each day.</p>
+      <div class="opts" data-key="focus">
+        <button class="opt" type="button" data-v="lesen"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span><span><b>Lesen</b><small>Reading</small></span></button>
+        <button class="opt" type="button" data-v="hoeren"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><span><b>Hören</b><small>Listening</small></span></button>
+        <button class="opt" type="button" data-v="schreiben"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span><b>Schreiben</b><small>Writing</small></span></button>
+        <button class="opt" type="button" data-v="sprechen"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></span><span><b>Sprechen</b><small>Speaking</small></span></button>
+      </div>
+    </section>
+
+    <section class="ob-step" data-step="done">
+      <div class="eyebrow">Your plan</div>
+      <h2 class="js-ob-done-h">Your path is <em>set</em>.</h2>
+      <p class="lead js-ob-done-lead"></p>
+      <div class="summary js-ob-summary"></div>
+      <p class="ob-note">Saved on this device. Change it any time with <b>Goal</b> at the top of your dashboard.</p>
+    </section>
+  </div>
+  <div class="ob-foot"><div class="in">
+    <span class="small muted js-ob-hint">Choose one to continue</span>
+    <button class="btn js-ob-next" type="button" disabled>Continue <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+  </div></div>
+</div>
+
+<script src="../kw-config.js"></script>
+<script src="../kw-auth.js"></script>
+<script src="../kw-roadmap-progress.js?v=2"></script>
+<script src="../kw-progress-sync.js?v=1"></script>
+<script src="kw-dashboard-data.js?v=1"></script>
+<script src="kw-dashboard.js?v=1"></script>
+</body>
+</html>

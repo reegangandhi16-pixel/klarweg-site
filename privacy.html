@@ -46,6 +46,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#E55A3F">
 <link rel="stylesheet" href="public-design.css?v=2">
+<script id="kw-analytics">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zqd2s25jwm");</script>
 </head>
 <body class="kw-public-design kw-design-marketing">
 
@@ -96,7 +97,7 @@
   <div class="container legal-wrap">
     <div class="eyebrow-row"><span class="eyebrow">Legal</span></div>
     <h1 class="display-md">Klarweg Privacy Policy</h1>
-    <p class="legal-meta">Last updated: 21 October 2026 · Applies to klarweg.co (klarweg.in redirects here)</p>
+    <p class="legal-meta">Last updated: 9 December 2026 · Applies to klarweg.co (klarweg.in redirects here)</p>
 
     <div class="legal-toc">
       <h2>On this page</h2>
@@ -107,7 +108,7 @@
         <li><a href="#payments">Payments (Cashfree)</a> · <a href="#live-classes">4A. Live classes and consultations</a></li>
         <li><a href="#cookies">Cookies and local storage</a></li>
         <li><a href="#saved-words">Saved Words and account data</a></li>
-        <li><a href="#no-tracking">Advertising</a></li>
+        <li><a href="#no-tracking">Advertising</a> · <a href="#usage-analytics">Website usage analytics</a></li>
         <li><a href="#third-parties">Third-party services we use</a> · <a href="#klarweg-ai">Klarweg AI feedback</a></li>
         <li><a href="#retention">How long we keep data</a></li>
         <li><a href="#your-choices">Your choices — access, correction, deletion</a></li>
@@ -162,7 +163,7 @@
     </ul>
 
     <h2 id="cookies">5. Cookies and local storage</h2>
-    <p>When you log in, Klarweg sets a session cookie that keeps you signed in. It is marked <code>HttpOnly</code> (not readable by page scripts) and <code>Secure</code>, so it is only ever sent over HTTPS. It is also marked <code>SameSite=None</code>, which is required because the site and the API are served from different domains — without it, your signed-in requests to the API wouldn't be authenticated. It carries no personal information itself — it is a reference our server uses to look up your logged-in session. See section 7 for third-party advertising cookies.</p>
+    <p>When you log in, Klarweg sets a session cookie that keeps you signed in. It is marked <code>HttpOnly</code> (not readable by page scripts) and <code>Secure</code>, so it is only ever sent over HTTPS. It is also marked <code>SameSite=None</code>, which is required because the site and the API are served from different domains — without it, your signed-in requests to the API wouldn't be authenticated. It carries no personal information itself — it is a reference our server uses to look up your logged-in session. See section 7 for third-party advertising cookies and section 7A for website usage analytics.</p>
     <p>Separately, your browser's own local storage and IndexedDB are used for convenience and performance, entirely on your device:</p>
     <ul>
       <li>A small local profile object and your current chapter progress (both device-local, not synced to our servers).</li>
@@ -177,6 +178,15 @@
     <h2 id="no-tracking">7. Advertising</h2>
     <p>Selected free grammar guides and the A1 worksheet page use Google AdSense. Google and its advertising partners may use cookies or similar technologies to serve and measure ads and, depending on your choices, personalize ads based on visits to this and other websites. Where offered, you can manage those choices in the ad privacy message. You can also manage personalization in <a href="https://myadcenter.google.com/">Google My Ad Center</a>. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
 
+    <h2 id="usage-analytics">7A. Website usage analytics (Microsoft Clarity)</h2>
+    <p>To understand how people use Klarweg and improve it, our public pages use <strong>Microsoft Clarity</strong>. Clarity records how you interact with a page — clicks, taps, scrolling, mouse movement and how far down a page you read — and shows it to us as heatmaps, scroll-depth figures and anonymised session replays. It also collects technical information such as device type, browser, screen size, approximate country and the pages you visit. Clarity uses cookies to recognise repeat visits.</p>
+    <ul>
+      <li><strong>Not on private pages.</strong> Clarity is not loaded on sign-in, account, password, payment, exam, dashboard or admin pages.</li>
+      <li><strong>No identity.</strong> We do not send your name, email address, phone number or account identifier to Clarity. Text you type into form fields is masked before it leaves your browser.</li>
+      <li><strong>No advertising.</strong> We use Clarity data only to improve the website, not to show you ads or sell anything.</li>
+      <li><strong>Your choice.</strong> You can block or delete Clarity cookies in your browser settings, or use a content blocker. Microsoft processes this data under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>; see also <a href="https://learn.microsoft.com/clarity/setup-and-installation/privacy-disclosure">Clarity's privacy disclosure</a>.</li>
+    </ul>
+
     <h2 id="third-parties">8. Third-party services we use</h2>
     <p>Klarweg is built on the following third-party infrastructure, each of which processes some data as part of providing their service to us:</p>
     <ul>
@@ -186,6 +196,7 @@
       <li><strong>Cloudflare</strong> — our backend application and database run on Cloudflare Workers and D1, which process account, order, booking, enrolment and saved-words data on our behalf.</li>
       <li><strong>GitHub Pages</strong> — hosts the Klarweg website itself.</li>
       <li><strong>jsDelivr and GitHub Pages (as a CDN)</strong> — deliver course audio clips.</li>
+      <li><strong>Microsoft Clarity</strong> — website usage analytics on public pages: heatmaps, scroll depth and anonymised session replays (see <a href="#usage-analytics">section 7A</a>).</li>
       <li><strong>OpenAI</strong> — generates Klarweg AI feedback (see <a href="#klarweg-ai">Klarweg AI feedback</a> below).</li>
     </ul>
     <p>We have chosen these providers for their security and reliability. We have not independently verified, and do not make claims about, each provider's specific internal compliance certifications beyond what they publish themselves.</p>

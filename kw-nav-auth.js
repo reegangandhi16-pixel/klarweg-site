@@ -46,9 +46,10 @@
 
   function links() { return document.querySelectorAll('.js-nav-login'); }
 
-  // "account/index.html?next=…" → "dashboard/" at the same depth.
+  // "account/index.html?next=…" (source) or "account/" (published, clean
+  // URLs) → "dashboard/" at the same depth.
   function dashboardHref(accountHref) {
-    var m = /^(.*?)account\/index\.html(?:[?#].*)?$/.exec(accountHref || '');
+    var m = /^(.*?)account\/(?:index(?:\.html)?)?(?:[?#].*)?$/.exec(accountHref || '');
     return m ? m[1] + 'dashboard/' : null;
   }
 

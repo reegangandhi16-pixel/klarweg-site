@@ -481,9 +481,171 @@
   }
 
   /* ---------- init ---------- */
+  /* ---------- explore: the whole site, inside the dashboard ----------
+     KW_SITE_INDEX ([path, title, section] per public page) is generated
+     from sitemap.xml at publish time (scripts/build-site-index.mjs), so new
+     pages appear here without touching this file. Loaded on demand. */
+  var SECTIONS = [
+    ['courses',    'Courses & lessons',      'Levels A1–C2, free chapters, live classes', 'courses.html', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>'],
+    ['grammar',    'Grammar',                'Every topic in order, with Hindi',          'german-grammar.html', '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h13"/><path d="M9 7h6M9 11h4"/>'],
+    ['vocab',      'Words & verbs',          'Word guides, verb forms, flashcards',       'german-flashcards.html', '<path d="M6 3h12v18l-6-4-6 4z"/>'],
+    ['practice',   'Practice',               'Exercises and quizzes with answers',        'practice/index.html', '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'],
+    ['situations', 'Everyday situations',    'Conversations, messages, emails',           'german-conversation-practice-online.html', '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'],
+    ['skills',     'Reading, writing, listening', 'Skill practice by level',              null, '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/>'],
+    ['exams',      'Exams',                  'Goethe, telc, TestDaF: format and practice', 'german-exam-guidance.html', '<path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/>'],
+    ['books',      'Textbooks & answer keys','Netzwerk, Kontext: answers, transcripts',   'netzwerk-answer-keys.html', '<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>'],
+    ['downloads',  'PDFs & worksheets',      'Printable study material',                  'downloads/german-pdf-library.html', '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'],
+    ['guides',     'Guides & study plans',   'Jobs, Ausbildung, visas, how to study',     'resources.html', '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'],
+    ['hindi',      'हिंदी में',               'Klarweg guides written in Hindi',           'hi/index.html', '<path d="M4 5h16M4 12h10M4 19h7"/>']
+  ];
+  var SEC = {};
+  SECTIONS.forEach(function (x) { SEC[x[0]] = { id: x[0], label: x[1], desc: x[2], hub: x[3], icon: x[4] }; });
+  var PAGE_SIZE = 24;
+  var ex = { rows: null, loading: null, section: null, q: '', shown: PAGE_SIZE };
+
+  function fold(s) {
+    return String(s).toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  }
+  function loadIndex() {
+    if (ex.rows) return Promise.resolve(ex.rows);
+    if (ex.loading) return ex.loading;
+    ex.loading = new Promise(function (resolve) {
+      function done() {
+        var raw = global.KW_SITE_INDEX || [];
+        ex.rows = raw.filter(function (r) { return SEC[r[2]]; }).map(function (r) {
+          return { path: r[0], title: r[1], sec: r[2], hay: fold(r[1] + ' ' + r[0].replace(/[\/\-.]/g, ' ')) };
+        });
+        resolve(ex.rows);
+      }
+      if (global.KW_SITE_INDEX) return done();
+      var s = doc.createElement('script');
+      s.src = 'kw-site-index.js?v=1';
+      s.onload = done;
+      s.onerror = function () { ex.loading = null; resolve([]); };
+      doc.head.appendChild(s);
+    });
+    return ex.loading;
+  }
+  function renderSections() {
+    var counts = {};
+    (ex.rows || []).forEach(function (r) { counts[r.sec] = (counts[r.sec] || 0) + 1; });
+    $('.js-sections').innerHTML = SECTIONS.map(function (x) {
+      var c = SEC[x[0]], n = counts[c.id];
+      return '<button class="sec" type="button" data-sec="' + c.id + '" aria-pressed="' + (ex.section === c.id) + '" aria-controls="ex-results">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + c.icon + '</svg>' +
+        '<span><b' + (c.id === 'hindi' ? ' lang="hi"' : '') + '>' + esc(c.label) + '</b><small>' + esc(c.desc) + '</small>' +
+        '<span class="ct">' + (n ? n + ' pages' : '&nbsp;') + '</span></span></button>';
+    }).join('');
+    if (ex.rows) $('.js-ex-count').textContent = ex.rows.length.toLocaleString('en-IN') + ' pages · everything on Klarweg';
+  }
+  function highlight(title, terms) {
+    var out = esc(title);
+    if (!terms.length) return out;
+    // mark matches on the folded text, mapped back by position (fold keeps length for Latin text)
+    var f = fold(title);
+    if (f.length !== title.length) return out;
+    var marks = [];
+    terms.forEach(function (t) { var i = f.indexOf(t); if (i >= 0) marks.push([i, i + t.length]); });
+    if (!marks.length) return out;
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var html = '', pos = 0;
+    marks.forEach(function (m) {
+      if (m[0] < pos) return;
+      html += esc(title.slice(pos, m[0])) + '<mark>' + esc(title.slice(m[0], m[1])) + '</mark>';
+      pos = m[1];
+    });
+    return html + esc(title.slice(pos));
+  }
+  function renderResults() {
+    var box = $('#ex-results');
+    var q = fold(ex.q.trim());
+    $('#explore').classList.toggle('searching', !!q);
+    if (!q && !ex.section) { box.hidden = true; return; }
+    box.hidden = false;
+    if (!ex.rows) { $('.js-res-sum').textContent = 'Loading pages…'; $('.js-res-list').innerHTML = ''; $('.js-res-more').hidden = true; return; }
+    var terms = q ? q.split(/\s+/).filter(Boolean) : [];
+    var list = ex.rows.filter(function (r) {
+      if (ex.section && r.sec !== ex.section) return false;
+      for (var i = 0; i < terms.length; i++) if (r.hay.indexOf(terms[i]) < 0) return false;
+      return true;
+    });
+    if (terms.length) {
+      var ft = terms.join(' ');
+      list = list.map(function (r) {
+        var t = fold(r.title), score = 0;
+        if (t.indexOf(ft) === 0) score += 4; else if (t.indexOf(ft) > 0) score += 2;
+        terms.forEach(function (w) { if (new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(t)) score += 1; });
+        return { r: r, s: score - t.length / 1000 };
+      }).sort(function (a, b) { return b.s - a.s; }).map(function (x) { return x.r; });
+    }
+    var sec = ex.section && SEC[ex.section];
+    var where = sec ? ' in ' + sec.label : '';
+    $('.js-res-sum').textContent = list.length
+      ? list.length + (list.length === 1 ? ' page' : ' pages') + where + (q ? ' for “' + ex.q.trim() + '”' : '')
+      : '';
+    var hub = $('.js-res-hub');
+    if (sec && sec.hub && !q) { hub.hidden = false; hub.href = ROOT + sec.hub; hub.innerHTML = 'Open the ' + esc(sec.label) + ' page <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg>'; }
+    else hub.hidden = true;
+    $('.js-res-list').innerHTML = list.length ? list.slice(0, ex.shown).map(function (r) {
+      return '<li><a href="' + ROOT + esc(r.path) + '"><span class="t"' + (/[ऀ-ॿ]/.test(r.title) ? ' lang="hi"' : '') + '>' + highlight(r.title, terms) + '</span>' +
+        (sec ? '' : '<span class="k">' + esc(SEC[r.sec].label) + '</span>') + '</a></li>';
+    }).join('') : '<li class="res-empty">Nothing matches' + where + '. Try one word, such as “Dativ”, “B1” or “email”' + (ex.section ? ', or clear the section filter' : '') + '.</li>';
+    var more = $('.js-res-more');
+    more.hidden = list.length <= ex.shown;
+    if (!more.hidden) more.textContent = 'Show more (' + (list.length - ex.shown) + ' left)';
+  }
+  function wireExplore() {
+    var input = $('#ex-q');
+    var section = $('#explore');
+    function ensure() { loadIndex().then(function () { renderSections(); renderResults(); }); }
+    renderSections();
+    if ('IntersectionObserver' in global) {
+      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); ensure(); } }, { rootMargin: '400px' });
+      io.observe(section);
+    } else ensure();
+    var t = null;
+    input.addEventListener('focus', ensure);
+    input.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { ex.q = input.value; ex.shown = PAGE_SIZE; ensure(); }, 80);
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { input.value = ''; ex.q = ''; renderResults(); }
+      if (e.key === 'Enter') { var first = $('.js-res-list a'); if (first) global.location.href = first.href; }
+    });
+    $('.js-sections').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sec]');
+      if (!b) return;
+      var id = b.getAttribute('data-sec');
+      ex.section = ex.section === id ? null : id;
+      ex.shown = PAGE_SIZE;
+      $$('.js-sections [data-sec]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-sec') === ex.section)); });
+      ensure();
+    });
+    $('.js-res-more').addEventListener('click', function () { ex.shown += PAGE_SIZE * 2; renderResults(); });
+    $$('.js-explore-link').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        section.scrollIntoView({ behavior: global.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        input.focus({ preventScroll: true });
+      });
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      var el = doc.activeElement, tag = el && el.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
+      if ($('#ob').classList.contains('on')) return;
+      e.preventDefault();
+      section.scrollIntoView({ block: 'start' });
+      input.focus({ preventScroll: true });
+    });
+    if (global.location.hash === '#explore') setTimeout(function () { input.focus({ preventScroll: true }); }, 0);
+  }
+
   function init() {
     wireOnboarding();
     wireInstall();
+    wireExplore();
     render();
     wireReveals();
     var p = profile();

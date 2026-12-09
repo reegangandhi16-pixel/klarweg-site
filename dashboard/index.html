@@ -266,6 +266,53 @@ select.pill-btn{appearance:none;-webkit-appearance:none;padding-right:36px;backg
 .sum .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-tertiary);width:96px;flex:none}
 .sum .v{font-weight:600}
 
+/* ---------- Explore: every public page, browsable and searchable ---------- */
+.explore{margin-top:24px;scroll-margin-top:24px}
+@media (max-width:899px){.explore{scroll-margin-top:88px}}
+.ex-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ex-head h2{font-size:24px}
+.search{position:relative;flex:1;min-width:240px;max-width:480px}
+.search svg{position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--ink-tertiary);pointer-events:none}
+.search input{width:100%;min-height:48px;padding:0 48px 0 48px;border-radius:var(--r-full);border:1px solid var(--hairline-strong);background:var(--canvas);
+  font:inherit;font-size:15px;color:var(--ink-primary);transition:border-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.search input::placeholder{color:var(--ink-tertiary)}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.search kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:12px;color:var(--ink-tertiary);
+  border:1px solid var(--hairline-strong);border-radius:var(--r-sm);padding:0 8px;line-height:24px}
+.search input:focus + kbd,.search input:not(:placeholder-shown) + kbd{display:none}
+.explore{display:flex;flex-direction:column}
+.explore .ex-head{order:0}.explore .sections{order:2}.explore .results{order:3}
+.explore.searching .results{order:1;margin:0 0 24px;border-top:0;padding-top:0}
+.sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:1199px){.sections{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sec{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:16px;border-radius:var(--r-lg);border:1px solid var(--hairline);background:var(--canvas);min-height:88px;
+  transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease)}
+.sec:hover{transform:translateY(-1px);box-shadow:var(--shadow-soft);border-color:var(--hairline-strong)}
+.sec[aria-pressed="true"]{background:var(--accent-tint);border-color:var(--accent)}
+.sec svg{width:22px;height:22px;color:var(--accent);margin-top:2px}
+.sec b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sec small{display:block;font-size:12px;color:var(--ink-secondary);line-height:1.35;margin-top:4px}
+.sec .ct{font-family:var(--font-mono);font-size:11px;color:var(--ink-tertiary);margin-top:8px;display:block}
+.results{margin-top:24px;border-top:1px solid var(--hairline);padding-top:16px}
+.explore [hidden]{display:none!important}
+.res-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.res-head p{font-size:14px;color:var(--ink-secondary)}
+.res-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.res-list a{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;margin:0 -12px;border-radius:var(--r-md);transition:background var(--dur-fast) var(--ease)}
+.res-list a:hover{background:var(--elevated)}
+.res-list .t{flex:1;min-width:0;font-size:14px;font-weight:500;line-height:1.35}
+.res-list .t mark{background:var(--accent-tint);color:var(--accent-deep);border-radius:4px}
+.res-list .k{flex:none;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;color:var(--ink-tertiary)}
+.res-more{margin-top:12px}
+.res-empty{font-size:14px;color:var(--ink-secondary);padding:12px 0}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink-secondary)}
+.icon-btn:hover{background:var(--elevated);color:var(--ink-primary)}
+.icon-btn svg{width:20px;height:20px}
+@media (max-width:699px){.res-list{grid-template-columns:minmax(0,1fr)}.res-list .k{display:none}.sections{grid-template-columns:repeat(2,minmax(0,1fr))}.sec{flex-direction:column;gap:8px;min-height:0}}
+.side nav{overflow-y:auto;min-height:0;margin:0 -4px;padding:0 4px}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
   .reveal{opacity:1;transform:none}
@@ -286,6 +333,12 @@ select.pill-btn{appearance:none;-webkit-appearance:none;padding-right:36px;backg
       <div class="side-group">Exam</div>
       <a class="nav" href="../exam/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>Goethe B1 mock exam</a>
       <a class="nav" href="../german-placement-test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Placement test</a>
+      <div class="side-group">Explore</div>
+      <a class="nav js-explore-link" href="#explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search all pages</a>
+      <a class="nav" href="../courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>Courses &amp; plans</a>
+      <a class="nav" href="../live-classes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Live classes</a>
+      <a class="nav" href="../downloads/german-pdf-library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF library</a>
+      <a class="nav" href="../hi/" lang="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h10M4 19h7"/></svg>हिंदी में</a>
     </nav>
     <div class="side-foot">
       <a class="who js-who" href="../account/?next=%2Fdashboard%2F">
@@ -298,7 +351,10 @@ select.pill-btn{appearance:none;-webkit-appearance:none;padding-right:36px;backg
   <div class="main" id="main">
     <header class="topbar">
       <a class="brand" href="../"><img src="../site-icon-192.png" alt="" width="28" height="28">Klarweg</a>
-      <a class="avatar js-avatar js-who" href="../account/?next=%2Fdashboard%2F" aria-label="Account">?</a>
+      <div class="top-actions">
+        <a class="icon-btn js-explore-link" href="#explore" aria-label="Search all pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+        <a class="avatar js-avatar js-who" href="../account/?next=%2Fdashboard%2F" aria-label="Account">?</a>
+      </div>
     </header>
 
     <div class="wrap">
@@ -402,6 +458,27 @@ select.pill-btn{appearance:none;-webkit-appearance:none;padding-right:36px;backg
           </section>
         </div>
       </div>
+
+      <section class="card explore reveal" id="explore" aria-labelledby="explore-title">
+        <div class="ex-head">
+          <div>
+            <div class="eyebrow js-ex-count">Everything on Klarweg</div>
+            <h2 id="explore-title">Explore Klarweg</h2>
+          </div>
+          <div class="search" role="search">
+            <label class="sr-only" for="ex-q">Search all Klarweg pages</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="ex-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: Dativ, Goethe B1, email, Netzwerk…" aria-controls="ex-results">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+        </div>
+        <div class="sections js-sections" role="group" aria-label="Sections"></div>
+        <div class="results" id="ex-results" hidden>
+          <div class="res-head"><p class="js-res-sum" role="status" aria-live="polite"></p><a class="link js-res-hub" href="#" hidden></a></div>
+          <ul class="res-list js-res-list"></ul>
+          <button class="pill-btn res-more js-res-more" type="button" hidden>Show more</button>
+        </div>
+      </section>
     </div>
   </div>
 </div>
@@ -492,6 +569,6 @@ select.pill-btn{appearance:none;-webkit-appearance:none;padding-right:36px;backg
 <script src="../kw-roadmap-progress.js?v=2"></script>
 <script src="../kw-progress-sync.js?v=1"></script>
 <script src="kw-dashboard-data.js?v=1"></script>
-<script src="kw-dashboard.js?v=1"></script>
+<script src="kw-dashboard.js?v=2"></script>
 </body>
 </html>

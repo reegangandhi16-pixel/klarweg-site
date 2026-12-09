@@ -67,7 +67,7 @@
 (function () {
   'use strict';
   var app = document.getElementById('app');
-  var data = null, flash = null;
+  var data = null, flash = null, orders = null, ordersFilter = 'all';
   var LEVELS = ['A1', 'A2', 'B1', 'B2'], FORMATS = { group: 'Group', individual: 'One-to-One' };
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function inr(p) { return p == null ? '—' : '₹' + (p / 100).toLocaleString('en-IN'); }
@@ -135,7 +135,12 @@
   }
 
   function load() {
-    api('/live-admin/overview').then(function (r) { if (gate(r)) return; data = r; render(); });
+    Promise.all([api('/live-admin/overview'), api('/live-admin/course-orders').catch(function () { return { ok: false }; })]).then(function (rs) {
+      if (gate(rs[0])) return;
+      data = rs[0];
+      orders = rs[1] && rs[1].ok && Array.isArray(rs[1].orders) ? rs[1].orders : null;
+      render();
+    });
   }
   function act(path, body, okText) {
     return api(path, body).then(function (r) {
@@ -151,6 +156,8 @@
     data.teachers.forEach(function (t) { t.verifiedCourses.forEach(function (c) { verifiedCourses.push(c); }); });
     var h = flash ? '<p class="msg' + (flash.ok ? '' : ' err') + '" role="status">' + esc(flash.text) + '</p>' : '';
     flash = null;
+
+    h += ordersSection();
 
     /* teachers */
     h += '<section class="card"><h2>Teachers</h2><p class="note">Verification (profile, consent, levels) is a reviewed code change in live-catalog.js and live-classes-data.js, not a switch here. You can pause demos or course sales per teacher.</p><table><thead><tr><th>Teacher</th><th>Price tier</th><th>Verified courses</th><th>Demo</th><th>Pauses</th></tr></thead><tbody>'
@@ -216,7 +223,43 @@
     wire();
   }
 
+  /* Course / Lifetime orders (Cashfree + PayPal), read-only. Status comes only
+     from the payment provider; 'created' means checkout was opened but not paid. */
+  function money(p, cur) {
+    if (p == null) return '—';
+    return cur === 'USD' ? '$' + (p / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) : inr(p);
+  }
+  function istTime(sec) {
+    if (!sec) return '—';
+    var ms = sec > 1e12 ? sec : sec * 1000;
+    return new Date(ms + 330 * 60000).toISOString().slice(0, 16).replace('T', ' ');
+  }
+  function orderState(o) { return o.status === 'paid' ? 'paid' : o.status === 'created' ? 'pending' : String(o.status || ''); }
+  function ordersSection() {
+    var h = '<section class="card" id="course-orders"><h2>Course orders (self-paced and Lifetime)</h2>';
+    if (!orders) return h + '<p class="note">Course orders could not be loaded. Reload the page; if it stays like this, the Worker update with this list is not live yet.</p></section>';
+    var paid = orders.filter(function (o) { return orderState(o) === 'paid'; });
+    var pending = orders.filter(function (o) { return orderState(o) === 'pending'; });
+    var sum = function (list, cur) { return list.filter(function (o) { return (o.currency || 'INR') === cur; }).reduce(function (a, o) { return a + (o.amount_paise || 0); }, 0); };
+    var usdPaid = sum(paid, 'USD');
+    h += '<p><span class="pill ok">' + paid.length + ' paid</span> ' + inr(sum(paid, 'INR')) + (usdPaid ? ' + ' + money(usdPaid, 'USD') : '')
+      + ' &nbsp; <span class="pill warn">' + pending.length + ' pending</span></p>'
+      + '<p class="note"><strong>Pending</strong> = the learner opened checkout but no payment was confirmed (left the page, payment failed, or still paying). If a learner says they paid but the order shows pending, check that order ID in the Cashfree or PayPal dashboard. Times are IST.</p>'
+      + '<div class="row">' + [['all', 'All (' + orders.length + ')'], ['paid', 'Paid (' + paid.length + ')'], ['pending', 'Pending (' + pending.length + ')']].map(function (f) {
+        return '<button type="button" class="small' + (ordersFilter === f[0] ? '' : ' ghost') + '" data-ofilter="' + f[0] + '">' + f[1] + '</button>';
+      }).join('') + '</div>';
+    var list = orders.filter(function (o) { return ordersFilter === 'all' || orderState(o) === ordersFilter; });
+    h += '<table><thead><tr><th>Date (IST)</th><th>Email</th><th>Product</th><th>Amount</th><th>Status</th><th>Order ID</th></tr></thead><tbody>'
+      + (list.length ? list.map(function (o) {
+        var st = orderState(o);
+        return '<tr><td class="mono">' + istTime(o.created_at) + '</td><td>' + esc(o.email || '(account deleted)') + '</td><td>' + esc(o.product_id || '—') + '</td><td>' + money(o.amount_paise, o.currency) + '</td>'
+          + '<td><span class="pill ' + (st === 'paid' ? 'ok' : st === 'pending' ? 'warn' : 'err') + '">' + esc(st) + '</span></td><td class="mono">' + esc(o.order_ref || '') + '</td></tr>';
+      }).join('') : '<tr><td colspan="6" class="note">No orders here.</td></tr>') + '</tbody></table></section>';
+    return h;
+  }
+
   function wire() {
+    app.querySelectorAll('[data-ofilter]').forEach(function (b) { b.onclick = function () { ordersFilter = b.getAttribute('data-ofilter'); render(); var c = document.getElementById('course-orders'); if (c) c.scrollIntoView(); }; });
     app.querySelectorAll('[data-pause]').forEach(function (c) {
       c.onchange = function () {
         var t = c.getAttribute('data-t');

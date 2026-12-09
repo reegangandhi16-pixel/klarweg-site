@@ -611,7 +611,7 @@
     });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { input.value = ''; ex.q = ''; renderResults(); }
-      if (e.key === 'Enter') { var first = $('.js-res-list a'); if (first) global.location.href = first.href; }
+      if (e.key === 'Enter') { var first = $('.js-res-list a'); if (first) { if (global.KWAppViewer) global.KWAppViewer.open(first.getAttribute('href')); else global.location.href = first.href; } }
     });
     $('.js-sections').addEventListener('click', function (e) {
       var b = e.target.closest('[data-sec]');
@@ -661,6 +661,17 @@
       }).catch(function () { render(); });
     }
     global.addEventListener('kw:progress-synced', render);
+    global.KWDashboard = {
+      render: render,
+      // section label for a page path (clean or .html), once the explore index is loaded
+      sectionOf: function (path) {
+        if (!ex.rows) return '';
+        var p = String(path).replace(/\/$/, '/index.html').replace(/^(?!.*\.html$)(.+)$/, '$1.html');
+        for (var i = 0; i < ex.rows.length; i++) if (ex.rows[i].path === p) return SEC[ex.rows[i].sec].label;
+        return '';
+      }
+    };
+    loadIndex();
     global.addEventListener('pageshow', function (e) { if (e.persisted) render(); });
   }
 

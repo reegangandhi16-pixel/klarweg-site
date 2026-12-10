@@ -117,6 +117,7 @@
       '</div>';
     $('.kw-fb-prev', bar).addEventListener('click', function () { show(st.i - 1, true); });
     $('.kw-fb-next', bar).addEventListener('click', function () {
+      markDone(st.secs[st.i]);
       if (st.i < st.secs.length - 1) { show(st.i + 1, true); return; }
       var nextCh = $('.kw-focus-extra a[href*="chapter-"]:not([href*="#"])');
       if (nextCh) nextCh.click(); else turnOff();
@@ -151,6 +152,17 @@
       var strip = active.parentElement;
       strip.scrollTo({ left: Math.max(0, active.offsetLeft - strip.clientWidth / 2 + active.offsetWidth / 2), behavior: 'smooth' });
     }
+  }
+
+  /* Next = "I've finished this section" (owner, 2026-12-10): tick the
+     section's own "Mark complete" so chapter-app saves it exactly as a tap
+     would. Never un-ticks; sections without a toggle (the quiz, which counts
+     only a real attempt, and auto sections) are left alone. */
+  function markDone(sec) {
+    try {
+      var b = sec && sec.querySelector('.section-complete');
+      if (b && !b.classList.contains('is-done')) b.click();
+    } catch (e) {}
   }
 
   /* section list: every section with its done tick, plus the whole-page view */

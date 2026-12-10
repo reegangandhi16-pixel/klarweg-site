@@ -17,6 +17,9 @@
   const POP_HOST = window.KW_WORD_POP_HOST || null;
   const C = window.CHAPTER || (POP_HOST ? { id: 'popup-host', sections: [], vocab: [], quiz: [], xp: 0 } : null);
   if (!C) { console.error('CHAPTER data missing'); return; }
+  // No Overview section (owner, 2026-12-10): chapters open on the Story.
+  // It was auto (never part of progress), so nothing saved changes.
+  if (Array.isArray(C.sections)) C.sections = C.sections.filter(s => s.id !== 'overview');
 
   // Sentence X-Ray is paused as of the "pause" decision: the full
   // implementation (shared component, parser tokens, Grammar Breakdown,
@@ -7101,7 +7104,7 @@
       let body;
       if (s.id === 'summary') body = el('div', { id: 'summary-body' });
       else body = (bodies[s.id] || (() => el('div', { class: 'card' }, 'Section')))();
-      host.appendChild(sectionShell(s, i, body));
+      host.appendChild(sectionShell(s, i + 1, body));   // numbered from 01 (Story)
     });
     renderSummary();
     // Up Next card sits after the final section (Study Resources); the

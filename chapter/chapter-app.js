@@ -6831,7 +6831,7 @@
     take.appendChild(tl);
     take.appendChild(el('div', { class: 'eyebrow', style: 'margin:22px 0 12px' }, 'Revision tips'));
     const rt = el('div', { class: 'takeaway-list' });
-    C.revisionTips.forEach(t => rt.appendChild(el('div', { class: 'takeaway' }, el('span', { class: 'tk-dot', style: 'background:var(--coral)' }), el('span', { class: 'muted', style: 'color:var(--ink-secondary)' }, t))));
+    C.revisionTips.forEach(t => rt.appendChild(el('div', { class: 'takeaway' }, el('span', { class: 'tk-dot', style: 'background:var(--coral)' }), el('span', { class: 'muted', style: 'color:var(--ink-secondary)', html: t }))));
     take.appendChild(rt);
 
     host.append(checklist, take);

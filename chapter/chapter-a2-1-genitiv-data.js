@@ -722,7 +722,7 @@ const CHAPTER = {
     { c: 'r-preposition', html: '<span class="de">das Auto von Anna</span> = <span class="de">Annas Auto</span> \u2014 both correct; Name + s is more natural in writing, von is common in speech.' }
   ],
   revisionTips: [
-    'Think Hindi: "Anna ki kitaab" \u2192 name first, then the thing \u2014 Annas Buch. Only the -s is new.',
+    'Think Hindi: <i>Anna ki kitaab</i> → name first, then the thing — Annas Buch. Only the -s is new.',
     'Say the four apostrophe letters out loud \u2014 s, \u00df, x, z \u2014 then: Max\u2019 Handy, Hans\u2019 Auto.',
     'Catch the English trap: never write Anna\u2019s in German. Annas \u2014 no apostrophe.'
   ]

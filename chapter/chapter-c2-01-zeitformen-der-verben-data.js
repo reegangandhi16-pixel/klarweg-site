@@ -793,7 +793,7 @@ const CHAPTER = {
   takeaways: [
     { c: 'r-historisches-praesens', html: 'The Historical Present (1939 beginnt der Krieg) creates narrative immediacy for completed historical events — a deliberate stylistic choice, not a grammatical requirement.' },
     { c: 'r-vermutung', html: 'Futur I/II frequently expresses epistemic assumption (er wird schon angekommen sein), not literal future time — a defining C2 nuance.' },
-    { c: 'r-perspektive', html: 'Tense choice is fundamentally about perspective and stylistic effect — the event never changes, only the "camera angle" used to narrate it.' }
+    { c: 'r-perspektive', html: 'Tense choice is fundamentally about perspective and stylistic effect — the event never changes, only the <i>camera angle</i> used to narrate it.' }
   ],
   revisionTips: [
     'Take one Präteritum-narrated paragraph and rewrite it in the Historical Present, noting how the atmosphere changes.',

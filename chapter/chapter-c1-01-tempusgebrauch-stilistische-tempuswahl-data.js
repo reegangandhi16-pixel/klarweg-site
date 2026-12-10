@@ -924,12 +924,12 @@ readingBArchive: {
   takeaways: [
     { c: 'r-praesens', html: 'Präsens goes beyond the present: historic present, scientific writing, instructions, universal truths, and newspaper headlines all use it deliberately.' },
     { c: 'r-plusquam', html: 'Präteritum vs Perfekt is a stylistic choice, not just a grammatical one: Präteritum for literature/writing, Perfekt for spoken narration; Plusquamperfekt layers background information.' },
-    { c: 'r-futur2', html: 'Futur I expresses predictions and forecasts; Futur II expresses speculation about a completed past event ("werden...ausgewertet haben").' }
+    { c: 'r-futur2', html: 'Futur I expresses predictions and forecasts; Futur II expresses speculation about a completed past event (<i>werden...ausgewertet haben</i>).' }
   ],
   revisionTips: [
     'Read one page of a German novel and one German newspaper article, and note every tense shift and its purpose.',
     'Rewrite a short personal story three times: once in Perfekt (spoken style), once in Präteritum (literary style), once mixing in Plusquamperfekt for background.',
-    'Practise forming Futur II sentences ("werden...Partizip II...haben/sein") to speculate about completed past events.'
+    'Practise forming Futur II sentences (<i>werden...Partizip II...haben/sein</i>) to speculate about completed past events.'
   ]
 };
 

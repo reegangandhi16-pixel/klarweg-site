@@ -631,11 +631,11 @@ const CHAPTER = {
   takeaways: [
     { c: 'r-subject', html: '<b>German spells what it says</b> — once you know the sounds, you can read it. Learn each letter\'s name to spell out loud.' },
     { c: 'r-article', html: 'Four extra signs: <span class="de">ä</span>, <span class="de">ö</span>, <span class="de">ü</span> (umlauts) and <span class="de">ß</span> (sharp s).' },
-    { c: 'r-object', html: 'Remember the traps: <b>ei</b> = "eye", <b>ie</b> = "ee", <b>z</b> = "ts", <b>sch</b> = "sh", <b>v</b> = "f", <b>w</b> = "v", <b>s-</b> = "z", <b>st-</b> = "sht".' }
+    { c: 'r-object', html: 'Remember the traps: <b>ei</b> = <i>eye</i>, <b>ie</b> = <i>ee</i>, <b>z</b> = <i>ts</i>, <b>sch</b> = <i>sh</i>, <b>v</b> = <i>f</i>, <b>w</b> = <i>v</i>, <b>s-</b> = <i>z</i>, <b>st-</b> = <i>sht</i>.' }
   ],
   revisionTips: [
     'Say the alphabet out loud once a day for a week — names, not just sounds.',
-    'Spell every German word you meet as "X wie Word" — it cements the letter names fast.',
+    'Spell every German word you meet as <i>X wie Word</i> — it cements the letter names fast.',
     'Whenever you see ei or ie, pause and read the correct vowel before saying the word.'
   ]
 };

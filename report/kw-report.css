@@ -13,11 +13,11 @@
 .kw-report-root{--kwr-canvas:#FAFAF7;--kwr-surface:#FFFFFF;--kwr-elevated:#F4F3EE;--kwr-warm:#FFF8EC;--kwr-ink:#0E0E10;--kwr-ink-2:#5A5A60;--kwr-ink-3:#9A9AA0;--kwr-accent:#1F4E4A;--kwr-accent-ink:#173B38;--kwr-danger:#9F1239;--kwr-hairline:rgba(14,14,16,.09);--kwr-hairline-soft:rgba(14,14,16,.05);--kwr-shadow:0 1px 3px rgba(64,40,10,.05),0 12px 36px rgba(64,40,10,.10);--kwr-radius:14px;--kwr-fast:150ms;--kwr-base:240ms;--kwr-ease:cubic-bezier(.16,1,.3,1);--kwr-ui:'Inter',system-ui,-apple-system,sans-serif;--kwr-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;--kwr-display:'Fraunces',Georgia,serif}
 
 /* ---------- the affordance: quiet, secondary, never a banner ---------- */
-.kw-report-trigger{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;margin:0;background:none;border:0;border-radius:8px;font-family:var(--kwr-ui);font-size:13px;font-weight:500;line-height:1.2;letter-spacing:.01em;color:var(--kwr-ink-3);cursor:pointer;transition:color var(--kwr-fast) var(--kwr-ease),background var(--kwr-fast) var(--kwr-ease)}
+.kw-report-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:4px;margin:0;background:none;border:0;border-radius:8px;font-family:var(--kwr-ui);font-size:13px;font-weight:500;line-height:1.2;letter-spacing:.01em;color:var(--kwr-ink-3);cursor:pointer;transition:color var(--kwr-fast) var(--kwr-ease),background var(--kwr-fast) var(--kwr-ease)}
 .kw-report-trigger:hover{color:var(--kwr-accent);background:var(--kwr-elevated)}
 .kw-report-trigger:focus-visible{outline:2px solid var(--kwr-accent);outline-offset:2px}
 .kw-report-trigger .kwr-tri{display:inline-flex;flex:none}
-.kw-report-trigger svg{width:14px;height:14px;display:block}
+.kw-report-trigger svg{width:16px;height:16px;display:block}
 
 /* ---------- overlay ---------- */
 .kwr-overlay{position:fixed;inset:0;z-index:9000;font-family:var(--kwr-ui);color:var(--kwr-ink);display:flex;align-items:center;justify-content:center;padding:24px}

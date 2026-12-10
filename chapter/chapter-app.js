@@ -877,7 +877,7 @@
       if (window.__kwReportLoading) return;
       window.__kwReportLoading = true;
       var sc = document.createElement('script');
-      sc.src = '../report/kw-report.js?v=1';
+      sc.src = '../report/kw-report.js?v=2';
       sc.async = true;
       sc.onload = kwFlushReport;
       sc.onerror = function () { kwReportQueue.length = 0; };

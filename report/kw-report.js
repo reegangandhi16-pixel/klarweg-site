@@ -57,7 +57,7 @@
   var MAX_EDGE = 1600;                      // longest side after downscaling
   var SCREENSHOT_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
-  var CSS_HREF = 'kw-report.css';   // resolved against the module URL at load
+  var CSS_HREF = 'kw-report.css?v=2';   // resolved against the module URL at load
 
   /* ---------- tiny DOM helpers (local — nothing shared with chapter-app) ---- */
 
@@ -834,10 +834,11 @@
           }
         }
       }, [
-        el('span', { class: 'kwr-tri', html: ICON_FLAG }),
-        el('span', { text: 'Found something wrong?' })
+        el('span', { class: 'kwr-tri', html: ICON_FLAG })
       ]);
+      // Icon only (owner, 2026-12-10): the label stays for screen readers and as a hover hint.
       btn.setAttribute('aria-label', 'Report a problem in ' + (section.label || 'this section'));
+      btn.setAttribute('title', 'Found something wrong?');
       headEl.appendChild(btn);
       return btn;
     } catch (e) {

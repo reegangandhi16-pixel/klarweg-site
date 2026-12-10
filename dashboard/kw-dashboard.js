@@ -267,9 +267,10 @@
     if (r && !r.locked) tasks.push({ id: 'chapter', icon: ICON.book, title: (r.status === 'in-progress' ? 'Continue ' : 'Begin ') + S.L.code + ' · ' + pad(r.c.n), desc: r.c.title + (r.c.duration ? ' · ' + r.c.duration : ''), href: ROOT + r.c.href });
     else if (r && r.locked) tasks.push({ id: 'chapter', icon: ICON.book, title: 'Revisit Chapter 1', desc: S.rows[0].c.title, href: ROOT + S.rows[0].c.href });
     else tasks.push({ id: 'chapter', icon: ICON.book, title: 'Review a finished chapter', desc: 'Pick any ' + S.L.code + ' chapter from your route', href: ROOT + S.level + '.html' });
-    tasks.push({ id: 'words', icon: ICON.bookmark, title: 'Review your saved words', desc: auth().authenticated ? 'Words you saved from chapters' : 'Sign in to keep words across devices', href: ROOT + 'account/saved-words.html' });
+    tasks.push(wordsTask());
     tasks.push({ id: 'skill', icon: ICON[focus], title: SKILL_LABEL[focus][0] + ' practice', desc: SKILL_LABEL[focus][1] + ' · ' + S.L.code + ' level', href: ROOT + SKILL_PAGES[focus][S.level] });
 
+    tasks.forEach(function (k) { if (k.done) t.ticked[k.id] = true; });
     var n = tasks.filter(function (k) { return t.ticked[k.id]; }).length;
     $('.js-today-count').textContent = n + ' / ' + tasks.length;
     var box = $('.js-today');
@@ -297,6 +298,39 @@
         var s = todayState(); s.ticked[id] = true; writeJSON(TODAY_KEY, s);
       });
     });
+  }
+
+  /* ---------- spaced review of saved words ----------
+     The schedule lives on the account (account/review.html grades each
+     word and the server sets its next date). The dashboard only reads
+     it: how many words are due now, and when the next one comes back. */
+  var review = { state: 'idle', due: 0, total: 0, next: null };
+  function loadReview() {
+    var A = global.KW_Account;
+    if (!A || !A.Saved || !auth().authenticated || review.state === 'loading') return;
+    review.state = 'loading';
+    A.Saved.all().then(function (res) {
+      if (!res || !res.ok) { review.state = 'error'; return; }
+      var now = Date.now(), due = 0, next = null;
+      res.words.forEach(function (w) {
+        var d = w.srs && typeof w.srs.due === 'number' ? w.srs.due : now;
+        if (d <= now) due++; else if (next == null || d < next) next = d;
+      });
+      review = { state: 'ok', due: due, total: res.words.length, next: next };
+      render();
+    }).catch(function () { review.state = 'error'; });
+  }
+  function inDays(t) {
+    var d = Math.round((t - Date.now()) / 86400000);
+    return d <= 0 ? 'later today' : d === 1 ? 'tomorrow' : 'in ' + d + ' days';
+  }
+  function wordsTask() {
+    var base = { id: 'words', icon: ICON.bookmark };
+    if (!auth().authenticated) return Object.assign(base, { title: 'Review your saved words', desc: 'Sign in: saved words come back right before you forget them', href: ROOT + 'account/saved-words.html' });
+    if (review.state !== 'ok') return Object.assign(base, { title: 'Review your saved words', desc: 'Checking what is due…', href: ROOT + 'account/review.html' });
+    if (!review.total) return Object.assign(base, { title: 'Save words to review', desc: 'Tap the bookmark on any word in a chapter', href: ROOT + 'account/saved-words.html' });
+    if (review.due) return Object.assign(base, { title: 'Review ' + review.due + (review.due === 1 ? ' word' : ' words'), desc: 'Due now · about ' + Math.max(1, Math.ceil(review.due / 6)) + ' min', href: ROOT + 'account/review.html' });
+    return Object.assign(base, { title: 'Reviews done', desc: review.total + ' saved · next ' + (review.next ? inDays(review.next) : 'soon'), href: ROOT + 'account/saved-words.html', done: true });
   }
 
   /* ---------- goal ---------- */
@@ -657,12 +691,14 @@
     if (global.KWAuth) {
       global.KWAuth.refresh({ force: true }).then(function (st) {
         render();
+        loadReview();
         if (st && st.authenticated && global.KWProgressSync) global.KWProgressSync.syncAll();
       }).catch(function () { render(); });
     }
     global.addEventListener('kw:progress-synced', render);
     global.KWDashboard = {
       render: render,
+      loadReview: loadReview,
       // section label for a page path (clean or .html), once the explore index is loaded
       sectionOf: function (path) {
         if (!ex.rows) return '';

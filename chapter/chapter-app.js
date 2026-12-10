@@ -735,7 +735,7 @@
     if (!toastEl) { toastEl = el('div', { class: 'toast' }); document.body.appendChild(toastEl); }
     toastEl.innerHTML = '';
     toastEl.appendChild(document.createTextNode(msg));
-    if (xp) toastEl.appendChild(el('span', { class: 'toast-xp' }, '+' + xp + ' XP'));
+    // No points in the UI (calm rules): the xp argument is accepted and ignored.
     toastEl.classList.add('is-visible');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2400);
@@ -763,7 +763,6 @@
     const meta = $('#slide-meta');
     if (meta) {
       const items = [
-        { label: 'Reward', val: C.xp + ' XP', color: 'var(--coral)' },
         { label: 'Time', val: C.time + ' min', color: 'var(--g-time)' },
         { label: 'Level', val: C.difficulty, color: 'var(--g-object)' }
       ];
@@ -816,9 +815,10 @@
     const num = $('#progress-ring-num'); if (num) num.textContent = pct + '%';
   }
   function updateStats() {
-    $('#stat-xp').textContent = earnedXP() + ' / ' + C.xp;
+    // XP stays internal (it feeds the progress %); the page shows sections, not points.
+    const xpStat = $('#stat-xp'); if (xpStat) { const box = xpStat.closest('.dash-stat'); if (box) box.remove(); }
+    const tbx = document.querySelector('.topbar-xp'); if (tbx) tbx.remove();
     $('#stat-done').textContent = completedCount() + ' / ' + completable.length;
-    const tb = $('#topbar-xp-val'); if (tb) tb.textContent = earnedXP() + ' XP';
     const status = $('#stat-status');
     if (status) status.textContent = isChapterComplete() ? 'Complete' : 'In progress';
   }
@@ -885,6 +885,11 @@
     } catch (e) {}
   }
 
+  // Calm rules: the chapter data still says "bank the full 120 XP"; show it without points.
+  function noPoints(t) {
+    return String(t || '').replace(/Pass to bank the full \d+ XP\./g, 'Pass it to complete the chapter.').replace(/\s*[^.]*\b\d+\s*XP\b[^.]*\.?/g, '').trim();
+  }
+
   function sectionShell(s, idx, bodyNode) {
     const head = el('div', { class: 'section-head' },
       el('div', { class: 'section-head-left' },
@@ -892,7 +897,7 @@
           el('span', { class: 'sk-num' }, String(idx).padStart(2, '0')),
           el('span', { class: 'sk-tag tag-' + s.tag }, TAG_LABEL[s.tag])),
         el('h2', { class: 'section-title' }, s.label),
-        el('p', { class: 'section-objective' }, s.objective)),
+        el('p', { class: 'section-objective' }, noPoints(s.objective))),
       // The quiz gets no manual toggle: it is done only through a real attempt.
       (s.auto || s.id === 'quiz') ? null : completeToggle(s)
     );
@@ -6723,9 +6728,9 @@
           el('div', { class: 'quiz-score-big', style: pct >= 60 ? 'color:var(--g-object)' : 'color:var(--coral)' }, score + '/' + Q.length),
           el('div', { class: 'muted', style: 'margin-top:6px' }, pct + '% correct'),
           el('div', { class: 'quiz-xp-earned' }, el('span', { class: 'meta-dot', style: 'width:8px;height:8px;border-radius:50%;background:var(--coral)' }),
-            gained > 0 ? '+' + gained + ' XP banked'
+            gained > 0 ? 'Saved to your progress'
               : best > score ? 'Best score kept · ' + best + '/' + Q.length
-              : 'No new XP · best score ' + best + '/' + Q.length),
+              : 'Best score ' + best + '/' + Q.length),
           el('div', { class: 'quiz-reco' },
             el('div', { class: 'eyebrow', style: 'margin-bottom:8px' }, 'Recommendation'),
             el('p', { class: 'lede', style: 'font-size:16px', html: reco })),
@@ -6754,12 +6759,12 @@
       const partialQuiz = s.id === 'quiz' && !done && state.quizScore != null;
       list.appendChild(el('div', { class: 'summary-item ' + (done ? 'done' : 'todo') },
         el('span', { class: 'si-tick', html: done ? ICON.check : '' }),
-        el('span', {}, s.label + (done ? ' completed' : partialQuiz ? ' — best score, retake for full XP' : ' — not yet')),
+        el('span', {}, s.label + (done ? ' completed' : partialQuiz ? ' — best score, retake for full marks' : ' — not yet')),
         (done || partialQuiz) ? el('span', { class: 'muted', style: 'margin-left:auto;font-size:13px' }, s.id === 'quiz' ? state.quizScore + '/' + C.quiz.length : '✓') : null));
     });
     checklist.appendChild(list);
     checklist.appendChild(el('div', { class: 'flex-between', style: 'margin-top:8px;padding-top:16px;border-top:1px solid var(--hairline-light)' },
-      el('strong', { style: 'font-family:var(--font-display);font-size:18px' }, earnedXP() + ' / ' + C.xp + ' XP'),
+      el('strong', { style: 'font-family:var(--font-display);font-size:18px' }, completedCount() + ' / ' + completable.length + ' sections'),
       el('span', { class: 'muted' }, progressPct() + '% complete')));
 
     const take = el('div', { class: 'card' });
@@ -7005,13 +7010,13 @@
     const isComplete = pct === 100;
     host.innerHTML = '';
     host.appendChild(el('div', { class: 'chapter-complete-card' + (isComplete ? ' is-complete' : '') },
-      el('div', { class: 'cc-emoji', html: isComplete ? '🎉' : '🚀' }),
+      el('div', { class: 'cc-emoji', html: isComplete ? ICON.check : '' }),
       el('h2', { class: 'cc-heading' }, isComplete ? 'Chapter Completed' : 'Almost there'),
       el('p', { class: 'cc-sub' }, isComplete
         ? 'You\'ve finished every section of ' + C.title + '. Your progress is saved.'
         : 'Finish the remaining sections to complete the chapter — you\'re at ' + pct + '%.'),
       el('div', { class: 'cc-stats' },
-        ccStat(earnedXP() + ' / ' + C.xp, 'XP earned', 'var(--coral)'),
+        ccStat(completedCount() + ' / ' + completable.length, 'Sections done', 'var(--accent)'),
         ccStat(pct + '%', 'Completion', 'var(--g-object)'),
         ccStat(C.time + ' min', 'Study time', 'var(--g-time)')),
       C.nextChapter ? el('a', { class: 'btn btn-primary btn-large', href: C.nextChapter.href || '#', style: 'margin-top:28px' },
@@ -7130,7 +7135,7 @@
         b.classList.add('is-done'); b.querySelector('.cc-box').innerHTML = ICON.check; b.querySelector('.cc-label').textContent = 'Completed';
       });
       toast(isChapterComplete() ? 'Chapter complete'
-        : 'Sections marked complete · ' + earnedXP() + ' / ' + C.xp + ' XP' + (state.quizScore == null ? ' — the quiz is still to do' : ''));
+        : 'Sections marked complete' + (state.quizScore == null ? ' — the quiz is still to do' : ''));
     });
   }
 

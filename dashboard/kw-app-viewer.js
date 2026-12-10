@@ -73,6 +73,7 @@
       v.open = true;
       doc.documentElement.classList.add('viewing');
       v.el.hidden = false;
+      v.el.classList.add('blank');              // fade the first page in, no white frame
       if (how !== 'pop') global.history.pushState({ kwv: 1 }, '', '?p=' + encodeURIComponent(path));
       setLoading(true);
       v.frame.src = url;                         // first load of a fresh frame: no extra history entry
@@ -201,6 +202,7 @@
   function onFrameLoad() {
     if (!v.open) return;
     setLoading(false);
+    v.el.classList.remove('blank');
     var w = v.frame.contentWindow, d;
     try { d = w.document; void d.body; } catch (e) { d = null; }
     if (!d || !w.location || w.location.href === 'about:blank') {

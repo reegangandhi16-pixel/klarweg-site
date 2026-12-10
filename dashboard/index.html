@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><style id="kw-app-nav">@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script type="speculationrules" id="kw-app-prefetch">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/account/*","/account","/exam/*","/exam","/admin/*","/report/*","/access/*","/api/*","/*\\?*","/*.pdf","/*.zip","/*.mp3"]}},{"not":{"selector_matches":"[download], [target=_blank], [rel~=nofollow], [data-kw-buy]"}}]},"eagerness":"moderate"}]}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your dashboard · Klarweg</title>
@@ -323,6 +325,8 @@ select.pill-btn{appearance:none;-webkit-appearance:none;padding-right:36px;backg
 .vload{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent);opacity:0;transition:width var(--dur-xl) var(--ease),opacity var(--dur-base) var(--ease)}
 .viewer.loading .vload{width:70%;opacity:1}
 .viewer iframe{flex:1;width:100%;border:0;display:block;background:var(--canvas)}
+.viewer iframe{transition:opacity var(--dur-base) var(--ease)}
+.viewer.blank iframe{opacity:0}
 html.viewing .main{padding:0}
 html.viewing .main > .wrap,html.viewing .main > .topbar{display:none}
 @media (max-width:899px){
@@ -599,6 +603,6 @@ html.viewing .main > .wrap,html.viewing .main > .topbar{display:none}
 <script src="../kw-progress-sync.js?v=1"></script>
 <script src="kw-dashboard-data.js?v=1"></script>
 <script src="kw-dashboard.js?v=3"></script>
-<script src="kw-app-viewer.js?v=1"></script>
+<script src="kw-app-viewer.js?v=2"></script>
 </body>
 </html>

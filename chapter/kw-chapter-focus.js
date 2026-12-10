@@ -49,15 +49,46 @@
     '.kw-fb-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:0 8px}',
     '.kw-fb-mid b{font-size:14px;font-weight:600;color:#0E0E10;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.kw-fb-mid small{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9A9AA0}',
-    '.kw-fb-dots{display:flex;gap:4px}',
-    '.kw-fb-dots i{flex:1;height:3px;border-radius:999px;background:rgba(14,14,16,.1)}',
+    '.kw-fb-dots{position:absolute;left:0;right:0;top:-1px;display:flex;gap:0}',
+    '.kw-fb-dots i{flex:1;height:2px;background:rgba(14,14,16,.08)}',
     '.kw-fb-dots i.on{background:#1F4E4A}',
     '.kw-fb-all{border:0;background:none;color:#5A5A60;font-size:13px;padding:0 8px;text-decoration:underline;text-underline-offset:3px}',
     '.kw-fb-next svg,.kw-fb-prev svg{width:16px;height:16px}',
     '@media (max-width:599px){.kw-fbar .kw-fb-all{display:none}.kw-fbar .kw-fb-next{padding:0 16px}.kw-fb-next .lbl{max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kw-fb-mid small{white-space:nowrap}}',
     '.kw-focus-toggle{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:none;min-height:44px;padding:0 16px;border-radius:999px;',
     '  border:1px solid rgba(14,14,16,.14);background:#fff;color:#1F4E4A;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(14,14,16,.08)}',
-    'html.kw-focus-avail:not(.kw-focus) .kw-focus-toggle{display:inline-flex;align-items:center}'
+    'html.kw-focus-avail:not(.kw-focus) .kw-focus-toggle{display:inline-flex;align-items:center}',
+    /* section list sheet (tap the section name in the bar) */
+    '.kw-fb-mid{background:none;border:0;text-align:left;cursor:pointer;border-radius:12px;min-height:44px}',
+    '.kw-fb-mid b::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 8px;border-right:1.6px solid #5A5A60;border-bottom:1.6px solid #5A5A60;transform:rotate(45deg)}',
+    '.kw-fsheet{position:fixed;inset:0;z-index:80;display:none;background:rgba(14,14,16,.32)}',
+    '.kw-fsheet.on{display:block}',
+    '.kw-fsheet-in{position:absolute;left:0;right:0;bottom:0;max-height:80vh;overflow:auto;background:#FAFAF7;border-radius:24px 24px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 32px rgba(14,14,16,.12)}',
+    '@media (min-width:600px){.kw-fsheet-in{left:50%;right:auto;width:480px;transform:translateX(-50%)}}',
+    '.kw-fsheet h2{font:600 13px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9A9AA0;margin:8px 8px 12px}',
+    '.kw-fsheet ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}',
+    '.kw-fsheet li button{width:100%;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:none;font:500 15px Inter,system-ui,sans-serif;color:#0E0E10;cursor:pointer;text-align:left}',
+    '.kw-fsheet li button[aria-current]{background:#fff;box-shadow:0 1px 0 rgba(14,14,16,.06);font-weight:600;color:#1F4E4A}',
+    '.kw-fsheet .n{width:24px;font:500 12px "JetBrains Mono",ui-monospace,monospace;color:#9A9AA0}',
+    '.kw-fsheet .ok{margin-left:auto;width:20px;height:20px;border-radius:999px;border:1.5px solid rgba(14,14,16,.18)}',
+    '.kw-fsheet .ok.done{background:#1F4E4A;border-color:#1F4E4A}',
+    '.kw-fsheet .kw-fs-all{margin-top:12px;width:100%;min-height:48px;border-radius:999px;border:1px solid rgba(14,14,16,.14);background:#fff;font:600 15px Inter,system-ui,sans-serif;color:#1F4E4A;cursor:pointer}',
+    /* phone: more room for the lesson itself */
+    '@media (max-width:899px){',
+    '  html.kw-focus .dash-nav{display:none!important}',
+    '  html.kw-focus .dash-section{padding-top:24px!important}',
+    '  html.kw-focus .section-kicker{display:none!important}',
+    '  html.kw-focus .section-head{margin-bottom:16px!important;gap:8px!important}',
+    '  html.kw-focus .section-objective{font-size:15px!important;margin-top:4px!important}',
+    '  html.kw-focus body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}',
+    '  .kw-fbar{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}',
+    '  .kw-fb-mid small{display:none}',
+    '  .kw-fb-next{min-height:44px}',
+    '  html.kw-focus .kw-ai-fab{bottom:calc(76px + env(safe-area-inset-bottom))!important}',
+    '  html.kw-focus .grammar-helper-btn{bottom:calc(136px + env(safe-area-inset-bottom))!important}',
+    '  html.kw-focus .grammar-helper-panel{bottom:calc(196px + env(safe-area-inset-bottom))!important}',
+    '  .kw-focus-toggle{right:auto;left:16px}',
+    '}'
   ].join('\n');
 
   var ARROW_L = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4l-6 6 6 6"/></svg>';
@@ -79,7 +110,8 @@
     bar.setAttribute('aria-label', 'Chapter sections');
     bar.innerHTML = '<div class="kw-fb-in">' +
       '<button type="button" class="kw-fb-prev" aria-label="Previous section">' + ARROW_L + '</button>' +
-      '<div class="kw-fb-mid"><small class="kw-fb-pos"></small><b class="kw-fb-name"></b><div class="kw-fb-dots" aria-hidden="true"></div></div>' +
+      '<button type="button" class="kw-fb-mid" aria-haspopup="dialog" aria-label="All sections of this chapter"><small class="kw-fb-pos"></small><b class="kw-fb-name"></b></button>' +
+      '<div class="kw-fb-dots" aria-hidden="true"></div>' +
       '<button type="button" class="kw-fb-all">All sections</button>' +
       '<button type="button" class="kw-fb-next"><span class="lbl">Next</span>' + ARROW_R + '</button>' +
       '</div>';
@@ -90,6 +122,8 @@
       if (nextCh) nextCh.click(); else turnOff();
     });
     $('.kw-fb-all', bar).addEventListener('click', turnOff);
+    $('.kw-fb-mid', bar).addEventListener('click', openSheet);
+    buildSheet();
     $('.kw-fb-dots', bar).innerHTML = st.secs.map(function () { return '<i></i>'; }).join('');
     doc.body.appendChild(bar);
     st.bar = bar;
@@ -105,7 +139,7 @@
   function paint() {
     var bar = st.bar, n = st.secs.length, i = st.i;
     $('.kw-fb-pos', bar).textContent = 'Section ' + (i + 1) + ' of ' + n;
-    $('.kw-fb-name', bar).textContent = title(st.secs[i]);
+    $('.kw-fb-name', bar).textContent = (global.matchMedia('(max-width: 899px)').matches ? (i + 1) + '/' + n + ' · ' : '') + title(st.secs[i]);
     $('.kw-fb-prev', bar).disabled = i === 0;
     var last = i === n - 1;
     var nextCh = last && $('.kw-focus-extra a[href*="chapter-"]:not([href*="#"])');
@@ -117,6 +151,44 @@
       var strip = active.parentElement;
       strip.scrollTo({ left: Math.max(0, active.offsetLeft - strip.clientWidth / 2 + active.offsetWidth / 2), behavior: 'smooth' });
     }
+  }
+
+  /* section list: every section with its done tick, plus the whole-page view */
+  function buildSheet() {
+    var sh = doc.createElement('div');
+    sh.className = 'kw-fsheet';
+    sh.setAttribute('role', 'dialog');
+    sh.setAttribute('aria-modal', 'true');
+    sh.setAttribute('aria-label', 'Chapter sections');
+    sh.innerHTML = '<div class="kw-fsheet-in"><h2>Sections</h2><ol></ol>' +
+      '<button type="button" class="kw-fs-all">Show the whole chapter on one page</button></div>';
+    sh.addEventListener('click', function (e) {
+      if (e.target === sh) { closeSheet(); return; }
+      var b = e.target.closest('[data-i]');
+      if (b) { closeSheet(); show(+b.getAttribute('data-i'), true); return; }
+      if (e.target.closest('.kw-fs-all')) { closeSheet(); turnOff(); }
+    });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sh.classList.contains('on')) closeSheet(); });
+    doc.body.appendChild(sh);
+    st.sheet = sh;
+  }
+  function openSheet() {
+    var done = {};
+    $$('.dash-nav-item').forEach(function (it) { done[it.getAttribute('data-sec')] = it.classList.contains('is-done'); });
+    $('ol', st.sheet).innerHTML = st.secs.map(function (s, j) {
+      var id = s.getAttribute('data-sec');
+      return '<li><button type="button" data-i="' + j + '"' + (j === st.i ? ' aria-current="step"' : '') + '>' +
+        '<span class="n">' + String(j + 1).padStart(2, '0') + '</span><span>' + title(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }) + '</span>' +
+        '<span class="ok' + (done[id] ? ' done' : '') + '" aria-label="' + (done[id] ? 'done' : 'not done') + '"></span></button></li>';
+    }).join('');
+    st.sheet.classList.add('on');
+    var cur = $('[aria-current]', st.sheet);
+    if (cur) cur.focus();
+  }
+  function closeSheet() {
+    st.sheet.classList.remove('on');
+    var mid = st.bar && $('.kw-fb-mid', st.bar);
+    if (mid) mid.focus();
   }
 
   function apply() {

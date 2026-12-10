@@ -6964,8 +6964,12 @@
     const cards = C.resources.map(r => resourceCard(r, resourceType(r)));
     const grid = el('div', { class: 'resource-grid' }, ...cards.map(c => c.card));
     wrap.appendChild(grid);
-    wrap.appendChild(el('p', { class: 'muted', style: 'font-size:13px;margin-top:16px' }, 'PDFs open in a new tab. Sign in to download them.'));
+    // Free chapters' PDFs need no account (the Worker lists them signed out);
+    // the sign-in hint appears only when the Worker asks for it.
+    const note = el('p', { class: 'muted', style: 'font-size:13px;margin-top:16px' }, 'PDFs open in a new tab.');
+    wrap.appendChild(note);
     const apply = (res) => {
+      note.textContent = res.state === 'signed-out' ? 'PDFs open in a new tab. Sign in to download them.' : 'PDFs open in a new tab.';
       const files = res.files || {};
       cards.forEach(c => {
         if (res.state !== 'ok') setCardState(c, res.state);

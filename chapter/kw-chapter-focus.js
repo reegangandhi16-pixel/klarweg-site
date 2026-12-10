@@ -73,6 +73,10 @@
     '.kw-fsheet .ok{margin-left:auto;width:20px;height:20px;border-radius:999px;border:1.5px solid rgba(14,14,16,.18)}',
     '.kw-fsheet .ok.done{background:#1F4E4A;border-color:#1F4E4A}',
     '.kw-fsheet .kw-fs-all{margin-top:12px;width:100%;min-height:48px;border-radius:999px;border:1px solid rgba(14,14,16,.14);background:#fff;font:600 15px Inter,system-ui,sans-serif;color:#1F4E4A;cursor:pointer}',
+    /* No "Mark complete" box (owner, 2026-12-11): in focus mode Next ticks the
+       section (markDone clicks the hidden button, so chapter-app saves it the
+       usual way). The whole-page view has no Next, so it keeps the box. */
+    'html.kw-focus .section-complete{display:none!important}',
     /* phone: more room for the lesson itself */
     '@media (max-width:899px){',
     '  html.kw-focus .dash-nav{display:none!important}',

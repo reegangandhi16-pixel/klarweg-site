@@ -8,9 +8,9 @@
    moves on to the next screen.
 
      1 Continue   greeting + the next chapter
-     2 Today      today's plan + progress
+     2 Today      today's plan + coming up (live class, mock exam)
      3 Route      the stages of the current level
-     4 Goal       goal pace + practise by skill
+     4 Progress   level progress, goal pace, practise by skill
      5 Levels     all levels (+ install card)
      6 Library    everything on Klarweg: search + sections
 
@@ -30,9 +30,9 @@
 
   var SCREENS = [
     { id: 'continue', label: 'Continue', parts: ['.wrap > .head', '.hero'] },
-    { id: 'today',    label: 'Today',    parts: ['[aria-labelledby="today-title"]', '[aria-labelledby="prog-title"]'] },
+    { id: 'today',    label: 'Today',    parts: ['[aria-labelledby="today-title"]', '.js-upnext'] },
     { id: 'route',    label: 'Your route', parts: ['[aria-labelledby="route-title"]'] },
-    { id: 'goal',     label: 'Goal & skills', parts: ['[aria-labelledby="goal-title"]', '[aria-labelledby="quick-title"]'] },
+    { id: 'goal',     label: 'Progress & goal', parts: ['[aria-labelledby="prog-title"]', '[aria-labelledby="goal-title"]', '[aria-labelledby="quick-title"]'] },
     { id: 'levels',   label: 'All levels', parts: ['[aria-labelledby="levels-title"]', '.js-install'] },
     { id: 'library',  label: 'Library',  parts: ['#explore'] }
   ];

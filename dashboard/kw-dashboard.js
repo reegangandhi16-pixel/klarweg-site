@@ -333,6 +333,77 @@
     return Object.assign(base, { title: 'Reviews done', desc: review.total + ' saved · next ' + (review.next ? inDays(review.next) : 'soon'), href: ROOT + 'account/saved-words.html', done: true });
   }
 
+  /* ---------- coming up: next live class + Goethe B1 mock progress ----------
+     Read-only, signed in only, from routes the account already serves:
+       GET /consult/bookings    ₹100 demo / consultation (same as My Account)
+       GET /enrol/enrolments    live courses
+       GET /exam/v1/attempts    finished mock exams + Modelltest progress
+     Any that fails or is empty simply adds no row; the card hides when
+     there is nothing to show. */
+  var upnext = { state: 'idle', items: [] };
+  var TEACHERS = { 'reegan-gandhi': 'Reegan Gandhi' };
+  var MODULE_DE = { lesen: 'Lesen', hoeren: 'Hören', schreiben: 'Schreiben', sprechen: 'Sprechen' };
+  function istDate(date, slot) {
+    // date "2026-12-12", slot "19:00" in IST → ms
+    var p = String(date || '').split('-').map(Number), t = String(slot || '00:00').split(':').map(Number);
+    if (p.length !== 3 || p.some(isNaN)) return null;
+    return Date.UTC(p[0], p[1] - 1, p[2], (t[0] || 0) - 5, (t[1] || 0) - 30);
+  }
+  function whenText(ms) {
+    var d = new Date(ms), now = new Date();
+    var day = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    var time = d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+    if (day === 0) return 'Today, ' + time;
+    if (day === 1) return 'Tomorrow, ' + time;
+    return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + time;
+  }
+  function loadUpnext() {
+    var A = global.KWAuth;
+    if (!A || !A.request || !auth().authenticated || upnext.state === 'loading') return;
+    upnext.state = 'loading';
+    var get = function (p) { return A.request(p).catch(function () { return null; }); };
+    Promise.all([get('/consult/bookings'), get('/enrol/enrolments'), get('/exam/v1/attempts')]).then(function (r) {
+      var items = [], now = Date.now();
+      var bookings = (r[0] && r[0].ok && r[0].bookings) || [];
+      var next = bookings.filter(function (b) { return b.status === 'confirmed'; })
+        .map(function (b) { return { b: b, at: istDate(b.date, b.slotStart) }; })
+        .filter(function (x) { return x.at && x.at + 60 * 60000 > now; })
+        .sort(function (a, b) { return a.at - b.at; })[0];
+      if (next) items.push({ icon: ICON.clock, title: (next.b.kind === 'demo' ? 'Demo class' : 'Live consultation') + ' · ' + whenText(next.at),
+        desc: (TEACHERS[next.b.teacherId] || 'Your teacher') + ' · ' + (next.b.durationMinutes || 30) + ' min', href: ROOT + 'live-classes.html?demo_ref=' + encodeURIComponent(next.b.ref) + '#demo' });
+      var pend = bookings.filter(function (b) { return b.status === 'pending' || b.status === 'review'; })[0];
+      if (!next && pend) items.push({ icon: ICON.clock, title: 'Booking ' + (pend.status === 'review' ? 'being checked' : 'waiting for payment'), desc: 'Reference ' + pend.ref, href: ROOT + 'live-classes.html?demo_ref=' + encodeURIComponent(pend.ref) + '#demo' });
+      ((r[1] && r[1].ok && r[1].enrolments) || []).filter(function (e) { return e.status === 'enrolled'; }).slice(0, 1).forEach(function (e) {
+        var start = e.startDate ? istDate(e.startDate, '00:00') : null;
+        items.push({ icon: ICON.book, title: e.courseTitle || 'Live course', desc: start && start > now ? 'Starts ' + whenText(start).replace(/, .*$/, '') : (e.schedule || 'Enrolled'), href: ROOT + 'live-classes.html?enrol_ref=' + encodeURIComponent(e.ref) + '#courses' });
+      });
+      var ex = r[2] && r[2].ok ? r[2] : null;
+      if (ex) {
+        var real = (ex.attempts || []).filter(function (a) { return !a.test_content && a.modules; });
+        var last = real[0], mp = ex.mock_progress;
+        var desc = '';
+        if (last) {
+          var parts = last.modules.filter(function (m) { return typeof m.points === 'number'; }).map(function (m) { return (MODULE_DE[m.module] || m.module) + ' ' + m.points + '/' + m.max_points; });
+          desc = 'Last: ' + (parts.join(' · ') || 'results pending');
+        } else desc = 'Timed like the real exam, all four modules';
+        if (mp || last) items.push({ icon: ICON.lesen, title: 'Goethe B1 mock' + (mp ? ' · ' + mp.completed + ' of ' + mp.total + ' done' : ''), desc: desc, href: ROOT + 'exam/index.html' });
+      }
+      upnext = { state: 'ok', items: items };
+      renderUpnext();
+    });
+  }
+  function renderUpnext() {
+    var card = $('.js-upnext');
+    if (!card) return;
+    var items = auth().authenticated ? upnext.items : [];
+    card.hidden = !items.length;
+    $('.js-upnext-list').innerHTML = items.map(function (k) {
+      return '<div class="task"><span class="ic">' + k.icon + '</span>' +
+        '<a class="body" href="' + esc(k.href) + '"><div class="tt">' + esc(k.title) + '</div><div class="td">' + esc(k.desc) + '</div></a>' +
+        '<span class="go">' + ICON.arrow + '</span></div>';
+    }).join('');
+  }
+
   /* ---------- goal ---------- */
   function renderGoal(S) {
     var P = profile(), box = $('.js-goal');
@@ -400,6 +471,7 @@
     renderGoal(S);
     renderLevels(level);
     renderQuick(level);
+    renderUpnext();
   }
   function setLevel(l) {
     if (!DATA[l]) return;
@@ -692,6 +764,7 @@
       global.KWAuth.refresh({ force: true }).then(function (st) {
         render();
         loadReview();
+        loadUpnext();
         if (st && st.authenticated && global.KWProgressSync) global.KWProgressSync.syncAll();
       }).catch(function () { render(); });
     }
@@ -699,6 +772,7 @@
     global.KWDashboard = {
       render: render,
       loadReview: loadReview,
+      loadUpnext: loadUpnext,
       // section label for a page path (clean or .html), once the explore index is loaded
       sectionOf: function (path) {
         if (!ex.rows) return '';

@@ -6731,9 +6731,11 @@
             gained > 0 ? 'Saved to your progress'
               : best > score ? 'Best score kept · ' + best + '/' + Q.length
               : 'Best score ' + best + '/' + Q.length),
-          el('div', { class: 'quiz-reco' },
+          // Some chapters have no recommendation for every score band: show none, never "undefined".
+          reco ? el('div', { class: 'quiz-reco' },
             el('div', { class: 'eyebrow', style: 'margin-bottom:8px' }, 'Recommendation'),
-            el('p', { class: 'lede', style: 'font-size:16px', html: reco })),
+            el('p', { class: 'lede', style: 'font-size:16px', html: reco })) : null,
+          mistakeWords(Q, chosen),
           el('button', { class: 'btn btn-soft btn-small', style: 'margin-top:20px', onclick: () => { score = 0; idx = 0; chosen = []; showQ(); } }, 'Retake quiz'),
           // Post-submission only: the review is created after the result,
           // never while a question is open.
@@ -6743,6 +6745,58 @@
     }
     showQ();
     return card;
+  }
+
+  /* ---- Quiz mistakes → spaced review ----
+     Chapter words that appear in the questions the learner got wrong
+     (question, right answer or explanation). Offered, never saved on its
+     own: one button adds them to the account's Saved Words, where
+     account/review.html brings each back on its spaced schedule. */
+  function mistakeWords(Q, chosen) {
+    const strip = (h) => String(h || '').replace(/<[^>]*>/g, ' ');
+    const wrongText = Q.map((q, i) => (Number.isInteger(chosen[i]) && chosen[i] !== q.answer)
+      ? strip(q.q) + ' ' + strip((q.options || [])[q.answer]) + ' ' + strip(q.explain) : '').join(' ');
+    if (!wrongText.trim()) return null;
+    const seen = Object.create(null);
+    const words = (C.vocab || []).filter((w) => {
+      const de = String(w.de || '').trim();
+      if (de.length < 3 || seen[de]) return false;
+      const re = new RegExp('(^|[^\\p{L}])' + de.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'u');
+      if (!re.test(wrongText)) return false;
+      seen[de] = true; return true;
+    }).slice(0, 8);
+    if (!words.length) return null;
+    const box = el('div', { class: 'card', style: 'margin-top:20px;text-align:left' },
+      el('div', { class: 'eyebrow', style: 'margin-bottom:8px' }, 'Words from your mistakes'),
+      el('p', { style: 'margin:0 0 12px', html: words.map((w) => '<span class="de">' + vocabTerm(w.art, w.de) + '</span>').join(' · ') }));
+    const signedIn = !!(window.KWAuth && KWAuth.isAuthenticated());
+    if (!signedIn || !window.KW_Account) {
+      box.appendChild(el('a', { class: 'btn btn-soft btn-small', href: savedWordsLoginUrl() }, 'Sign in to review these later'));
+      return box;
+    }
+    const todo = words.filter((w) => !state.saved[w.de]);
+    if (!todo.length) { box.appendChild(el('p', { class: 'muted', style: 'margin:0' }, 'Already in your review.')); return box; }
+    const typeMap = { Noun: 'noun', Verb: 'verb', Adjective: 'adjective', Adverb: 'adverb' };
+    const btn = el('button', { class: 'btn btn-primary btn-small', type: 'button' }, 'Add ' + todo.length + (todo.length === 1 ? ' word' : ' words') + ' to review');
+    btn.addEventListener('click', () => {
+      btn.disabled = true; btn.textContent = 'Adding…';
+      Promise.all(todo.map((w) => KW_Account.Saved.add({
+        de: vocabTerm(w.art, w.de), en: w.en, type: typeMap[(w.pos || '').split(' ')[0]] || 'noun',
+        level: (CHAPTER.phase || 'A1').slice(0, 2), gender: w.gender || null, ipa: w.ipa || null
+      }).then((res) => {
+        if (res && res.ok) { state.saved[w.de] = true; if (res.word) savedWordIds[w.de] = res.word.id; }
+        return !!(res && res.ok);
+      }).catch(() => false))).then((oks) => {
+        save();
+        const n = oks.filter(Boolean).length;
+        try { drawVocab(); } catch (e) { /* vocabulary section not on this page */ }
+        try { refreshSavedCount(); } catch (e) {}
+        btn.textContent = n === todo.length ? 'Added to your review' : n + ' of ' + todo.length + ' added · try again';
+        btn.disabled = n === todo.length;
+      });
+    });
+    box.appendChild(btn);
+    return box;
   }
 
   // ---- Summary (auto) ----

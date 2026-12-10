@@ -327,11 +327,17 @@ select.pill-btn{appearance:none;-webkit-appearance:none;padding-right:36px;backg
 .viewer iframe{flex:1;width:100%;border:0;display:block;background:var(--canvas)}
 .viewer iframe{transition:opacity var(--dur-base) var(--ease)}
 .viewer.blank iframe{opacity:0}
+/* App look: no title bar above the page (owner 2026-12-10). The bar stays in the
+   markup for the script, but only its thin loading line shows, at the very top. */
+.viewer{position:relative}
+.vbar{position:absolute;top:0;left:0;right:0;z-index:2;height:0;min-height:0;padding:0;border:0;overflow:visible}
+.vbar > :not(.vload){display:none!important}
+.vbar .vload{top:0;bottom:auto}
 html.viewing .main{padding:0}
 html.viewing .main > .wrap,html.viewing .main > .topbar{display:none}
 @media (max-width:899px){
   .viewer{height:calc(100vh - var(--tab-h) - env(safe-area-inset-bottom));height:calc(100dvh - var(--tab-h) - env(safe-area-inset-bottom))}
-  .vbar{padding:8px;min-height:56px;padding-top:calc(8px + env(safe-area-inset-top))}
+  .viewer{padding-top:env(safe-area-inset-top)}
   html.viewing body{overflow:hidden}
 }
 

@@ -249,7 +249,7 @@
     $('.js-st-done').textContent = S.done + ' / ' + S.total;
     $('.js-st-prog').textContent = String(S.prog);
     $('.js-st-words').textContent = String(S.words);
-    $('.js-st-xp').textContent = String(S.xp);
+    $('.js-st-left').textContent = String(S.total - S.done);
   }
 
   /* ---------- today ---------- */

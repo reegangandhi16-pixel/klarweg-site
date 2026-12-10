@@ -126,6 +126,7 @@
       if (hit && b.length > bestLen) { best = b; bestLen = b.length; }
     });
     links.forEach(function (a) {
+      if ((a.getAttribute('href') || '').charAt(0) === '#') return;   // in-page tabs (Library) are marked by the pager
       var p = rel(a.href);
       if (!path) { if (p != null && kind(p) === 'home') a.setAttribute('aria-current', 'page'); return; }
       if (best != null && p != null && bare(p).replace(/(index)?(\.html)?$/, '') === best) a.setAttribute('aria-current', 'page');

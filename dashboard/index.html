@@ -339,6 +339,36 @@ html.viewing .main > .wrap,html.viewing .main > .topbar{display:none}
   html.viewing body{overflow:hidden}
 }
 
+
+/* ---------- Phone: one screen at a time (kw-pager.js) ----------
+   Each swipe up snaps to the next full screen; long content scrolls
+   inside its own screen. Desktop keeps the two-column grid. */
+@media (max-width:899px){
+  html.paged,html.paged body{height:100%;overflow:hidden;overscroll-behavior:none}
+  html.paged .main{height:calc(100vh - var(--tab-h) - env(safe-area-inset-bottom));height:calc(100dvh - var(--tab-h) - env(safe-area-inset-bottom));padding:0;display:flex;flex-direction:column}
+  html.paged .topbar{position:relative;margin:0;flex:none}
+  html.paged .main > .wrap{flex:1;min-height:0;max-width:none;margin:0;display:flex}
+  html.paged .main > .wrap > :not(.pager){display:none}
+  .pager{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .pager::-webkit-scrollbar{display:none}
+  .screen{height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overscroll-behavior-y:auto;scrollbar-width:none;
+    padding:24px 36px 24px 16px}
+  .screen::-webkit-scrollbar{display:none}
+  .screen-in{min-height:100%;display:flex;flex-direction:column;gap:16px;justify-content:center;max-width:560px;margin:0 auto}
+  #scr-route .screen-in,#scr-library .screen-in,#scr-levels .screen-in{justify-content:flex-start}
+  .screen .head{margin-bottom:0}
+  .screen .card{margin:0}
+  .screen .reveal{opacity:1;transform:none}
+  .swipe-hint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--ink-tertiary);margin-top:8px}
+  .swipe-hint svg{width:16px;height:16px}
+  .pager-dots{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;gap:0}
+  .pager-dots button{width:24px;height:28px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer}
+  .pager-dots span{width:6px;height:6px;border-radius:var(--r-full);background:var(--hairline-strong);transition:height var(--dur-base) var(--ease),background var(--dur-base) var(--ease)}
+  .pager-dots [aria-current] span{height:20px;background:var(--accent)}
+  html.viewing .pager-dots{display:none}
+  html.paged.viewing .main > .wrap{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
   .reveal{opacity:1;transform:none}
@@ -458,7 +488,7 @@ html.viewing .main > .wrap,html.viewing .main > .topbar{display:none}
                 <div class="stat"><span class="muted">Chapters done</span><b class="js-st-done">0</b></div>
                 <div class="stat"><span class="muted">In progress</span><b class="js-st-prog">0</b></div>
                 <div class="stat"><span class="muted">Words learned</span><b class="js-st-words">0</b></div>
-                <div class="stat"><span class="muted">XP earned</span><b class="js-st-xp">0</b></div>
+                <div class="stat"><span class="muted">Chapters left</span><b class="js-st-left">0</b></div>
               </div>
             </div>
           </section>
@@ -521,11 +551,11 @@ html.viewing .main > .wrap,html.viewing .main > .topbar{display:none}
 </div>
 
 <nav class="tabs" aria-label="Main">
-  <a href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a class="js-tab-home" href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</a>
   <a class="js-path-link" href="../a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/></svg>Path</a>
-  <a href="../account/saved-words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Words</a>
   <a href="../practice/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Practice</a>
   <a href="../exam/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>Exam</a>
+  <a class="js-tab-library js-explore-link" href="#explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5 3.8-1 3 15.4-3.8 1z"/></svg>Library</a>
 </nav>
 
 <!-- Onboarding: four questions, then a summary. Stored on this device only. -->
@@ -606,7 +636,8 @@ html.viewing .main > .wrap,html.viewing .main > .topbar{display:none}
 <script src="../kw-roadmap-progress.js?v=2"></script>
 <script src="../kw-progress-sync.js?v=1"></script>
 <script src="kw-dashboard-data.js?v=1"></script>
-<script src="kw-dashboard.js?v=3"></script>
-<script src="kw-app-viewer.js?v=2"></script>
+<script src="kw-dashboard.js?v=4"></script>
+<script src="kw-app-viewer.js?v=3"></script>
+<script src="kw-pager.js?v=1"></script>
 </body>
 </html>

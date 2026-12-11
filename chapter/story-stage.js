@@ -1314,7 +1314,8 @@
       });
     });
   }
-  window.KW_StoryStage = { mount: mountStage, refresh: tryMount, castFor, personSVG };
+  // css: lets a page that mounts a stage itself (homepage, public/kw-home-stage.js) add the stylesheet.
+  window.KW_StoryStage = { mount: mountStage, refresh: tryMount, css: injectCSS, castFor, personSVG };
   tryMount();
   new MutationObserver(() => tryMount()).observe(document.documentElement, { childList: true, subtree: true });
 })();

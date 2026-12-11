@@ -32,6 +32,8 @@
     var split = doc.createElement('div');
     split.className = 'story-split kw-home-proxy';
     split.hidden = true;
+    // [hidden] alone loses to .story-split { display } rules: keep it out of sight and out of layout.
+    split.style.cssText = 'position:absolute!important;left:-9999px!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important';
     split.setAttribute('aria-hidden', 'true');
     split.innerHTML = '<div class="story-left"></div><div class="story-right"><div class="story-thread"></div><div class="story-controls"></div></div>';
     var thread = split.querySelector('.story-thread');

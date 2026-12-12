@@ -38,7 +38,7 @@ body { background: var(--bg-canvas); }
 .kg .de { font-family: var(--font-german); font-style: italic; font-weight: 500; color: var(--ink-primary); }
 .kg .hi { font-family: 'Noto Sans Devanagari', var(--font-ui); font-style: normal; color: var(--ink-primary); }
 .kg .tr { color: var(--ink-tertiary); }
-.kg-summary { margin: 0 0 24px; padding: 24px; border-radius: var(--r-lg); background: var(--bg-warm); border: 1px solid var(--hairline-light); }
+.kg-summary { margin: 0 0 24px; padding: 24px; border-radius: var(--r-lg); background: var(--kw-mint, #f2f5ef); border: 1px solid var(--kw-border, #dce5df); }
 .kg-summary > p:first-child { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-tertiary); margin: 0 0 12px; }
 .kg-summary ul { margin: 0; }
 .kg-summary li:last-child { margin-bottom: 0; }
@@ -74,7 +74,8 @@ body { background: var(--bg-canvas); }
 .kg-course .facts li { font-family: var(--font-mono); font-size: 13px; color: var(--ink-tertiary); margin: 0; }
 .kg-course .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .kg-course .btn { text-decoration: none; min-height: 44px; }
-.kg-course .btn-primary { color: #fff; }
+.kg-course .btn-primary { background-color: var(--kw-forest, var(--accent)); color: #fff; }
+.kg-course .btn-primary:hover { background-color: var(--kw-forest-hover, #173d39); box-shadow: var(--kw-card-shadow, var(--shadow-soft)); }
 .kg-course .btn-secondary { color: var(--ink-primary); }
 .kg-sources { font-size: 15px; }
 .kg-sources li { font-size: 15px; }

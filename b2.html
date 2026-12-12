@@ -329,12 +329,12 @@ body.mobile-nav-open { overflow: hidden; }
   cursor: pointer;
 }
 .btn-primary {
-  background: var(--coral);
+  background: var(--kw-forest, #1f4e4a);
   color: #fff;
 }
 .btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 12px 28px rgba(229,90,63,0.22);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 12px 28px rgba(31,78,74,0.22);
 }
 .btn-primary:active { transform: translateY(0); }
 .btn-primary.btn-cta-green { background: var(--cta-green); }
@@ -401,9 +401,9 @@ body.mobile-nav-open { overflow: hidden; }
   inset: -10% -10% auto -10%;
   height: 600px;
   background:
-    radial-gradient(ellipse 50% 60% at 30% 0%, rgba(234, 88, 12, 0.06), transparent 65%),
+    radial-gradient(ellipse 50% 60% at 30% 0%, rgba(31, 78, 74, 0.06), transparent 65%),
     radial-gradient(ellipse 40% 60% at 80% 10%, rgba(24, 95, 165, 0.045), transparent 60%),
-    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(255, 248, 236, 1), transparent 70%);
+    radial-gradient(ellipse 70% 80% at 50% 0%, #F2F5EF, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -966,15 +966,13 @@ body.mobile-nav-open { overflow: hidden; }
   overflow: hidden;
   transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
 }
-/* Level accent — ties this level's own pricing card to its account/roadmap
-   color, so A1 and C2 read as two chapters of one system, not two
-   unrelated pages. Lifetime spans every level, so it stays neutral. */
+/* Brand accent on the B2 pricing card. */
 .price-card:not(.center)::before {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 4px;
-  background: var(--lvl-b2);
+  background: var(--kw-forest, #1f4e4a);
 }
 .price-card.center {
   background: linear-gradient(160deg, var(--bg-surface) 0%, var(--bg-warm) 100%);

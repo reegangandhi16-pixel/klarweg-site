@@ -92,7 +92,7 @@ section { padding: 88px 0; }
   font: inherit; font-weight: 600; color: var(--accent);
   text-decoration: underline; text-underline-offset: 3px;
 }
-.link-btn:hover { color: var(--coral-text); }
+.link-btn:hover { color: #173d39; }
 .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .de-italic { font-family: var(--font-german); font-style: italic; font-weight: 500; }
 .accent { font-family: var(--font-german); font-style: italic; font-weight: 500; }
@@ -228,8 +228,8 @@ body.mobile-nav-open { overflow: hidden; }
   transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease), border-color var(--dur-fast) var(--ease);
   border: 1px solid transparent; min-height: 44px; cursor: pointer;
 }
-.btn-primary { background: var(--coral); color: #fff; }
-.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 12px 28px rgba(229,90,63,0.22); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 12px 28px rgba(31,78,74,0.22); }
 .btn-primary:active { transform: translateY(0); }
 /* Brand CTA green (homepage primary CTA colour) — "Try Chapter 1 free" only. */
 .btn-primary.btn-cta-green { background: var(--cta-green); }

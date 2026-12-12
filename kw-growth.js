@@ -234,11 +234,53 @@
 
   /* ---------- one prompt at a time ---------- */
   var active = null;
-  function busy() { return !!active; }
+  /* The first-visit page guide (public/kw-tour.js) has priority. */
+  function tourOpen() { var c = d.querySelector('.kw-tour-card'); return !!(c && c.getBoundingClientRect().height > 0); }
+  function busy() { return !!active || tourOpen(); }
+  /* First visit to a chapter / the dashboard: the guide starts a moment
+     after the page renders. Give it up to 10 s to appear, then wait for it
+     to close. Pages without a pending guide go after 0.6 s. */
+  function whenTourSettled(fn) {
+    var id = isChapter ? 'chapter' : (isDashboard ? 'dashboard' : '');
+    if (!id || get('kw-tour:' + id)) return w.setTimeout(fn, 600);
+    var t0 = Date.now();
+    var iv = w.setInterval(function () {
+      if (tourOpen()) { w.clearInterval(iv); afterTour(fn); }
+      else if (Date.now() - t0 > 10e3 || get('kw-tour:' + id)) { w.clearInterval(iv); fn(); }
+    }, 500);
+  }
+  /* Wait until the guide is closed (checked every 1.5 s), then run fn. */
+  function afterTour(fn) {
+    if (!tourOpen()) return fn();
+    var iv = w.setInterval(function () { if (!tourOpen()) { w.clearInterval(iv); fn(); } }, 1500);
+  }
+  /* Chapter pages have a fixed bottom bar (.kw-fbar: back / Next chapter).
+     Corner cards sit above it instead of covering it. */
+  function liftAboveBottomBar(node) {
+    if (!node.classList.contains('kwg-card') && !node.classList.contains('kwg-cookie')) return;
+    var raf = 0;
+    function place() {
+      raf = 0;
+      if (!node.parentNode) { w.removeEventListener('scroll', onMove); w.removeEventListener('resize', onMove); return; }
+      var bar = d.querySelector('.kw-fbar');   // added by kw-chapter-focus.js, possibly after us
+      if (!bar) { node.style.bottom = ''; return; }
+      var cs = w.getComputedStyle(bar), r = bar.getBoundingClientRect();
+      var visible = cs.position === 'fixed' && cs.display !== 'none' && cs.visibility !== 'hidden' &&
+        parseFloat(cs.opacity) > 0.1 && r.height > 0 && r.top > w.innerHeight / 2 && r.top < w.innerHeight;
+      node.style.bottom = visible ? Math.round(w.innerHeight - r.top + 12) + 'px' : '';
+    }
+    function onMove() { if (!raf) raf = w.requestAnimationFrame(place); }
+    w.addEventListener('scroll', onMove, { passive: true });
+    w.addEventListener('resize', onMove);
+    place();
+    w.setTimeout(onMove, 800); w.setTimeout(onMove, 2500);
+    node.style.transition = 'bottom 240ms cubic-bezier(.16,1,.3,1),transform 400ms cubic-bezier(.16,1,.3,1),opacity 400ms cubic-bezier(.16,1,.3,1)';
+  }
   function show(node, onClose) {
     styles();
     active = { node: node, onClose: onClose };
     d.body.appendChild(node);
+    liftAboveBottomBar(node);
     var anim = node.classList.contains('kwg-backdrop') ? node : node;
     if (reduced) anim.classList.add('kwg-in');
     else w.requestAnimationFrame(function () { w.requestAnimationFrame(function () { anim.classList.add('kwg-in'); }); });
@@ -548,7 +590,11 @@
      ORCHESTRATION
      ============================================================ */
   var queue = [];
-  function next() { if (busy()) return; var f = queue.shift(); if (f && !f()) next(); }
+  function next() {
+    if (active) return;
+    if (tourOpen()) { if (queue.length) afterTour(next); return; }
+    var f = queue.shift(); if (f && !f()) next();
+  }
   function start() {
     if (isPrivate || !d.body) return;
     watchAccess();
@@ -567,7 +613,8 @@
       return;
     }
 
-    var asked = cookieBanner(false);
+    var asked = !consent();
+    whenTourSettled(function () { cookieBanner(false); });
     if (marketing) offerBar();
 
     if (isChapter) {

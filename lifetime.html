@@ -7,19 +7,19 @@
 <script src="public/audio/kw-audio-engine.js?v=5" defer></script>
 <script src="public/audio/kw-tts-config.js?v=3" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learn German from A1 to C2. One payment.</title>
+<title>All of German, A1 to C2. Pay once.</title>
 <meta name="description" content="Learn German from A1 to C2 with one payment of ₹4,999: Hindi-first explanations, audio for every word and Klarweg AI feedback. 7-day money-back guarantee.">
 <link rel="canonical" href="https://klarweg.co/lifetime">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Klarweg">
-<meta property="og:title" content="Learn German from A1 to C2. One payment.">
+<meta property="og:title" content="All of German, A1 to C2. Pay once.">
 <meta property="og:description" content="One payment, every level from A1 to C2, no renewals. Try Chapter 1 free first. 7-day money-back guarantee.">
 <meta property="og:url" content="https://klarweg.co/lifetime">
 <meta property="og:image" content="https://klarweg.co/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Learn German from A1 to C2. One payment.">
+<meta name="twitter:title" content="All of German, A1 to C2. Pay once.">
 <meta name="twitter:description" content="One payment, every level from A1 to C2, no renewals. Try Chapter 1 free first.">
 <meta name="twitter:image" content="https://klarweg.co/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,89 +48,241 @@
 </script>
 <style>
   /* Landing page only. Tokens come from site.css. */
+  /* v2 "jackpot" landing. Every animation is CSS, loops like a GIF and stops
+     under prefers-reduced-motion. Gold = reward colour; CTAs stay dark green. */
+  :root { --gold: #E9C46A; --gold-deep: #B8892B; --deep: #163A37; --mint: #8FD9B6; --red: #B91C1C; }
+  body { background: var(--bg-page, #FAFAF7); }
   .lp-nav .nav-inner { justify-content: space-between; }
-  .lp-hero { padding: 80px 0 64px; }
-  .lp-hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
-  .lp-hero h1 { margin: 16px 0 24px; }
-  .lp-hindi { margin-top: 12px !important; font-family: 'Noto Sans Devanagari', var(--font-ui); font-size: 17px; color: var(--ink-secondary); margin: 0 0 24px; line-height: 1.6; }
-  .lp-price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 8px; }
-  .lp-price-amount { font-family: var(--font-display); font-size: 48px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink-primary); line-height: 1; }
-  .lp-price-note { font-size: 14px; color: var(--ink-secondary); }
-  .lp-price-note s { color: var(--ink-tertiary); }
-  .lp-buy { background: var(--accent); color: #fff; }
-  .lp-buy:hover { background: #163A37; box-shadow: 0 12px 32px -8px rgba(31,78,74,0.44); transform: translateY(-1px); }
-  .lp-trust { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--ink-secondary); }
-  .lp-trust li::before { content: "✓"; color: var(--accent); font-weight: 600; margin-right: 8px; }
 
-  .lp-demo { background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 36px; box-shadow: var(--shadow-card); }
-  .lp-demo-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-tertiary); }
-  .lp-sentence { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 36px; line-height: 1.3; margin: 16px 0 24px; }
-  .lp-sentence .de { cursor: pointer; border-bottom: 1px dashed transparent; transition: border-color var(--dur-fast, 150ms) var(--ease); }
-  .lp-sentence .de:hover, .lp-sentence .de:focus-visible { border-bottom-color: currentColor; outline: none; }
-  .de.r-subject { color: var(--g-subject); }
-  .de.r-verb { color: var(--g-verb); }
-  .de.r-object { color: var(--g-object); }
-  .de.r-article { color: var(--g-article, #B45309); }
-  .lp-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-secondary); }
-  .lp-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: var(--c); vertical-align: middle; }
-  .lp-demo-hint { font-size: 14px; color: var(--ink-secondary); margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--hairline); }
+  /* ---------- offer ribbon ---------- */
+  .lp-ribbon { position: relative; overflow: hidden; background: var(--deep); color: #fff; text-align: center; font-size: 14px; padding: 9px 16px; }
+  .lp-ribbon strong { color: var(--gold); font-weight: 600; }
+  .lp-ribbon .cd { font-family: var(--font-mono); background: rgba(255,255,255,0.1); border-radius: 6px; padding: 2px 8px; margin-left: 6px; white-space: nowrap; }
+  .lp-ribbon::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.14) 50%, transparent 70%); transform: translateX(-100%); animation: shine 4s ease-in-out infinite; }
 
-  .lp-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
-  .lp-feature { background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: var(--r-md); padding: 24px; }
-  .lp-feature h3 { font-size: 17px; font-weight: 600; margin: 0 0 8px; color: var(--ink-primary); }
-  .lp-feature p { font-size: 15px; line-height: 1.6; color: var(--ink-secondary); margin: 0; }
-  .lp-feature .num { font-family: var(--font-mono); font-size: 12px; color: var(--ink-tertiary); display: block; margin-bottom: 12px; }
+  /* ---------- hero ---------- */
+  .lp-hero { padding: 40px 0 32px; }
+  .lp-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .lp-hero h1 { margin: 12px 0 14px; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05; }
+  .lp-hero .lede { margin: 0 0 6px; font-size: 18px; }
+  .lp-hindi { font-family: 'Noto Sans Devanagari', var(--font-ui); font-size: 16px; color: var(--ink-secondary); margin: 0 0 18px; line-height: 1.6; }
 
-  .lp-compare { width: 100%; max-width: 760px; margin: 48px auto 0; border-collapse: collapse; background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: var(--r-md); overflow: hidden; }
-  .lp-compare th, .lp-compare td { padding: 12px 24px; text-align: left; border-bottom: 1px solid var(--hairline); font-size: 15px; }
-  .lp-compare th { font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-tertiary); font-weight: 500; }
-  .lp-compare td:last-child, .lp-compare th:last-child { text-align: right; }
-  .lp-compare tr.total td { font-weight: 600; color: var(--ink-primary); }
-  .lp-compare tr.lifetime td { background: rgba(31,78,74,0.06); font-weight: 600; color: var(--accent); border-bottom: 0; }
+  .lp-price { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 4px; }
+  .lp-was { position: relative; font-family: var(--font-display); font-size: 26px; color: var(--ink-tertiary); }
+  .lp-was::after { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 3px; background: var(--red); border-radius: 2px; transform-origin: left; transform: scaleX(0); animation: strike 600ms 400ms cubic-bezier(.6,0,.2,1) forwards; }
+  .lp-now { font-family: var(--font-display); font-size: 58px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink-primary); line-height: 1; opacity: 0; animation: pop 700ms 900ms cubic-bezier(.2,1.6,.4,1) forwards; }
+  .lp-stamp { display: inline-block; background: var(--gold); color: var(--deep); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; padding: 6px 10px; border-radius: 8px; transform: rotate(-6deg) scale(0); animation: stamp 500ms 1400ms cubic-bezier(.2,1.8,.4,1) forwards, wobble 3s 2.4s ease-in-out infinite; box-shadow: 0 6px 18px -6px rgba(184,137,43,0.7); }
+  .lp-price-note { font-size: 14px; color: var(--ink-secondary); margin: 0 0 18px; }
 
-  .lp-who { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
-  .lp-who div { border-top: 2px solid var(--accent); padding-top: 16px; }
-  .lp-who h3 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
-  .lp-who p { font-size: 15px; color: var(--ink-secondary); line-height: 1.6; margin: 0; }
+  .lp-ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .lp-buy { position: relative; overflow: hidden; background: var(--accent); color: #fff; font-size: 17px; padding: 16px 28px; box-shadow: 0 10px 28px -10px rgba(31,78,74,0.6); animation: pulse 2.4s 2s ease-in-out infinite; }
+  .lp-buy::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%); transform: translateX(-100%); animation: shine 3s 1.5s ease-in-out infinite; }
+  .lp-buy:hover { background: var(--deep); transform: translateY(-1px); }
+  .lp-free { font-size: 15px; color: var(--accent); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+  .lp-trust { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--ink-secondary); }
+  .lp-trust li::before { content: "✓"; color: var(--g-object); font-weight: 700; margin-right: 6px; }
 
-  .lp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; counter-reset: s; }
-  .lp-steps li { list-style: none; background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: var(--r-md); padding: 24px; }
-  .lp-steps li::before { counter-increment: s; content: "0" counter(s); font-family: var(--font-mono); font-size: 12px; color: var(--ink-tertiary); display: block; margin-bottom: 12px; }
-  .lp-steps h3 { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
-  .lp-steps p { font-size: 15px; color: var(--ink-secondary); line-height: 1.6; margin: 0; }
+  /* ---------- jackpot unlock board ---------- */
+  .lp-board { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, #2A635E 0%, var(--deep) 70%); color: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 30px 60px -24px rgba(22,58,55,0.55); }
+  .lp-board-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
+  .lp-board-head .live { color: var(--mint); }
+  .lp-board-head .live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); margin-right: 6px; animation: blink 1.2s infinite; }
+  .lp-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .lp-lv { position: relative; border-radius: 12px; padding: 14px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); text-align: center; animation: unlock 9s infinite; animation-delay: calc(var(--i) * 0.35s); }
+  .lp-lv b { display: block; font-family: var(--font-display); font-size: 30px; line-height: 1; }
+  .lp-lv small { display: block; font-size: 12px; color: rgba(255,255,255,0.72); margin-top: 6px; }
+  .lp-lv .ic { position: absolute; top: 6px; right: 8px; font-size: 13px; }
+  .lp-lv .ic::before { content: "🔒"; animation: icon 9s infinite; animation-delay: calc(var(--i) * 0.35s); }
+  .lp-total { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(233,196,106,0.12); border: 1px solid rgba(233,196,106,0.4); border-radius: 12px; padding: 12px 14px; }
+  .lp-total .t { font-size: 14px; color: rgba(255,255,255,0.85); }
+  .lp-total .t strong { display: block; font-family: var(--font-display); font-size: 22px; color: var(--gold); }
+  .lp-total .y { text-align: right; font-size: 12px; color: rgba(255,255,255,0.7); }
+  .lp-total .y strong { display: block; font-size: 26px; color: #fff; font-family: var(--font-display); }
+  .lp-perks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .lp-perks span { font-size: 12px; padding: 5px 9px; border-radius: 999px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.9); opacity: 0; animation: chip 9s infinite; animation-delay: calc(2.4s + var(--i) * 0.15s); }
+  .confetti { position: absolute; inset: 0; pointer-events: none; }
+  .confetti i { position: absolute; top: -12px; left: var(--x); width: 7px; height: 11px; background: var(--c); border-radius: 2px; opacity: 0; animation: fall 9s infinite; animation-delay: calc(2.2s + var(--d)); }
 
-  .lp-faq { max-width: 760px; margin: 48px auto 0; border-top: 1px solid var(--hairline); }
+  /* ---------- features ---------- */
+  .lp-inside { padding: 36px 0 56px; }
+  .lp-inside-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; }
+  .lp-inside-head h2 { margin: 6px 0 0; }
+  .lp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .lp-card { min-width: 0; background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; transition: transform 200ms, box-shadow 200ms; }
+  .lp-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -18px rgba(14,14,16,0.3); }
+  .lp-vis { position: relative; height: 128px; border-radius: 12px; background: var(--bg-warm, #F4F1EA); overflow: hidden; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .lp-card h3 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+  .lp-card p { font-size: 13.5px; line-height: 1.5; color: var(--ink-secondary); margin: 0; }
+  .lp-card .tag { align-self: flex-start; margin-top: 8px; font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.06em; color: var(--g-object); background: rgba(46,125,50,0.1); border-radius: 999px; padding: 3px 8px; }
+
+  /* 1 · tap a word (live) */
+  .v-tap .lp-sentence { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 22px; margin: 0; }
+  .v-tap .de { cursor: pointer; border-bottom: 1px dashed currentColor; }
+  .de.r-subject { color: var(--g-subject); } .de.r-verb { color: var(--g-verb); } .de.r-object { color: var(--g-object); } .de.r-article { color: var(--g-article, #B45309); }
+  .v-tap .bub { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: var(--ink-primary); color: #fff; font-size: 12px; padding: 5px 10px; border-radius: 8px; white-space: nowrap; animation: bub 4s infinite; }
+  .v-tap .fin { position: absolute; bottom: 6px; left: 44%; font-size: 22px; animation: tap 4s infinite; }
+  /* 2 · colour grammar */
+  .v-col { flex-direction: column; gap: 8px; }
+  .v-col .row { display: flex; gap: 8px; font-family: var(--font-display); font-size: 21px; font-weight: 500; }
+  .v-col .row span { color: var(--ink-tertiary); animation: paint 5s infinite; }
+  .v-col .row span:nth-child(1) { --c: var(--g-subject); } .v-col .row span:nth-child(2) { --c: var(--g-verb); animation-delay: .5s; } .v-col .row span:nth-child(3) { --c: var(--g-object); animation-delay: 1s; }
+  .v-col .lab { display: flex; gap: 8px; font-size: 11px; font-family: var(--font-mono); }
+  .v-col .lab span { padding: 2px 7px; border-radius: 999px; color: #fff; background: var(--c); opacity: 0; animation: chip2 5s infinite; }
+  .v-col .lab span:nth-child(2) { animation-delay: .5s; } .v-col .lab span:nth-child(3) { animation-delay: 1s; }
+  /* 3 · audio */
+  .v-aud { gap: 4px; }
+  .v-aud .spk { font-size: 26px; margin-right: 10px; animation: beat 1s infinite; }
+  .v-aud i { width: 5px; border-radius: 3px; background: var(--accent); height: 12px; animation: wave 1s ease-in-out infinite; animation-delay: calc(var(--k) * -0.12s); }
+  .v-aud .w { position: absolute; bottom: 10px; font-size: 13px; color: var(--ink-secondary); font-family: var(--font-display); font-style: italic; }
+  /* 4 · AI feedback */
+  .v-ai { flex-direction: column; align-items: stretch; padding: 12px; gap: 6px; font-size: 14px; }
+  .v-ai .you { align-self: flex-end; background: #fff; border: 1px solid var(--hairline); border-radius: 10px 10px 2px 10px; padding: 6px 10px; }
+  .v-ai .you s { color: var(--red); text-decoration-thickness: 2px; animation: wrong 5s infinite; text-decoration-color: transparent; }
+  .v-ai .bot { align-self: flex-start; background: var(--accent); color: #fff; border-radius: 10px 10px 10px 2px; padding: 6px 10px; opacity: 0; animation: reply 5s infinite; }
+  .v-ai .bot b { color: var(--mint); }
+  /* 5 · picture vocab (real course images) */
+  .v-pic img { position: absolute; height: 100%; width: auto; max-width: 100%; object-fit: contain; opacity: 0; animation: slides 8s infinite; }
+  .v-pic img:nth-of-type(2) { animation-delay: 2s; } .v-pic img:nth-of-type(3) { animation-delay: 4s; } .v-pic img:nth-of-type(4) { animation-delay: 6s; }
+  .v-pic .cap { position: absolute; bottom: 8px; left: 8px; background: rgba(255,255,255,0.92); border-radius: 6px; font-size: 12px; padding: 2px 8px; font-family: var(--font-display); font-style: italic; }
+  .v-pic .cap span { display: none; } .v-pic .cap span { animation: capt 8s infinite; }
+  /* 6 · Hindi-first */
+  .v-hi { flex-direction: column; gap: 10px; font-size: 15px; }
+  .v-hi .hi { font-family: 'Noto Sans Devanagari', var(--font-ui); }
+  .v-hi .hi em, .v-hi .de2 em { font-style: normal; color: var(--g-verb); font-weight: 600; }
+  .v-hi .de2 { font-family: var(--font-display); font-size: 17px; animation: slidein 5s infinite; }
+  .v-hi .arr { font-size: 11px; color: var(--ink-tertiary); font-family: var(--font-mono); }
+  /* 7 · mock exams */
+  .v-ex { flex-direction: column; align-items: stretch; padding: 14px; gap: 7px; }
+  .v-ex .top { display: flex; justify-content: space-between; font-size: 12px; font-family: var(--font-mono); color: var(--ink-secondary); }
+  .v-ex .top b { color: var(--g-verb); }
+  .v-ex .bar { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .v-ex .bar span { width: 64px; color: var(--ink-secondary); }
+  .v-ex .bar i { flex: 1; height: 7px; border-radius: 4px; background: rgba(14,14,16,0.08); position: relative; overflow: hidden; }
+  .v-ex .bar i::after { content: ""; position: absolute; inset: 0; background: var(--g-object); transform-origin: left; transform: scaleX(0); animation: fill 6s infinite; animation-delay: var(--d); }
+  /* 8 · stories + PDFs */
+  .v-pdf .pg { position: absolute; width: 64px; height: 84px; background: #fff; border: 1px solid var(--hairline); border-radius: 6px; box-shadow: 0 6px 14px -8px rgba(0,0,0,0.3); padding: 8px 6px; animation: deal 6s infinite; }
+  .v-pdf .pg::before { content: ""; display: block; height: 6px; width: 70%; background: var(--accent); border-radius: 3px; margin-bottom: 6px; }
+  .v-pdf .pg::after { content: ""; display: block; height: 40px; background: repeating-linear-gradient(transparent 0 5px, rgba(14,14,16,0.12) 5px 7px); }
+  .v-pdf .pg:nth-child(1) { --r: -14deg; --x: -58px; } .v-pdf .pg:nth-child(2) { --r: 0deg; --x: 0px; animation-delay: .3s; } .v-pdf .pg:nth-child(3) { --r: 14deg; --x: 58px; animation-delay: .6s; }
+  .v-pdf .bdg { position: absolute; top: 8px; right: 8px; font-size: 11px; font-family: var(--font-mono); background: var(--gold); color: var(--deep); border-radius: 999px; padding: 2px 8px; font-weight: 600; }
+
+  /* ---------- receipt ---------- */
+  .lp-deal { padding: 64px 0; }
+  .lp-deal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .lp-receipt { background: #fff; border-radius: 14px; padding: 24px 26px; box-shadow: 0 24px 50px -28px rgba(14,14,16,0.35); border: 1px solid var(--hairline); font-size: 15px; position: relative; }
+  .lp-receipt h3 { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-tertiary); margin: 0 0 12px; font-weight: 500; }
+  .lp-receipt .ln { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--hairline); }
+  .lp-receipt .ln.sum { font-weight: 600; border-bottom: 0; }
+  .lp-receipt .ln.sum span:last-child { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; color: var(--ink-tertiary); }
+  .lp-receipt .ln.pay { margin-top: 6px; background: rgba(31,78,74,0.08); border-radius: 10px; padding: 12px; border: 0; color: var(--accent); font-weight: 700; font-size: 18px; }
+  .lp-receipt .paid { position: absolute; right: 18px; top: 16px; border: 2px solid var(--g-object); color: var(--g-object); font-weight: 700; font-size: 13px; padding: 3px 8px; border-radius: 6px; transform: rotate(8deg); letter-spacing: 0.08em; }
+
+  /* ---------- who / steps / faq ---------- */
+  .lp-who { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+  .lp-who div { background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 18px; }
+  .lp-who .e { font-size: 26px; }
+  .lp-who h3 { font-size: 16px; font-weight: 600; margin: 8px 0 6px; }
+  .lp-who p { font-size: 14px; color: var(--ink-secondary); line-height: 1.55; margin: 0; }
+  .lp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0 0; padding: 0; counter-reset: s; }
+  .lp-steps li { list-style: none; background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 18px; }
+  .lp-steps li::before { counter-increment: s; content: counter(s); display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; margin-bottom: 10px; }
+  .lp-steps h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+  .lp-steps p { font-size: 14px; color: var(--ink-secondary); line-height: 1.55; margin: 0; }
+  .lp-faq { max-width: 760px; margin: 28px auto 0; border-top: 1px solid var(--hairline); }
   .lp-faq details { border-bottom: 1px solid var(--hairline); }
-  .lp-faq summary { cursor: pointer; padding: 24px 0; font-size: 17px; font-weight: 500; color: var(--ink-primary); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .lp-faq summary { cursor: pointer; padding: 20px 0; font-size: 17px; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
   .lp-faq summary::-webkit-details-marker { display: none; }
-  .lp-faq summary::after { content: "+"; color: var(--ink-tertiary); font-weight: 400; }
+  .lp-faq summary::after { content: "+"; color: var(--ink-tertiary); }
   .lp-faq details[open] summary::after { content: "−"; }
-  .lp-faq details p { margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: var(--ink-secondary); }
+  .lp-faq details p { margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: var(--ink-secondary); }
+  .lp-final { background: radial-gradient(120% 120% at 50% 0%, #2A635E 0%, var(--deep) 70%); color: #fff; text-align: center; padding: 64px 0; }
+  .lp-final h2 { color: #fff; margin: 0 0 12px; }
+  .lp-final p { color: rgba(255,255,255,0.8); margin: 0 0 24px; font-size: 18px; }
+  .lp-final .lp-buy { background: var(--gold); color: var(--deep); }
+  .lp-final .lp-buy:hover { background: #F2D58A; }
+  .lp-final .lp-free { color: #fff; }
+  .lp-final .lp-ctas { justify-content: center; }
 
-  .lp-sticky { display: none; }
+  /* ---------- sticky buy bar (all screens) ---------- */
+  .lp-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 12px; align-items: center; justify-content: center;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(22,58,55,0.97); color: #fff; transform: translateY(110%); transition: transform 260ms cubic-bezier(0.16,1,0.3,1); }
+  .lp-sticky.show { transform: none; }
+  .lp-sticky .p { font-size: 13px; color: rgba(255,255,255,0.75); }
+  .lp-sticky .p strong { font-size: 18px; color: #fff; margin-right: 6px; }
+  .lp-sticky .p s { margin-right: 6px; }
+  .lp-sticky .p .cd { color: var(--gold); font-family: var(--font-mono); margin-left: 6px; }
+  .lp-sticky .btn { min-height: 44px; background: var(--gold); color: var(--deep); font-weight: 600; animation: none; box-shadow: none; padding: 10px 20px; font-size: 15px; }
+
+  /* ---------- keyframes ---------- */
+  @keyframes shine { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  @keyframes strike { to { transform: scaleX(1); } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.4); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes stamp { to { transform: rotate(-6deg) scale(1); } }
+  @keyframes wobble { 0%, 85%, 100% { transform: rotate(-6deg) scale(1); } 90% { transform: rotate(-2deg) scale(1.12); } 95% { transform: rotate(-9deg) scale(1.05); } }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 10px 28px -10px rgba(31,78,74,0.6), 0 0 0 0 rgba(31,78,74,0.35); } 50% { box-shadow: 0 10px 28px -10px rgba(31,78,74,0.6), 0 0 0 10px rgba(31,78,74,0); } }
+  @keyframes blink { 50% { opacity: .2; } }
+  @keyframes unlock { 0%, 4% { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); transform: none; }
+    8% { transform: scale(1.08); background: rgba(233,196,106,0.3); border-color: var(--gold); box-shadow: 0 0 24px rgba(233,196,106,0.55); }
+    12%, 92% { transform: none; background: rgba(143,217,182,0.14); border-color: rgba(143,217,182,0.55); box-shadow: none; } 100% { background: rgba(255,255,255,0.06); } }
+  @keyframes icon { 0%, 6% { content: "🔒"; } 7%, 92% { content: "✅"; } 100% { content: "🔒"; } }
+  @keyframes chip { 0% { opacity: 0; transform: translateY(6px); } 4%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+  @keyframes fall { 0% { opacity: 0; transform: translateY(0) rotate(0); } 1% { opacity: 1; } 22% { opacity: 1; transform: translateY(420px) rotate(540deg); } 23%, 100% { opacity: 0; transform: translateY(420px); } }
+  @keyframes bub { 0%, 30% { opacity: 0; transform: translate(-50%, 6px); } 38%, 85% { opacity: 1; transform: translate(-50%, 0); } 95%, 100% { opacity: 0; } }
+  @keyframes tap { 0%, 20% { transform: translate(20px, 20px); opacity: 0; } 28% { transform: none; opacity: 1; } 32% { transform: scale(.85); } 36%, 85% { transform: none; opacity: 1; } 95%, 100% { opacity: 0; } }
+  @keyframes paint { 0%, 10% { color: var(--ink-tertiary); } 18%, 85% { color: var(--c); } 100% { color: var(--ink-tertiary); } }
+  @keyframes chip2 { 0%, 14% { opacity: 0; transform: translateY(4px); } 22%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes beat { 50% { transform: scale(1.15); } }
+  @keyframes wave { 0%, 100% { height: 10px; } 50% { height: calc(14px + var(--k) * 4px); } }
+  @keyframes wrong { 0%, 25% { text-decoration-color: transparent; } 32%, 100% { text-decoration-color: var(--red); } }
+  @keyframes reply { 0%, 38% { opacity: 0; transform: translateY(6px); } 46%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes slides { 0% { opacity: 0; transform: scale(.92); } 5%, 25% { opacity: 1; transform: none; } 30%, 100% { opacity: 0; } }
+  @keyframes slidein { 0%, 20% { opacity: 0; transform: translateX(-10px); } 30%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes fill { 0%, 10% { transform: scaleX(0); } 45%, 88% { transform: scaleX(var(--v)); } 100% { transform: scaleX(0); } }
+  @keyframes deal { 0% { transform: translate(0, 60px) rotate(0); opacity: 0; } 12%, 85% { transform: translate(var(--x), 0) rotate(var(--r)); opacity: 1; } 100% { transform: translate(0, 60px); opacity: 0; } }
+
   @media (max-width: 960px) {
-    .lp-hero-grid { grid-template-columns: 1fr; gap: 48px; }
-    .lp-features { grid-template-columns: 1fr 1fr; }
+    .lp-hero-grid, .lp-deal-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .lp-who { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 640px) {
-    .lp-hero { padding: 48px 0 64px; }
-    .lp-price-amount { font-size: 40px; }
-    .lp-sentence { font-size: 28px; }
-    .lp-demo { padding: 24px; }
-    .lp-features, .lp-who, .lp-steps { grid-template-columns: 1fr; }
-    .lp-compare th, .lp-compare td { padding: 12px 16px; }
-    /* Buy bar for phones: appears once the hero button has scrolled away. */
-    .lp-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; gap: 12px; align-items: center; justify-content: space-between;
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(250,250,247,0.96); border-top: 1px solid var(--hairline);
-      transform: translateY(110%); transition: transform 240ms cubic-bezier(0.16,1,0.3,1); }
-    .lp-sticky.show { transform: none; }
-    .lp-sticky .p { font-size: 14px; color: var(--ink-secondary); }
-    .lp-sticky .p strong { display: block; font-size: 18px; color: var(--ink-primary); }
-    .lp-sticky .btn { min-height: 44px; }
-    body { padding-bottom: 80px; }
+    .lp-ribbon { font-size: 13px; padding: 8px 10px; }
+    .lp-hero { padding: 22px 0 20px; }
+    .lp-hero .lede { font-size: 16px; }
+    .lp-now { font-size: 46px; }
+    .lp-was { font-size: 22px; }
+    .lp-buy { width: 100%; justify-content: center; }
+    .lp-ctas { flex-direction: column; align-items: stretch; text-align: center; }
+    .lp-board { padding: 16px; }
+    .lp-lv { padding: 10px 6px; } .lp-lv b { font-size: 24px; }
+    .lp-grid { gap: 10px; }
+    .lp-card { padding: 10px; }
+    .lp-vis { height: 104px; }
+    .lp-card h3 { font-size: 14.5px; }
+    .lp-card p { font-size: 12.5px; }
+    .v-tap .lp-sentence { font-size: 17px; }
+    .v-col .row { font-size: 16px; gap: 5px; }
+    .v-ai { font-size: 12px; padding: 8px; }
+    .v-hi { font-size: 13px; } .v-hi .de2 { font-size: 14px; }
+    .v-ex { padding: 8px; gap: 4px; } .v-ex .top { font-size: 10px; } .v-ex .bar span { width: 54px; font-size: 10.5px; }
+    .v-col .lab { flex-wrap: wrap; justify-content: center; gap: 4px; font-size: 9.5px; }
+    .lp-price { gap: 8px 12px; }
+    .lp-who, .lp-steps { grid-template-columns: 1fr; }
+    .lp-sticky .p s { display: none; }
+    body { padding-bottom: 72px; }
   }
-  @media (prefers-reduced-motion: reduce) { .lp-sticky { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .lp-now, .lp-perks span, .v-ai .bot, .v-col .lab span, .v-hi .de2, .v-tap .bub { opacity: 1 !important; }
+    .lp-stamp { transform: rotate(-6deg); }
+    .lp-was::after, .v-ex .bar i::after { transform: none; }
+    .lp-lv .ic::before { content: "✅"; }
+    .v-pic img:first-of-type { opacity: 1; } .v-pic .cap span:first-child { display: inline; }
+    .v-pdf .pg { transform: translateX(var(--x)) rotate(var(--r)); }
+    .confetti, .v-tap .fin { display: none; }
+  }
+  /* Animations pause while a block is off screen (saves battery). */
+  .lp-paused, .lp-paused *, .lp-paused *::before, .lp-paused *::after { animation-play-state: paused !important; }
 </style>
 <link rel="stylesheet" href="public-design.css?v=2">
 <script id="kw-analytics">(function(w,d,id){function load(){if(w.__kwClarity)return;w.__kwClarity=1;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(w,d,"clarity","script",id);}var ok=false;try{ok=w.localStorage.getItem("kw-consent")==="granted"}catch(e){}if(ok)load();else w.addEventListener("kw:consent",function(e){if(e.detail==="granted")load();});})(window,document,"zqd2s25jwm");</script>
@@ -140,7 +292,8 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Focused nav: logo + login only, so the page has one job. -->
+<div class="lp-ribbon" role="note">🎉 <strong>Year-end offer:</strong> all 6 levels for the price of one, <strong>save 83%</strong><span class="cd" data-cd hidden></span></div>
+
 <nav class="nav lp-nav" aria-label="Main navigation">
   <div class="nav-inner">
     <a href="./" class="nav-logo" aria-label="Klarweg home">Klarweg</a>
@@ -150,135 +303,202 @@
 
 <main id="main" tabindex="-1">
 
-<!-- ========== HERO ========== -->
+<!-- ========== HERO: price + jackpot board ========== -->
 <section class="lp-hero">
   <div class="container lp-hero-grid">
     <div>
       <span class="eyebrow">Klarweg Lifetime · A1 → C2</span>
-      <h1 class="display-xl">Learn German from A1 to C2. <span class="accent">One payment.</span></h1>
-      <p class="lede">Every level, every chapter and every future update for ₹4,999 — explained the way a Hindi speaker thinks, with audio for every word and Goethe-style practice.</p>
-      <p class="lp-hindi" lang="hi">एक बार पेमेंट, A1 से C2 तक पूरा कोर्स — कोई renewal नहीं।</p>
+      <h1 class="display-xl">All of German, A1 to C2. <span class="accent">Pay once.</span></h1>
+      <p class="lede">258 chapters, audio for every word, Klarweg AI feedback and 11 B1 mock exams. Yours for good.</p>
+      <p class="lp-hindi" lang="hi">एक बार पेमेंट, A1 से C2 तक पूरा कोर्स, कोई renewal नहीं।</p>
 
       <div class="lp-price">
-        <span class="lp-price-amount">₹4,999</span>
-        <span class="lp-price-note">one time · <s>₹30,994</s> as six separate levels</span>
+        <span class="lp-was" aria-label="was ₹30,994">₹30,994</span>
+        <span class="lp-now">₹4,999</span>
+        <span class="lp-stamp">SAVE 83%</span>
       </div>
+      <p class="lp-price-note">One time. No renewals, no expiry. Six levels bought separately cost ₹30,994.</p>
 
-      <div class="hero-ctas" style="margin-top: 24px;">
-        <a href="./#pricing" class="btn btn-primary lp-buy" data-kw-buy="LIFETIME" id="lp-hero-buy">Get Lifetime access
+      <div class="lp-ctas">
+        <a href="./#pricing" class="btn btn-primary lp-buy" data-kw-buy="LIFETIME" id="lp-hero-buy">Unlock everything now
           <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M11 7L7 3M11 7L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="chapter/chapter-a1-1-alphabet" class="btn btn-secondary">Try Chapter 1 free</a>
+        <a href="chapter/chapter-a1-1-alphabet" class="lp-free">or try Chapter 1 free</a>
       </div>
-
       <ul class="lp-trust">
         <li>7-day money-back guarantee</li>
-        <li>UPI, cards and net banking</li>
-        <li>No renewals, no expiry</li>
+        <li>UPI, cards, net banking, PayPal</li>
+        <li>Phone and laptop, progress synced</li>
       </ul>
     </div>
 
-    <!-- Live product: the real word popup, not a screenshot. -->
-    <div class="lp-demo" aria-labelledby="lp-demo-label">
-      <span class="lp-demo-label" id="lp-demo-label">Try it · tap any word</span>
-      <p class="lp-sentence sentence" lang="de" data-sentence="Der Lehrer erklärt die Grammatik.">
-        <span class="de r-article c-nom" data-word="der" tabindex="0" role="button">Der</span>
-        <span class="de r-subject c-nom" data-word="lehrer" tabindex="0" role="button">Lehrer</span>
-        <span class="de r-verb" data-word="erklärt" tabindex="0" role="button">erklärt</span>
-        <span class="de r-article c-akk" data-word="die" tabindex="0" role="button">die</span>
-        <span class="de r-object c-akk" data-word="grammatik" tabindex="0" role="button">Grammatik</span>.
-      </p>
-      <div class="lp-legend">
-        <span style="--c: var(--g-subject)">Subject</span>
-        <span style="--c: var(--g-verb)">Verb</span>
-        <span style="--c: var(--g-object)">Object</span>
+    <div class="lp-board js-anim" aria-label="What Lifetime unlocks">
+      <div class="confetti" aria-hidden="true">
+        <i style="--x:8%;--c:#E9C46A;--d:0s"></i><i style="--x:18%;--c:#8FD9B6;--d:.2s"></i><i style="--x:29%;--c:#fff;--d:.05s"></i>
+        <i style="--x:40%;--c:#E9C46A;--d:.3s"></i><i style="--x:52%;--c:#8FD9B6;--d:.1s"></i><i style="--x:63%;--c:#fff;--d:.35s"></i>
+        <i style="--x:74%;--c:#E9C46A;--d:.15s"></i><i style="--x:85%;--c:#8FD9B6;--d:.25s"></i><i style="--x:93%;--c:#fff;--d:.4s"></i>
       </div>
-      <p class="lp-demo-hint">Every German word in the course works like this: meaning in Hindi and English, pronunciation, audio and why it takes that form.</p>
+      <div class="lp-board-head"><span>Your Lifetime unlock</span><span class="live">opening</span></div>
+      <div class="lp-levels">
+        <div class="lp-lv" style="--i:0"><span class="ic" aria-hidden="true"></span><b>A1</b><small>47 chapters</small></div>
+        <div class="lp-lv" style="--i:1"><span class="ic" aria-hidden="true"></span><b>A2</b><small>35 chapters</small></div>
+        <div class="lp-lv" style="--i:2"><span class="ic" aria-hidden="true"></span><b>B1</b><small>35 + 11 mock exams</small></div>
+        <div class="lp-lv" style="--i:3"><span class="ic" aria-hidden="true"></span><b>B2</b><small>69 chapters</small></div>
+        <div class="lp-lv" style="--i:4"><span class="ic" aria-hidden="true"></span><b>C1</b><small>43 chapters</small></div>
+        <div class="lp-lv" style="--i:5"><span class="ic" aria-hidden="true"></span><b>C2</b><small>29 chapters</small></div>
+      </div>
+      <div class="lp-total">
+        <div class="t">Total value<strong><s>₹30,994</s></strong></div>
+        <div class="y">You pay once<strong>₹4,999</strong></div>
+      </div>
+      <div class="lp-perks" aria-label="Also included">
+        <span style="--i:0">🔊 Audio</span><span style="--i:1">🤖 Klarweg AI</span><span style="--i:2">🖼️ Picture words</span>
+        <span style="--i:3">📖 Stories</span><span style="--i:4">📄 PDFs</span><span style="--i:5">♾️ Future updates</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ========== WHAT YOU GET ========== -->
-<section class="section-warm" aria-labelledby="get-title">
+<!-- ========== EVERYTHING INSIDE (animated cards) ========== -->
+<section class="lp-inside section-warm" aria-labelledby="inside-title">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">What you get</span>
-      <h2 class="display-md" id="get-title">Everything in Klarweg, for good.</h2>
-      <p class="lede">Lifetime is not a separate, smaller course. It opens all of Klarweg's self-paced learning — the same chapters each level sells on its own.</p>
+    <div class="lp-inside-head">
+      <div><span class="eyebrow">Everything inside</span><h2 class="display-md" id="inside-title">8 things you get the moment you pay.</h2></div>
     </div>
-    <div class="lp-features">
-      <div class="lp-feature"><span class="num">01</span><h3>All six levels</h3><p>A1, A2, B1, B2, C1 and C2, built around the Goethe-Zertifikat syllabus. Start anywhere and move up at your own speed.</p></div>
-      <div class="lp-feature"><span class="num">02</span><h3>Grammar you can see</h3><p>Subject, verb, object and cases each have their own colour, so sentence structure stops being a guess.</p></div>
-      <div class="lp-feature"><span class="num">03</span><h3>Hindi-first explanations</h3><p>Grammar is explained from a Hindi speaker's point of view — where Hindi helps, and where it leads you wrong.</p></div>
-      <div class="lp-feature"><span class="num">04</span><h3>Audio for every word</h3><p>Tap any word or example sentence to hear it, with Hindi and English meanings alongside.</p></div>
-      <div class="lp-feature"><span class="num">05</span><h3>Klarweg AI feedback</h3><p>Write and speak in German and get feedback on what to fix, inside each chapter.</p></div>
-      <div class="lp-feature"><span class="num">06</span><h3>Practice and revision</h3><p>Exercises, stories, picture vocabulary, homework PDFs and Goethe-style B1 mock exams.</p></div>
-    </div>
-  </div>
-</section>
+    <div class="lp-grid">
+      <article class="lp-card js-anim">
+        <div class="lp-vis v-tap">
+          <span class="bub" aria-hidden="true">Hund · dog · कुत्ता 🔊</span>
+          <p class="lp-sentence sentence" lang="de" data-sentence="Der Hund trinkt Wasser.">
+            <span class="de r-article c-nom" data-word="der" tabindex="0" role="button">Der</span>
+            <span class="de r-subject c-nom" data-word="hund" tabindex="0" role="button">Hund</span>
+            <span class="de r-verb" data-word="trinkt" tabindex="0" role="button">trinkt</span>
+            <span class="de r-object" data-word="wasser" tabindex="0" role="button">Wasser</span>.
+          </p>
+          <span class="fin" aria-hidden="true">👆</span>
+        </div>
+        <h3>Tap any word</h3><p>Meaning in Hindi and English, audio and grammar, on every German word.</p><span class="tag">TRY IT HERE</span>
+      </article>
 
-<!-- ========== PRICE COMPARISON ========== -->
-<section aria-labelledby="price-title" style="padding: 88px 0;">
-  <div class="container">
-    <div class="section-head" style="text-align: center;">
-      <span class="eyebrow">The price</span>
-      <h2 class="display-md" id="price-title">Six levels for the price of one.</h2>
-      <p class="lede" style="margin-left: auto; margin-right: auto;">Each level can be bought on its own for two years of access. Lifetime covers all of them, with no expiry.</p>
+      <article class="lp-card js-anim">
+        <div class="lp-vis v-col" aria-hidden="true">
+          <div class="row"><span>Ich</span><span>lerne</span><span>Deutsch</span></div>
+          <div class="lab"><span style="--c:var(--g-subject)">subject</span><span style="--c:var(--g-verb)">verb</span><span style="--c:var(--g-object)">object</span></div>
+        </div>
+        <h3>Grammar in colour</h3><p>Subject, verb, object and cases each get a colour, so structure stops being a guess.</p>
+      </article>
+
+      <article class="lp-card js-anim">
+        <div class="lp-vis v-aud" aria-hidden="true">
+          <span class="spk">🔊</span>
+          <i style="--k:1"></i><i style="--k:3"></i><i style="--k:5"></i><i style="--k:2"></i><i style="--k:6"></i><i style="--k:4"></i><i style="--k:7"></i><i style="--k:3"></i><i style="--k:5"></i><i style="--k:2"></i><i style="--k:4"></i>
+          <span class="w">„Guten Morgen!“</span>
+        </div>
+        <h3>Audio for every word</h3><p>Native-speed audio for words and example sentences, with word-by-word highlight.</p>
+      </article>
+
+      <article class="lp-card js-anim">
+        <div class="lp-vis v-ai" aria-hidden="true">
+          <span class="you">Ich <s>habe</s> nach Berlin gefahren.</span>
+          <span class="bot">✨ Use <b>bin</b>: fahren takes sein.</span>
+        </div>
+        <h3>Klarweg AI checks you</h3><p>Write and speak German, get instant feedback on exactly what to fix.</p>
+      </article>
+
+      <article class="lp-card js-anim">
+        <div class="lp-vis v-pic" aria-hidden="true">
+          <img src="public/vocab-img/a1-1/apfel-400.webp" alt="" loading="lazy" width="400" height="300">
+          <img src="public/vocab-img/a1-1/hund-400.webp" alt="" loading="lazy" width="400" height="300">
+          <img src="public/vocab-img/a1-1/eis-400.webp" alt="" loading="lazy" width="400" height="300">
+          <img src="public/vocab-img/a1-1/buch-400.webp" alt="" loading="lazy" width="400" height="300">
+        </div>
+        <h3>Picture vocabulary</h3><p>Words come with pictures, so you remember the thing, not the translation.</p>
+      </article>
+
+      <article class="lp-card js-anim">
+        <div class="lp-vis v-hi" aria-hidden="true">
+          <span class="hi" lang="hi">मैं जर्मन <em>सीखता हूँ</em>।</span>
+          <span class="arr">verb moves to slot 2 ↓</span>
+          <span class="de2" lang="de">Ich <em>lerne</em> Deutsch.</span>
+        </div>
+        <h3>Explained for Hindi speakers</h3><p>Where Hindi helps you, and where it leads you wrong, in every chapter.</p>
+      </article>
+
+      <article class="lp-card js-anim">
+        <div class="lp-vis v-ex" aria-hidden="true">
+          <div class="top"><span>B1 TEST 4</span><b>⏱ 64:59</b></div>
+          <div class="bar"><span>Lesen</span><i style="--v:.9;--d:0s"></i></div>
+          <div class="bar"><span>Hören</span><i style="--v:.75;--d:.3s"></i></div>
+          <div class="bar"><span>Schreiben</span><i style="--v:.6;--d:.6s"></i></div>
+          <div class="bar"><span>Sprechen</span><i style="--v:.8;--d:.9s"></i></div>
+        </div>
+        <h3>11 B1 mock exams</h3><p>Goethe-style timed tests: reading, listening, writing and speaking.</p>
+      </article>
+
+      <article class="lp-card js-anim">
+        <div class="lp-vis v-pdf" aria-hidden="true">
+          <span class="pg"></span><span class="pg"></span><span class="pg"></span><span class="bdg">PDF</span>
+        </div>
+        <h3>Stories, quizzes and PDFs</h3><p>Animated stories, exercises, quizzes and printable homework for each chapter.</p>
+      </article>
     </div>
-    <table class="lp-compare">
-      <thead><tr><th scope="col">Level</th><th scope="col">Bought separately</th></tr></thead>
-      <tbody>
-        <tr><td>A1 · Foundations</td><td>₹1,999</td></tr>
-        <tr><td>A2 · Elementary</td><td>₹2,999</td></tr>
-        <tr><td>B1 · Intermediate</td><td>₹3,999</td></tr>
-        <tr><td>B2 · Upper intermediate</td><td>₹4,999</td></tr>
-        <tr><td>C1 · Advanced</td><td>₹7,999</td></tr>
-        <tr><td>C2 · Mastery</td><td>₹8,999</td></tr>
-        <tr class="total"><td>All six separately</td><td>₹30,994</td></tr>
-        <tr class="lifetime"><td>Klarweg Lifetime, A1 → C2</td><td>₹4,999</td></tr>
-      </tbody>
-    </table>
-    <div class="hero-ctas" style="justify-content: center; margin-top: 36px;">
-      <a href="./#pricing" class="btn btn-primary lp-buy" data-kw-buy="LIFETIME">Get Lifetime access
+    <div class="lp-ctas" style="justify-content: center; margin-top: 24px;">
+      <a href="./#pricing" class="btn btn-primary lp-buy" data-kw-buy="LIFETIME">Get all 8 for ₹4,999
         <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M11 7L7 3M11 7L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ========== WHO IT'S FOR ========== -->
-<section class="section-warm" aria-labelledby="who-title">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Who it's for</span>
-      <h2 class="display-md" id="who-title">Whatever is taking you to Germany.</h2>
+<!-- ========== THE DEAL ========== -->
+<section class="lp-deal" aria-labelledby="deal-title">
+  <div class="container lp-deal-grid">
+    <div>
+      <span class="eyebrow">The maths</span>
+      <h2 class="display-md" id="deal-title">Six levels for the price of one.</h2>
+      <p class="lede">Each level costs up to ₹8,999 on its own, for two years. Lifetime opens all six, plus every chapter and feature we add later, with no expiry.</p>
+      <ul class="lp-trust" style="margin-top: 20px;">
+        <li>Pay by UPI, card or net banking</li>
+        <li>Outside India? Pay in US dollars by PayPal</li>
+        <li>Full refund within 7 days, no questions</li>
+      </ul>
     </div>
-    <div class="lp-who">
-      <div><h3>Ausbildung and nursing</h3><p>Reach the B1 or B2 your employer or visa asks for, with workplace German along the way.</p></div>
-      <div><h3>Study in Germany</h3><p>Build towards the B2 and C1 that German universities and Studienkollegs expect.</p></div>
-      <div><h3>Family and spouse visa</h3><p>Start with A1 and get ready for the Start Deutsch 1 exam.</p></div>
-      <div><h3>Jobs and career</h3><p>Go past exam German to the C1 and C2 level that lets you work in German every day.</p></div>
+    <div class="lp-receipt">
+      <span class="paid" aria-hidden="true">−83%</span>
+      <h3>If you bought each level</h3>
+      <div class="ln"><span>A1 · Foundations</span><span>₹1,999</span></div>
+      <div class="ln"><span>A2 · Elementary</span><span>₹2,999</span></div>
+      <div class="ln"><span>B1 · Intermediate</span><span>₹3,999</span></div>
+      <div class="ln"><span>B2 · Upper intermediate</span><span>₹4,999</span></div>
+      <div class="ln"><span>C1 · Advanced</span><span>₹7,999</span></div>
+      <div class="ln"><span>C2 · Mastery</span><span>₹8,999</span></div>
+      <div class="ln sum"><span>All six separately</span><span>₹30,994</span></div>
+      <div class="ln pay"><span>Klarweg Lifetime, A1 → C2</span><span>₹4,999</span></div>
     </div>
   </div>
 </section>
 
-<!-- ========== HOW IT WORKS ========== -->
-<section aria-labelledby="how-title" style="padding: 88px 0;">
+<!-- ========== WHO + HOW ========== -->
+<section class="section-warm" aria-labelledby="who-title" style="padding: 64px 0;">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">How it works</span>
-      <h2 class="display-md" id="how-title">Three steps, then you're learning.</h2>
+    <span class="eyebrow">Who it's for</span>
+    <h2 class="display-md" id="who-title">Whatever is taking you to Germany.</h2>
+    <div class="lp-who">
+      <div><span class="e" aria-hidden="true">🩺</span><h3>Ausbildung and nursing</h3><p>Reach the B1 or B2 your employer or visa asks for.</p></div>
+      <div><span class="e" aria-hidden="true">🎓</span><h3>Study in Germany</h3><p>Build towards the B2 and C1 universities expect.</p></div>
+      <div><span class="e" aria-hidden="true">💍</span><h3>Family and spouse visa</h3><p>Start with A1 and get ready for Start Deutsch 1.</p></div>
+      <div><span class="e" aria-hidden="true">💼</span><h3>Jobs and career</h3><p>Go past exam German to C1 and C2 for daily work.</p></div>
     </div>
-    <ol class="lp-steps" style="padding: 0;">
-      <li><h3>Try Chapter 1 free</h3><p>No card and no signup. See whether the way Klarweg teaches works for you.</p></li>
-      <li><h3>Pay once</h3><p>₹4,999 by UPI, card or net banking. Learners outside India can pay in US dollars by PayPal.</p></li>
-      <li><h3>Learn A1 to C2</h3><p>Every level opens on your account at once, on phone and laptop, with your progress saved.</p></li>
+    <ol class="lp-steps">
+      <li><h3>Try Chapter 1 free</h3><p>No card, no signup. See if Klarweg's way of teaching works for you.</p></li>
+      <li><h3>Pay once</h3><p>₹4,999 by UPI, card or net banking, or US dollars by PayPal.</p></li>
+      <li><h3>Learn A1 to C2</h3><p>Every level opens on your account at once, on phone and laptop.</p></li>
     </ol>
   </div>
 </section>
 
 <!-- ========== FAQ ========== -->
-<section class="section-warm" aria-labelledby="faq-title">
+<section aria-labelledby="faq-title" style="padding: 64px 0;">
   <div class="container">
     <div class="section-head" style="text-align: center;">
       <span class="eyebrow">Questions</span>
@@ -286,7 +506,7 @@
     </div>
     <div class="lp-faq">
       <details><summary>Does Lifetime really mean lifetime?</summary><p>Yes. One payment of ₹4,999 gives you every level now, every chapter added later and every new feature, for as long as Klarweg exists. There is no renewal and no expiry.</p></details>
-      <details><summary>I'm a complete beginner. Is this for me?</summary><p>Yes. Start with A1, Chapter 1 — it begins with the alphabet and pronunciation. Chapter 1 is free, so you can try it before you pay.</p></details>
+      <details><summary>I'm a complete beginner. Is this for me?</summary><p>Yes. Start with A1, Chapter 1: it begins with the alphabet and pronunciation. Chapter 1 is free, so you can try it before you pay.</p></details>
       <details><summary>Are the explanations in Hindi?</summary><p>Grammar is explained from a Hindi speaker's point of view, and every word has its Hindi and English meaning. The interface is in English, and the German content is in German.</p></details>
       <details><summary>Does it work on my phone?</summary><p>Yes. Every chapter, word popup and audio button works on phone and laptop, and your progress is saved to your account.</p></details>
       <details><summary>What if it doesn't work for me?</summary><p>Email us within 7 days of buying and we'll refund you in full. You don't need to give a reason. See the <a href="refund-policy">refund policy</a>.</p></details>
@@ -297,27 +517,25 @@
 </section>
 
 <!-- ========== FINAL CTA ========== -->
-<section class="cta-band" style="padding: 88px 0;">
+<section class="lp-final">
   <div class="container">
-    <div class="inner">
-      <h2 class="display-md">Start German today. Finish it with Klarweg.</h2>
-      <p class="lede">A1 to C2 for <span>₹4,999</span>, once. Or try Chapter 1 first, free.</p>
-      <div class="hero-ctas">
-        <a href="./#pricing" class="btn btn-primary lp-buy" data-kw-buy="LIFETIME">Get Lifetime access
-          <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M11 7L7 3M11 7L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="chapter/chapter-a1-1-alphabet" class="btn btn-secondary">Try Chapter 1 free</a>
-      </div>
+    <h2 class="display-md">Start German today. Finish it with Klarweg.</h2>
+    <p>All six levels for <span>₹4,999</span>, once.<span data-cd-line hidden></span></p>
+    <div class="lp-ctas">
+      <a href="./#pricing" class="btn btn-primary lp-buy" data-kw-buy="LIFETIME">Unlock everything now
+        <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M11 7L7 3M11 7L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="chapter/chapter-a1-1-alphabet" class="lp-free">or try Chapter 1 free</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- Phone buy bar (shown after the hero button scrolls away). -->
+<!-- Buy bar (shown after the hero button scrolls away). -->
 <div class="lp-sticky" id="lp-sticky" aria-hidden="true">
-  <span class="p"><strong>₹4,999</strong>A1 → C2 · one time</span>
-  <a href="./#pricing" class="btn btn-primary lp-buy" data-kw-buy="LIFETIME" tabindex="-1">Get Lifetime</a>
+  <span class="p"><strong>₹4,999</strong><s>₹30,994</s>A1 → C2<span class="cd" data-cd hidden></span></span>
+  <a href="./#pricing" class="btn btn-primary lp-buy" data-kw-buy="LIFETIME" tabindex="-1">Unlock now</a>
 </div>
 
 <footer>
@@ -332,7 +550,7 @@
         <a href="terms">Terms</a>
         <a href="refund-policy">Refund Policy</a>
       </div>
-    </div>
+    <nav class="kw-social" aria-label="Klarweg on social media"><a class="kw-social-link kw-social-instagram" href="https://www.instagram.com/klarwegofficial/" target="_blank" rel="noopener noreferrer" aria-label="Klarweg on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="kw-social-link kw-social-facebook" href="https://www.facebook.com/klarweg" target="_blank" rel="noopener noreferrer" aria-label="Klarweg on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a class="kw-social-link kw-social-threads" href="https://www.threads.com/@klarwegofficial" target="_blank" rel="noopener noreferrer" aria-label="Klarweg on Threads (opens in a new tab)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a></nav></div>
   </div>
 </footer>
 
@@ -340,9 +558,34 @@
 (function () {
   var y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
+
+  /* Offer countdown: same deadline as kw-growth.js OFFER.endsAt.
+     After it passes, the countdown hides and only "save 83%" stays. */
+  var END = Date.parse('2026-12-31T23:59:59+05:30');
+  var cds = document.querySelectorAll('[data-cd]');
+  var line = document.querySelector('[data-cd-line]');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var ms = END - Date.now();
+    if (!(ms > 0)) { cds.forEach(function (e) { e.hidden = true; }); if (line) line.hidden = true; return false; }
+    var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    var txt = 'ends in ' + (d ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s % 60);
+    cds.forEach(function (e) { e.textContent = '⏳ ' + txt; e.hidden = false; });
+    if (line) { line.textContent = ' Year-end offer ' + txt + '.'; line.hidden = false; }
+    return true;
+  }
+  if (tick()) { var t = setInterval(function () { if (!tick()) clearInterval(t); }, 1000); }
+
+  if (!('IntersectionObserver' in window)) return;
+  /* Pause the looping animations while they are off screen. */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('lp-paused', !e.isIntersecting); });
+  });
+  document.querySelectorAll('.js-anim').forEach(function (el) { io.observe(el); });
+
   var bar = document.getElementById('lp-sticky');
   var hero = document.getElementById('lp-hero-buy');
-  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+  if (!bar || !hero) return;
   new IntersectionObserver(function (entries) {
     var away = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
     bar.classList.toggle('show', away);

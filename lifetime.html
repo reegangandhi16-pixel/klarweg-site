@@ -195,12 +195,12 @@
   .lp-faq summary::after { content: "+"; color: var(--ink-tertiary); }
   .lp-faq details[open] summary::after { content: "−"; }
   .lp-faq details p { margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: var(--ink-secondary); }
-  .lp-final { background: radial-gradient(120% 120% at 50% 0%, #2A635E 0%, var(--deep) 70%); color: #fff; text-align: center; padding: 64px 0; }
-  .lp-final h2 { color: #fff; margin: 0 0 12px; }
-  .lp-final p { color: rgba(255,255,255,0.8); margin: 0 0 24px; font-size: 18px; }
-  .lp-final .lp-buy { background: var(--gold); color: var(--deep); }
-  .lp-final .lp-buy:hover { background: #F2D58A; }
-  .lp-final .lp-free { color: #fff; }
+  /* Light band: the sitewide public-design.css paints main CTAs forest green
+     and headings dark, so this band stays light for contrast. */
+  .lp-final { background: radial-gradient(120% 120% at 50% 0%, #E7F0EE 0%, #F4F1EA 75%); text-align: center; padding: 64px 0; border-top: 1px solid var(--hairline); }
+  .lp-final h2 { margin: 0 0 12px; }
+  .lp-final p { color: var(--ink-secondary); margin: 0 0 24px; font-size: 18px; }
+  .lp-final p [data-cd-line] { color: var(--accent); font-weight: 600; }
   .lp-final .lp-ctas { justify-content: center; }
 
   /* ---------- sticky buy bar (all screens) ---------- */

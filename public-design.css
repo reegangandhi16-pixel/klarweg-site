@@ -5,6 +5,7 @@
     --kw-paper: #fafaf7;
     --kw-surface: #fff;
     --kw-mint: #f2f5ef;
+    --kw-mint-soft: #f8faf6;
     --kw-ink: #14231f;
     --kw-forest: #1f4e4a;
     --kw-forest-hover: #173d39;
@@ -15,6 +16,8 @@
   }
 
   body.kw-public-design:not(.kw-design-chapter) {
+    --bg-warm: var(--kw-mint);
+    --bg-warm-soft: var(--kw-mint-soft);
     background-color: var(--kw-paper);
     color: var(--kw-ink);
   }
@@ -97,6 +100,7 @@
     background-color: var(--kw-forest-hover);
     border-color: var(--kw-forest-hover);
     color: #fff;
+    box-shadow: var(--kw-card-shadow);
   }
 
   .kw-design-reading main :is(a.btn, a.lab-btn, .study-lab .lab-controls button):is(.secondary, .btn-secondary, .btn-ghost, .btn-outline),

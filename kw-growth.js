@@ -145,14 +145,14 @@
 
   /* ---------- styles ---------- */
   var CSS = [
-    ':root{--kwg-green:#1FA84B;--kwg-green-d:#178a3d;--kwg-teal:#1F4E4A;--kwg-ink:#0E0E10;--kwg-ink2:#5A5A60;--kwg-ink3:#9A9AA0;--kwg-line:rgba(14,14,16,.12);--kwg-ease:cubic-bezier(.16,1,.3,1)}',
+    ':root{--kwg-green:#1F4E4A;--kwg-green-d:#163A37;--kwg-gold:#E9C46A;--kwg-gold-d:#F2D58A;--kwg-teal:#1F4E4A;--kwg-ink:#0E0E10;--kwg-ink2:#5A5A60;--kwg-ink3:#9A9AA0;--kwg-line:rgba(14,14,16,.12);--kwg-ease:cubic-bezier(.16,1,.3,1)}',
     '.kwg,.kwg *{box-sizing:border-box}',
     '.kwg{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--kwg-ink);-webkit-font-smoothing:antialiased}',
     '.kwg a{color:inherit}',
     '.kwg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;border:1px solid transparent;transition:transform 150ms var(--kwg-ease),box-shadow 150ms var(--kwg-ease),background 150ms var(--kwg-ease);white-space:nowrap}',
     '.kwg-btn:focus-visible,.kwg-x:focus-visible,.kwg-link:focus-visible{outline:2px solid var(--kwg-ink);outline-offset:3px}',
-    '.kwg-yes{background:var(--kwg-green);color:#fff !important;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px rgba(31,168,75,.28)}',
-    '.kwg-yes:hover{background:var(--kwg-green-d);transform:translateY(-1px);box-shadow:0 1px 3px rgba(0,0,0,.1),0 12px 28px rgba(31,168,75,.32)}',
+    '.kwg-yes{background:var(--kwg-green);color:#fff !important;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px rgba(31,78,74,.28)}',
+    '.kwg-yes:hover{background:var(--kwg-green-d);transform:translateY(-1px);box-shadow:0 1px 3px rgba(0,0,0,.1),0 12px 28px rgba(31,78,74,.32)}',
     '.kwg-no{background:#fff;color:var(--kwg-ink2);border-color:rgba(14,14,16,.18)}',
     '.kwg-no:hover{color:var(--kwg-ink);border-color:rgba(14,14,16,.32)}',
     '.kwg-link{background:none;border:0;padding:8px;font:500 14px/1.2 Inter,system-ui,sans-serif;color:var(--kwg-ink3);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(14,14,16,.18)}',
@@ -183,8 +183,8 @@
     '.kwg-bar .kwg-pill{background:rgba(124,231,160,.16);color:#9BF0B8}',
     '.kwg-bar b{font-weight:700}',
     '.kwg-bar .kwg-was{color:rgba(255,255,255,.55)}',
-    '.kwg-bar-cta{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--kwg-green);color:#fff !important;font-weight:600;text-decoration:none;font-size:13px;transition:background 150ms var(--kwg-ease),transform 150ms var(--kwg-ease)}',
-    '.kwg-bar-cta:hover{background:var(--kwg-green-d);transform:translateY(-1px)}',
+    '.kwg-bar-cta{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--kwg-gold);color:#163A37 !important;font-weight:600;text-decoration:none;font-size:13px;transition:background 150ms var(--kwg-ease),transform 150ms var(--kwg-ease)}',
+    '.kwg-bar-cta:hover{background:var(--kwg-gold-d);transform:translateY(-1px)}',
     '.kwg-bar .kwg-x{top:50%;right:6px;transform:translateY(-50%);color:rgba(255,255,255,.7);width:36px;height:36px}',
     '.kwg-bar .kwg-x:hover{background:rgba(255,255,255,.1);color:#fff}',
     '.kwg-bar-end{color:#FFD58A;font-weight:600}',
@@ -216,7 +216,7 @@
 
     /* 4 + 5. corner cards (chapter offer, reminder) */
     '.kwg-card{position:fixed;right:20px;bottom:20px;z-index:2147483000;width:360px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--kwg-line);border-radius:18px;box-shadow:0 16px 48px rgba(14,14,16,.2);padding:24px 24px 16px;overflow:hidden}',
-    '.kwg-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--kwg-green),#7CE7A0)}',
+    '.kwg-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--kwg-green),var(--kwg-gold))}',
     '.kwg-card h3{margin:2px 32px 6px 0;font:600 19px/1.25 Fraunces,Georgia,serif;letter-spacing:-.01em}',
     '.kwg-card p{margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--kwg-ink2)}',
     '.kwg-card .kwg-price{margin:0 0 14px}',

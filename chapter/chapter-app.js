@@ -3374,8 +3374,12 @@
     const headwordEl = el('div', { class: 'word-pop-de', style: 'color:' + color });
     headwordEl.appendChild(germanWordSpans(t.w));
     const wordBlock = el('div', { class: 'wp-word-block' }, headwordEl);
-    if (t.pron) wordBlock.appendChild(el('div', { class: 'wp-pron', html: 'sounds like <em>' + t.pron + '</em>' + (t.ipa ? ' &middot; <span class="wp-ipa">[' + t.ipa + ']</span>' : '') }));
-    else if (t.ipa) wordBlock.appendChild(el('div', { class: 'wp-pron' }, el('span', { class: 'wp-ipa' }, '[' + t.ipa + ']')));
+    if (t.pron || t.ipa) {
+      const pronunciation = t.pron ? ['sounds like ', el('em', {}, t.pron)] : [];
+      const ipa = t.ipa ? el('span', { class: 'wp-ipa' }, '[' + t.ipa + ']') : null;
+      wordBlock.appendChild(el('div', { class: 'wp-pron' },
+        ...pronunciation, t.pron && ipa ? ' · ' : null, ipa));
+    }
     const header = el('div', { class: 'wp-header' }, wordBlock, audioBtn);
 
     // Big meaning + Hindi.

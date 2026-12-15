@@ -785,6 +785,19 @@ body.mobile-nav-open { overflow: hidden; }
   font-weight: 600;
 }
 
+/* ===== START HERE (Chapter 1, visitors without this level) — one calm
+   light-green outline marks the free way in. Locked cards stay neutral:
+   no red, a lock is enough. Owners never see this. ===== */
+.chapter-card.is-start {
+  border: 1.5px solid #8FCBA3;
+  background: #F6FBF7;
+}
+.chapter-card.is-start::before { display: none; }
+.chapter-card.is-start:hover {
+  border-color: #5FAE7C;
+  box-shadow: 0 8px 24px rgba(46, 125, 50, 0.08);
+}
+
 /* ===== LOCKED cards ===== */
 .chapter-card.locked {
   background: var(--bg-surface);
@@ -1877,7 +1890,7 @@ const B2_CHAPTER_HREFS = {
   68: 'chapter/chapter-b2-68-redemittel-fuer-diskussionen.html',
   69: 'chapter/chapter-b2-69-goethe-zertifikat-b2-final.html'
 };
-function renderChapterCard(chapter, levelCode, isLocked) {
+function renderChapterCard(chapter, levelCode, isLocked, isStart) {
   const numPadded   = String(chapter.n).padStart(2, '0');
   // Free Chapter 1 opens the real built chapter; locked cards scroll to pricing.
   const href        = isLocked ? '#pricing' : (chapter.href || B2_CHAPTER_HREFS[chapter.n] || '#pricing');
@@ -1899,7 +1912,7 @@ function renderChapterCard(chapter, levelCode, isLocked) {
   // ONE template. Free and locked share identical DOM structure;
   // every difference is carried by the parent modifier class + content slots.
   return `
-    <a class="chapter-card ${modifier}" href="${href}"${actionAttr} aria-label="${ariaLabel}">
+    <a class="chapter-card ${modifier}${isStart ? ' is-start' : ''}" href="${href}"${actionAttr} aria-label="${ariaLabel}">
       <div class="cc-top">
         <span class="cc-num">${levelCode} · ${numPadded}</span>
         ${topRight}
@@ -1927,7 +1940,7 @@ function renderRoadmap(level) {
 
     const cards = phaseChapters.map(c => {
       const isFree = c.n === 1 || ((!!c.href || !!B2_CHAPTER_HREFS[c.n]) && ownsLevel);
-      return renderChapterCard(c, level.code, !isFree);
+      return renderChapterCard(c, level.code, !isFree, c.n === 1 && !ownsLevel);
     }).join('');
 
     return `

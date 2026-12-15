@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><style id="kw-app-nav">@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
-<script type="speculationrules" id="kw-app-prefetch">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/account/*","/account","/exam/*","/exam","/admin/*","/report/*","/access/*","/api/*","/*\\?*","/*.pdf","/*.zip","/*.mp3"]}},{"not":{"selector_matches":"[download], [target=_blank], [rel~=nofollow], [data-kw-buy]"}}]},"eagerness":"moderate"}]}</script>
-
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Klarweg · Your Account</title>
@@ -253,10 +251,10 @@ footer .container > .kw-social { margin-top: 16px; }
 <body>
 <header class="topbar">
   <div class="container topbar-inner">
-    <a class="brand" href="../"><span class="dot"></span>Klarweg</a>
+    <a class="brand" href="../index.html"><span class="dot"></span>Klarweg</a>
     <nav class="topnav" aria-label="Main">
-      <a href="../courses">Courses</a>
-      <a href="saved-words" class="hide-sm">Saved words</a>
+      <a href="../courses.html">Courses</a>
+      <a href="saved-words.html" class="hide-sm">Saved words</a>
     </nav>
   </div>
 </header>
@@ -292,7 +290,7 @@ footer .container > .kw-social { margin-top: 16px; }
           <div class="field" id="f-login-password">
             <div class="label-row">
               <label for="login-password">Password</label>
-              <a class="forgot" href="forgot-password" id="login-forgot">Forgot password?</a>
+              <a class="forgot" href="forgot-password.html" id="login-forgot">Forgot password?</a>
             </div>
             <input id="login-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-password-err">
             <span class="err" id="login-password-err"></span>
@@ -442,7 +440,7 @@ footer .container > .kw-social { margin-top: 16px; }
             <div class="empty" id="learn-empty" hidden>
               <div class="t">No chapter progress yet</div>
               <p class="s" id="learn-empty-s">Your progress appears here as soon as you work through a chapter while signed in.</p>
-              <a class="btn btn-primary" id="learn-empty-link" href="../a1">Start learning</a>
+              <a class="btn btn-primary" id="learn-empty-link" href="../a1.html">Start learning</a>
             </div>
             <div class="stats">
               <div class="stat"><div class="v" id="stat-done">0</div><div class="l">Chapters completed</div></div>
@@ -500,7 +498,7 @@ footer .container > .kw-social { margin-top: 16px; }
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4"/></svg></span>
             <h2 id="live-title">Live classes</h2>
           </div>
-          <a class="card-note" href="../live-classes">Teachers and courses</a>
+          <a class="card-note" href="../live-classes.html">Teachers and courses</a>
         </div>
         <div id="live-list" aria-live="polite"></div>
       </section>
@@ -532,7 +530,7 @@ footer .container > .kw-social { margin-top: 16px; }
               <div class="d" id="sec-password-d">Change the password you use to sign in.</div>
             </div>
             <div class="links">
-              <a class="btn btn-quiet" id="link-reset" href="forgot-password" hidden>Reset by email</a>
+              <a class="btn btn-quiet" id="link-reset" href="forgot-password.html" hidden>Reset by email</a>
               <button class="btn btn-quiet" type="button" id="btn-pw" aria-controls="form-password" aria-expanded="false" hidden>Change password</button>
             </div>
             <form class="subform" id="form-password" novalidate hidden>
@@ -569,8 +567,8 @@ footer .container > .kw-social { margin-top: 16px; }
               <div class="d">Words you saved from chapters, and spaced review.</div>
             </div>
             <div class="links">
-              <a class="btn btn-quiet" href="saved-words">Saved words</a>
-              <a class="btn btn-quiet" href="review">Review</a>
+              <a class="btn btn-quiet" href="saved-words.html">Saved words</a>
+              <a class="btn btn-quiet" href="review.html">Review</a>
             </div>
           </div>
           <div class="row">
@@ -583,7 +581,7 @@ footer .container > .kw-social { margin-top: 16px; }
           <div class="row danger-zone" id="row-delete">
             <div class="row-body">
               <div class="n">Delete account</div>
-              <div class="d" id="delete-d">Want your account and its data deleted? <a href="../contact">Contact us</a> and we will do it for you.</div>
+              <div class="d" id="delete-d">Want your account and its data deleted? <a href="../contact.html">Contact us</a> and we will do it for you.</div>
             </div>
             <button class="btn btn-quiet" type="button" id="btn-delete" aria-controls="form-delete" aria-expanded="false" hidden>Delete account…</button>
             <form class="subform" id="form-delete" novalidate hidden>
@@ -1077,7 +1075,7 @@ footer .container > .kw-social { margin-top: 16px; }
     $('btn-delete').hidden = !canDelete;
     $('delete-d').innerHTML = canDelete
       ? 'Permanently delete your account and its learning data.'
-      : 'Want your account and its data deleted? <a href="../contact">Contact us</a> and we will do it for you.';
+      : 'Want your account and its data deleted? <a href="../contact.html">Contact us</a> and we will do it for you.';
     $('f-delete-password').hidden = !(o && o.signIn.password);
   }
 

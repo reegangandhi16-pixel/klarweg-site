@@ -94,6 +94,24 @@
     return esc(txt) + tags.map(function (n) { return ' <span class="kd-tag">' + esc(n) + '</span>'; }).join('');
   }
   function tagList(ls) { var o = []; (ls || []).forEach(function (l) { var n = lbName(l); if (n && o.indexOf(n) < 0) o.push(n); }); return o.map(function (n) { return '<span class="kd-tag">' + esc(n) + '</span>'; }).join(' '); }
+  /* verb pattern: jdm. (Dativ) / jdn. (Akkusativ) / jds. (Genitiv) / prepositions in their grammar colours */
+  var PREPS = /^(an|auf|aus|bei|durch|für|gegen|in|mit|nach|über|um|unter|von|vor|zu|zwischen|ab|hinter|neben|ohne|wegen|gegenüber)$/;
+  function frame(de) {
+    return de.split(/\s+/).map(function (t, i, a) {
+      var c = /^(jdm|jmdm|jemandem)\.?/.test(t) ? 'c-dat' : /^(jdn|jmdn|jemanden)\.?/.test(t) ? 'c-akk' : /^jds\.?/.test(t) ? 'c-gen'
+        : PREPS.test(t) ? 'r-prep' : i === a.length - 1 ? 'r-verb' : '';
+      return c ? '<span class="' + c + '">' + esc(t) + '</span>' : esc(t);
+    }).join(' ');
+  }
+  function synList(groups) {
+    return '<ul class="kd-syn">' + groups.map(function (g) {
+      return '<li>' + g.map(function (o) {
+        var tags = (o.lb || []).map(lbName).filter(Boolean);
+        var w = HAS[o.w] ? '<a href="?w=' + encodeURIComponent(o.w) + '" lang="de">' + esc(o.w) + '</a>' : '<span lang="de">' + esc(o.w) + '</span>';
+        return w + (tags.length ? ' <span class="kd-tag">' + esc(tags[0]) + '</span>' : '');
+      }).join('<span class="kd-dot"> · </span>') + '</li>';
+    }).join('') + '</ul><p class="kd-src">Synonyms: OpenThesaurus.de</p>';
+  }
   function moreList(items, cls, n) {         /* first n rows, the rest behind a quiet "Show all" */
     var rows = items.map(function (x, i) { return trRow(x, cls, i >= n); }).join('');
     return '<ul class="kd-ph">' + rows + '</ul>' + (items.length > n ? '<button type="button" class="kd-all" data-more>Show all ' + items.length + '</button>' : '');
@@ -106,7 +124,7 @@
   /* Full entries live in d/<letter>.json; fetched once per letter when a word is opened. */
   var SH = {}, HAS = {};
   function shard(k) {
-    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=6').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=7').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     return SH[k];
   }
   function head(e) { return (e.g && ART[e.g] ? '<span class="kd-art">' + ART[e.g] + '</span> ' : '') + '<span class="' + role(e) + '">' + esc(e.w) + '</span>'; }
@@ -128,7 +146,7 @@
     var g = [];
     if (e.pos === 'NOUN' && e.g) g.push('<b>Gender</b> <span class="de"><span class="kd-art">' + ART[e.g] + '</span> ' + esc(e.w) + '</span>');
     var fa = e.fa || {};
-    if (e.cmp) g.push('<b>Comparison</b> <span class="de"><span class="r-adj">' + esc(e.cmp[0]) + '</span> · <span class="r-adj">' + esc(e.cmp[1]) + '</span></span>');
+    if (e.cmp) g.push('<b>Comparison</b> <span class="de"><span class="r-adjective">' + esc(e.cmp[0]) + '</span> · <span class="r-adjective">' + esc(e.cmp[1]) + '</span></span>');
     if (e.npl && !e.pl) g.push('<b>Plural</b> <span class="kd-npl">usually no plural</span>');
     else if (e.pl) g.push('<b>Plural</b> <span class="de"><span class="kd-art">die</span> <span class="r-object">' + esc(e.pl) + '</span></span>' + say(fa[e.pl], 'die ' + e.pl) +
       (e.npl ? ' <span class="kd-npl">rare' + (e.pln ? ': ' + esc(e.pln.charAt(0).toLowerCase() + e.pln.slice(1)) : '') + '</span>' : (e.pln ? ' <span class="kd-npl">' + esc(e.pln) + '</span>' : '')));
@@ -169,6 +187,10 @@
       (g.length ? '<div class="kd-gram">' + g.join(' · ') + '</div>' : '') +
       '<ol class="kd-senses">' + senses + '</ol>' +
       ((e.more || []).length ? '<p class="kd-more"><b>More English</b> ' + e.more.map(enTerm).join('; ') + '</p>' : '') + conj +
+      ((e.fr || []).length ? '<section class="kd-sec" aria-label="How to use"><h3>How to use</h3><ul class="kd-ph kd-fr">' + e.fr.map(function (x) {
+        return '<li><p class="de" lang="de">' + frame(x.de) + '</p><p class="en">' + enTerm(x.en) + '</p></li>'; }).join('') +
+        '</ul><p class="kd-src"><span class="c-dat">jdm.</span> = jemandem (Dativ) · <span class="c-akk">jdn.</span> = jemanden (Akkusativ) · etw. = etwas</p></section>' : '') +
+      ((e.sy || []).length ? '<section class="kd-sec" aria-label="Synonyms"><h3>Synonyms</h3>' + synList(e.sy) + '</section>' : '') +
       ((e.ph || []).length ? '<section class="kd-sec" aria-label="Phrases"><h3>Phrases and idioms</h3>' + moreList(e.ph, 'kd-phr', 6) + '</section>' : '') +
       ((e.dx || []).length ? '<section class="kd-sec" aria-label="More example sentences"><h3>More example sentences</h3>' + moreList(e.dx, 'kd-exr', 3) + '</section>' : '') +
       ((e.cp || []).length ? '<section class="kd-sec" aria-label="Compounds"><h3>Compounds</h3><p class="kd-cp">' + e.cp.map(function (c) { return HAS[c] ? '<a href="?w=' + encodeURIComponent(c) + '" lang="de">' + esc(c) + '</a>' : '<span lang="de">' + esc(c) + '</span>'; }).join('') + '</p></section>' : '') +
@@ -191,7 +213,7 @@
   $('kd-try').innerHTML = 'Try: ' + ['Zug', 'stehen', 'ging', 'ghar', 'घर', 'book', 'Häuser'].map(function (w) { return '<button type="button">' + w + '</button>'; }).join('');
   $('kd-try').addEventListener('click', function (ev) { if (ev.target.tagName === 'BUTTON') { $('kd-q').value = ev.target.textContent; run(ev.target.textContent); } });
 
-  fetch('index.json?v=6').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+  fetch('index.json?v=7').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     d.forEach(function (r) { HAS[r.w] = 1; });
     D = d.map(function (r) { return { w: r.w, pos: r.p, g: r.g, lv: r.lv, forms: r.f, k: r.k, m: r.m, s: r.s, i: r.i }; }); build();
     var lv = D.filter(function (e) { return e.lv; }).length;

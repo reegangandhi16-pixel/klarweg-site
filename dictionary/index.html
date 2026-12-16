@@ -81,6 +81,33 @@
 }
 @media (prefers-reduced-motion: reduce) { .kd-try button:hover { transform: none; } }
 </style>
+<style>
+/* Grammar colours: the same word-class colours the chapter vocabulary cards use (chapter.css .r-*, POS_ROLE in chapter-app.js). */
+.kd { --kd-noun: var(--g-object, #2E7D32); --kd-verb: var(--g-verb, #DC2626); --kd-adj: var(--g-adjective, #F59E0B); --kd-adv: var(--g-adverb, #06B6D4);
+  --kd-prep: var(--g-preposition, #CA8A04); --kd-pron: var(--g-subject, #185FA5); --kd-art: var(--g-article, #B45309); }
+.r-object { color: var(--kd-noun); } .r-verb { color: var(--kd-verb); } .r-adjective { color: var(--kd-adj); } .r-adverb { color: var(--kd-adv); }
+.r-preposition { color: var(--kd-prep); } .r-subject { color: var(--kd-pron); } .r-article, .kd-art { color: var(--kd-art); } .r-conjunction { color: var(--ink-secondary); }
+.kd-say { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 -8px; padding: 0; border: 0; background: none; color: var(--ink-tertiary); border-radius: var(--r-full); cursor: pointer; vertical-align: middle; transition: color var(--dur-fast) var(--ease); }
+.kd-say svg { width: 18px; height: 18px; }
+.kd-say:hover, .kd-say[data-state="playing"] { color: #1F4E4A; }
+.kd-say[data-state="loading"] { opacity: 0.5; }
+.kd-say:focus-visible { outline: 2px solid #1F4E4A; outline-offset: -4px; }
+.kd-head .kd-say { width: 48px; height: 48px; margin: 0; background: var(--bg-elevated); color: #1F4E4A; align-self: center; }
+.kd-head .kd-say svg { width: 22px; height: 22px; }
+.kd-conj { margin: 24px 0 0; padding: 0; }
+.kd-conj h3 { font: 500 11px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-tertiary); margin: 0 0 8px; }
+.kd-conj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.kd-conj table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.kd-conj caption { text-align: left; font: 600 13px var(--font-ui); color: var(--ink-secondary); padding: 0 0 4px; }
+.kd-conj td { padding: 0 4px; height: 44px; border-bottom: 1px solid var(--hairline-light); }
+.kd-conj td.p { width: 88px; font-family: var(--font-german); font-style: italic; }
+.kd-conj td.f { font-family: var(--font-german); font-style: italic; font-weight: 500; font-size: 17px; }
+.kd-conj td.s { width: 36px; text-align: right; }
+.kd-perf { margin: 12px 0 0; font-size: 15px; color: var(--ink-secondary); }
+.kd-perf .f { font-family: var(--font-german); font-style: italic; font-weight: 500; font-size: 17px; }
+.kd-src { margin: 8px 0 0; font-size: 12px; color: var(--ink-tertiary); }
+@media (max-width: 760px) { .kd-conj-grid { grid-template-columns: 1fr; } }
+</style>
 <!-- KW-LD:start (scripts/seo-ld.mjs) -->
 <script type="application/ld+json">
 {
@@ -185,7 +212,7 @@
 </section>
 
 </main>
-<script src="dictionary.js?v=1" defer></script>
+<script src="dictionary.js?v=2" defer></script>
 
 <!-- ========== FOOTER (canonical) ========== -->
 

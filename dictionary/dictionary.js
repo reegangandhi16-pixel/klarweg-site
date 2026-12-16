@@ -10,6 +10,25 @@
       .replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u').normalize('NFKD').replace(/[̀-ͯ]/g, '').trim();
   };
   var ART = { m: 'der', f: 'die', n: 'das' };
+  /* Word-class colours, as on the chapter vocabulary cards (chapter-app.js POS_ROLE). */
+  var ROLE = { NOUN: 'r-object', PROPN: 'r-object', NUM: 'r-object', VERB: 'r-verb', AUX: 'r-verb', ADJ: 'r-adjective', ADV: 'r-adverb', INTJ: 'r-adverb', PART: 'r-adverb',
+    ADP: 'r-preposition', PRON: 'r-subject', DET: 'r-article', CCONJ: 'r-conjunction', SCONJ: 'r-conjunction' };
+  var role = function (e) { return ROLE[e.pos] || ''; };
+  var SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  var say = function (key, label) { return key ? '<button type="button" class="kd-say" data-a="' + esc(key) + '" data-state="idle" aria-label="Listen: ' + esc(label) + '">' + SPK + '</button>' : ''; };
+  /* One player; stop before play, never autoplay. Files: /api/media/ (free word audio). */
+  var player = null, playingBtn = null;
+  function stop() { if (player) { player.pause(); player = null; } if (playingBtn) { playingBtn.dataset.state = 'idle'; playingBtn = null; } }
+  function play(btn) {
+    var same = btn === playingBtn; stop(); if (same) return;
+    var a = new Audio('/api/media/' + btn.dataset.a.split('/').map(encodeURIComponent).join('/'));
+    player = a; playingBtn = btn; btn.dataset.state = 'loading';
+    a.addEventListener('playing', function () { if (player === a) btn.dataset.state = 'playing'; });
+    a.addEventListener('ended', function () { if (player === a) stop(); });
+    a.addEventListener('error', function () { if (player === a) stop(); });
+    a.play().catch(function () { if (player === a) stop(); });
+  }
+  document.addEventListener('click', function (ev) { var b = ev.target.closest('.kd-say'); if (b) { ev.preventDefault(); play(b); } });
   var POS = { NOUN: 'noun', VERB: 'verb', ADJ: 'adjective', ADV: 'adverb', ADP: 'preposition', CCONJ: 'conjunction', SCONJ: 'conjunction', PRON: 'pronoun', DET: 'article', NUM: 'number', INTJ: 'interjection', PART: 'particle', PROPN: 'name', PHRASE: 'phrase', X: 'word' };
   var D = [], IDX = new Map(), cur = null;
   var chapterName = function (id) {
@@ -46,7 +65,7 @@
     return out.slice(0, 60);
   }
   function first(e) { var s = e.senses[0]; return (s.hi && s.hi[0]) || (s.en && s.en[0]) || ''; }
-  function head(e) { return (e.g && ART[e.g] ? '<span class="kd-art">' + ART[e.g] + '</span> ' : '') + esc(e.w); }
+  function head(e) { return (e.g && ART[e.g] ? '<span class="kd-art">' + ART[e.g] + '</span> ' : '') + '<span class="' + role(e) + '">' + esc(e.w) + '</span>'; }
 
   function list(ids) {
     $('kd-list').innerHTML = ids.length ? ids.map(function (i) {
@@ -55,14 +74,25 @@
     }).join('') : '<li class="kd-empty" style="padding:12px">No Klarweg word found. Try the German base form (gehen, Haus).</li>';
   }
   function show(i, push) {
-    cur = i; var e = D[i];
+    stop(); cur = i; var e = D[i];
     var g = [];
     if (e.pos === 'NOUN' && e.g) g.push('<b>Gender</b> <span class="de"><span class="kd-art">' + ART[e.g] + '</span> ' + esc(e.w) + '</span>');
-    if (e.pl) g.push('<b>Plural</b> <span class="de">die ' + esc(e.pl) + '</span>');
-    if (e.vb) {
-      if (e.vb.ich) g.push('<b>Present</b> <span class="de">ich ' + esc(e.vb.ich) + ', du ' + esc(e.vb.du || '') + ', er ' + esc(e.vb.er || '') + '</span>');
-      if (e.vb.prt) g.push('<b>Past</b> <span class="de">' + esc(e.vb.prt) + '</span>');
-      if (e.vb.pf) g.push('<b>Perfect</b> <span class="de">' + esc(e.vb.pf) + '</span>');
+    var fa = e.fa || {};
+    if (e.pl) g.push('<b>Plural</b> <span class="de"><span class="kd-art">die</span> <span class="r-object">' + esc(e.pl) + '</span></span>' + say(fa[e.pl], 'die ' + e.pl));
+    var conj = '';
+    if (e.cj) {
+      var PR = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
+      var tab = function (title, forms) {
+        return '<table><caption>' + title + '</caption><tbody>' + forms.map(function (f, k) {
+          return '<tr><td class="p r-subject" lang="de">' + PR[k] + '</td><td class="f" lang="de"><span class="r-verb">' + esc(f) + '</span></td><td class="s">' + say(fa[f], PR[k] + ' ' + f) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+      };
+      var pf = e.cj.pf.split(' ');
+      conj = '<section class="kd-conj" aria-label="Conjugation"><h3>Conjugation</h3><div class="kd-conj-grid">' +
+        tab('Präsens · present', e.cj.p) + tab('Präteritum · simple past', e.cj.t) + '</div>' +
+        '<p class="kd-perf"><b>Perfekt</b> <span class="f" lang="de"><span class="r-subject">er</span> <span class="r-verb">' + esc(pf[0]) + '</span> <span class="r-verb">' + esc(pf.slice(1).join(' ')) + '</span></span>' + say(fa[e.cj.pf], 'er ' + e.cj.pf) + '</p>' +
+        (e.cj.src === 'rule' ? '<p class="kd-src">Present and past by person are built by rule from the Klarweg forms (' + esc(e.cj.p[2]) + ', ' + esc(e.cj.t[0]) + ', ' + esc(e.cj.pf) + ').</p>' : '') +
+        '</section>';
     }
     var senses = e.senses.map(function (s) {
       var ex = (s.ex || []).map(function (x) {
@@ -77,10 +107,10 @@
     var cap = function (f) { return e.pos === 'NOUN' ? f.charAt(0).toUpperCase() + f.slice(1) : f; };
     var forms = Array.from(new Set((e.forms || []).map(cap))).filter(function (f) { return f.toLowerCase() !== e.w.toLowerCase(); });
     $('kd-entry').innerHTML =
-      '<div class="kd-head"><h2 lang="de">' + head(e) + '</h2><span class="kd-meta">' + esc(POS[e.pos] || '') + '</span>' +
+      '<div class="kd-head"><h2 lang="de">' + head(e) + '</h2>' + say(e.a, (e.g && ART[e.g] ? ART[e.g] + ' ' : '') + e.w) + '<span class="kd-meta">' + esc(POS[e.pos] || '') + '</span>' +
       (e.lv ? '<span class="kd-lvl" title="First taught at this level">' + esc(e.lv) + '</span>' : '') + '</div>' +
       (g.length ? '<div class="kd-gram">' + g.join(' · ') + '</div>' : '') +
-      '<ol class="kd-senses">' + senses + '</ol>' +
+      '<ol class="kd-senses">' + senses + '</ol>' + conj +
       ((e.ch || []).length ? '<p class="kd-ch">Taught in ' + e.ch.map(chLink).join(', ') + '</p>' : '') +
       (forms.length ? '<p class="kd-forms">Forms: ' + forms.slice(0, 24).map(function (f) { return '<span lang="de">' + esc(f) + '</span>'; }).join(', ') + '</p>' : '');
     document.querySelectorAll('#kd-list button').forEach(function (b) { b.setAttribute('aria-selected', String(+b.dataset.i === i)); });
@@ -98,7 +128,7 @@
   $('kd-try').innerHTML = 'Try: ' + ['Haus', 'ging', 'घर', 'book', 'schön', 'Häuser'].map(function (w) { return '<button type="button">' + w + '</button>'; }).join('');
   $('kd-try').addEventListener('click', function (ev) { if (ev.target.tagName === 'BUTTON') { $('kd-q').value = ev.target.textContent; run(ev.target.textContent); } });
 
-  fetch('data.json?v=1').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+  fetch('data.json?v=2').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     D = d; build();
     var lv = D.filter(function (e) { return e.lv; }).length;
     $('kd-stats').textContent = D.length.toLocaleString('en-IN') + ' headwords · ' + lv.toLocaleString('en-IN') + ' with their Klarweg level (A1–C2)';

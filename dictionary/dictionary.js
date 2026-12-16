@@ -30,7 +30,7 @@
     a.play().catch(function () { if (player === a) stop(); });
   }
   document.addEventListener('click', function (ev) { var b = ev.target.closest('.kd-say'); if (b) { ev.preventDefault(); play(b); } });
-  var POS = { NOUN: 'noun', VERB: 'verb', ADJ: 'adjective', ADV: 'adverb', ADP: 'preposition', CCONJ: 'conjunction', SCONJ: 'conjunction', PRON: 'pronoun', DET: 'article', NUM: 'number', INTJ: 'interjection', PART: 'particle', PROPN: 'name', PHRASE: 'phrase', X: 'word' };
+  var POS = { NOUN: 'noun', VERB: 'verb', ADJ: 'adjective', ADV: 'adverb', ADP: 'preposition', CCONJ: 'conjunction', SCONJ: 'conjunction', PRON: 'pronoun', DET: 'article', NUM: 'number', INTJ: 'interjection', PART: 'particle', PROPN: 'name', PHRASE: 'phrase', PREP: 'preposition', CONJ: 'conjunction', X: 'word' };
   var D = [], IDX = new Map(), cur = null;
   var chapterName = function (id) {
     var m = id.match(/^(a1|a2|b1|b2|c1|c2)-0?(\d+)-(.*)$/);
@@ -80,7 +80,7 @@
   /* Full entries live in d/<letter>.json; fetched once per letter when a word is opened. */
   var SH = {};
   function shard(k) {
-    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=4').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=5').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     return SH[k];
   }
   function head(e) { return (e.g && ART[e.g] ? '<span class="kd-art">' + ART[e.g] + '</span> ' : '') + '<span class="' + role(e) + '">' + esc(e.w) + '</span>'; }
@@ -128,7 +128,7 @@
       }).join('');
       var lock = (s.locked || []).length ? '<p class="kd-lock">More examples in ' + s.locked.map(chLink).join(', ') + '</p>' : '';
       var hg = (s.hg || []).length ? s.hg : null;
-      return '<li><p class="kd-hg">' + esc((hg || s.hi || s.en || []).join(', ')) + (s.lb ? '<span class="kd-lb">' + esc(s.lb) + '</span>' : '') + '</p>' +
+      return '<li><p class="kd-hg">' + esc((hg || s.hi || s.en || []).join(', ')) + (s.p && POS[s.p] ? '<span class="kd-lb kd-pos">' + esc(POS[s.p]) + '</span>' : '') + (s.lb ? '<span class="kd-lb">' + esc(s.lb) + '</span>' : '') + '</p>' +
         (hg && (s.hi || []).length ? '<p class="kd-hi" lang="hi">' + esc(s.hi.join(', ')) + '</p>' : (!hg && (s.hi || []).length ? '' : '')) +
         ((s.en || []).length ? '<p class="kd-en">' + esc(s.en.join('; ')) + ((s.x || []).length ? '<span class="kd-x">; ' + esc(s.x.join('; ')) + '</span>' : '') + '</p>' : '') +
         (s.note ? '<p class="kd-note">' + esc(s.note) + '</p>' : '') + ex + lock + '</li>';
@@ -156,7 +156,7 @@
   $('kd-try').innerHTML = 'Try: ' + ['Zug', 'stehen', 'ging', 'ghar', 'घर', 'book', 'Häuser'].map(function (w) { return '<button type="button">' + w + '</button>'; }).join('');
   $('kd-try').addEventListener('click', function (ev) { if (ev.target.tagName === 'BUTTON') { $('kd-q').value = ev.target.textContent; run(ev.target.textContent); } });
 
-  fetch('index.json?v=4').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+  fetch('index.json?v=5').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     D = d.map(function (r) { return { w: r.w, pos: r.p, g: r.g, lv: r.lv, forms: r.f, k: r.k, m: r.m, s: r.s, i: r.i }; }); build();
     var lv = D.filter(function (e) { return e.lv; }).length;
     $('kd-stats').textContent = D.length.toLocaleString('en-IN') + ' headwords · ' + lv.toLocaleString('en-IN') + ' with their Klarweg level (A1–C2)';

@@ -80,7 +80,7 @@
   /* Full entries live in d/<letter>.json; fetched once per letter when a word is opened. */
   var SH = {};
   function shard(k) {
-    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=4').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     return SH[k];
   }
   function head(e) { return (e.g && ART[e.g] ? '<span class="kd-art">' + ART[e.g] + '</span> ' : '') + '<span class="' + role(e) + '">' + esc(e.w) + '</span>'; }
@@ -102,7 +102,9 @@
     var g = [];
     if (e.pos === 'NOUN' && e.g) g.push('<b>Gender</b> <span class="de"><span class="kd-art">' + ART[e.g] + '</span> ' + esc(e.w) + '</span>');
     var fa = e.fa || {};
-    if (e.pl) g.push('<b>Plural</b> <span class="de"><span class="kd-art">die</span> <span class="r-object">' + esc(e.pl) + '</span></span>' + say(fa[e.pl], 'die ' + e.pl));
+    if (e.npl && !e.pl) g.push('<b>Plural</b> <span class="kd-npl">usually no plural</span>');
+    else if (e.pl) g.push('<b>Plural</b> <span class="de"><span class="kd-art">die</span> <span class="r-object">' + esc(e.pl) + '</span></span>' + say(fa[e.pl], 'die ' + e.pl) +
+      (e.npl ? ' <span class="kd-npl">rare' + (e.pln ? ': ' + esc(e.pln.charAt(0).toLowerCase() + e.pln.slice(1)) : '') + '</span>' : (e.pln ? ' <span class="kd-npl">' + esc(e.pln) + '</span>' : '')));
     var conj = '';
     if (e.cj) {
       var PR = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
@@ -128,7 +130,7 @@
       var hg = (s.hg || []).length ? s.hg : null;
       return '<li><p class="kd-hg">' + esc((hg || s.hi || s.en || []).join(', ')) + (s.lb ? '<span class="kd-lb">' + esc(s.lb) + '</span>' : '') + '</p>' +
         (hg && (s.hi || []).length ? '<p class="kd-hi" lang="hi">' + esc(s.hi.join(', ')) + '</p>' : (!hg && (s.hi || []).length ? '' : '')) +
-        ((s.en || []).length ? '<p class="kd-en">' + esc(s.en.join('; ')) + '</p>' : '') +
+        ((s.en || []).length ? '<p class="kd-en">' + esc(s.en.join('; ')) + ((s.x || []).length ? '<span class="kd-x">; ' + esc(s.x.join('; ')) + '</span>' : '') + '</p>' : '') +
         (s.note ? '<p class="kd-note">' + esc(s.note) + '</p>' : '') + ex + lock + '</li>';
     }).join('');
     var cap = function (f) { return e.pos === 'NOUN' ? f.charAt(0).toUpperCase() + f.slice(1) : f; };
@@ -137,7 +139,8 @@
       '<div class="kd-head"><h2 lang="de">' + head(e) + '</h2>' + say(e.a, (e.g && ART[e.g] ? ART[e.g] + ' ' : '') + e.w) + '<span class="kd-meta">' + esc(POS[e.pos] || '') + '</span>' +
       (e.lv ? '<span class="kd-lvl" title="First taught at this level">' + esc(e.lv) + '</span>' : '') + '</div>' +
       (g.length ? '<div class="kd-gram">' + g.join(' · ') + '</div>' : '') +
-      '<ol class="kd-senses">' + senses + '</ol>' + conj +
+      '<ol class="kd-senses">' + senses + '</ol>' +
+      ((e.more || []).length ? '<p class="kd-more"><b>More English</b> ' + esc(e.more.join('; ')) + '</p>' : '') + conj +
       ((e.ch || []).length ? '<p class="kd-ch">Taught in ' + e.ch.map(chLink).join(', ') + '</p>' : '') +
       (forms.length ? '<p class="kd-forms">Forms: ' + forms.slice(0, 24).map(function (f) { return '<span lang="de">' + esc(f) + '</span>'; }).join(', ') + '</p>' : '');
   }
@@ -153,7 +156,7 @@
   $('kd-try').innerHTML = 'Try: ' + ['Zug', 'stehen', 'ging', 'ghar', 'घर', 'book', 'Häuser'].map(function (w) { return '<button type="button">' + w + '</button>'; }).join('');
   $('kd-try').addEventListener('click', function (ev) { if (ev.target.tagName === 'BUTTON') { $('kd-q').value = ev.target.textContent; run(ev.target.textContent); } });
 
-  fetch('index.json?v=3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+  fetch('index.json?v=4').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     D = d.map(function (r) { return { w: r.w, pos: r.p, g: r.g, lv: r.lv, forms: r.f, k: r.k, m: r.m, s: r.s, i: r.i }; }); build();
     var lv = D.filter(function (e) { return e.lv; }).length;
     $('kd-stats').textContent = D.length.toLocaleString('en-IN') + ' headwords · ' + lv.toLocaleString('en-IN') + ' with their Klarweg level (A1–C2)';

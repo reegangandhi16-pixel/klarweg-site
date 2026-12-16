@@ -124,6 +124,28 @@
 <style>
 .kd-npl { font: 400 13px var(--font-ui); color: var(--ink-tertiary); }
 </style>
+<style>
+.kd-ipa { font: 400 14px var(--font-mono); color: var(--ink-tertiary); margin-left: 8px; }
+.kd-tag { display: inline-block; padding: 0 6px; margin-left: 4px; font: 500 11px/18px var(--font-mono); color: var(--ink-secondary); background: var(--elevated, #F4F3EE); border-radius: 4px; vertical-align: 1px; }
+.kd-sec { padding: 0; margin: 36px 0 0; }
+.kd-sec h3 { font: 500 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-tertiary); margin: 0 0 12px; }
+.kd-ph { list-style: none; margin: 0; padding: 0; }
+.kd-ph li { padding: 12px 0; border-top: 1px solid rgba(14,14,16,0.06); }
+.kd-ph .de { font: italic 500 17px/1.4 var(--font-german, 'Fraunces', serif); margin: 0; color: var(--ink-primary); }
+.kd-ph .hg { font: 500 15px/1.45 var(--font-ui); margin: 4px 0 0; color: var(--ink-primary); }
+.kd-ph .hi { font: 400 13px/1.5 'Noto Sans Devanagari', var(--font-ui); margin: 0; color: var(--ink-tertiary); }
+.kd-ph .en { font: 400 14px/1.5 var(--font-ui); margin: 2px 0 0; color: var(--ink-secondary); }
+.kd-cp { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.kd-cp a { padding: 4px 12px; border-radius: 999px; background: var(--elevated, #F4F3EE); font: italic 500 15px var(--font-german, 'Fraunces', serif); color: var(--ink-primary); text-decoration: none; }
+.kd-cp a:hover { transform: translateY(-1px); }
+</style>
+<style>
+.kd-cp span { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(14,14,16,0.08); font: italic 500 15px var(--font-german, 'Fraunces', serif); color: var(--ink-secondary); }
+</style>
+<style>
+.kd-all { margin-top: 8px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(14,14,16,0.12); border-radius: 999px; background: transparent; font: 500 14px var(--font-ui); color: #1F4E4A; cursor: pointer; }
+.kd-all:hover { transform: translateY(-1px); }
+</style>
 <!-- KW-LD:start (scripts/seo-ld.mjs) -->
 <script type="application/ld+json">
 {
@@ -228,7 +250,7 @@
 </section>
 
 </main>
-<script src="dictionary.js?v=5" defer></script>
+<script src="dictionary.js?v=6" defer></script>
 
 <!-- ========== FOOTER (canonical) ========== -->
 

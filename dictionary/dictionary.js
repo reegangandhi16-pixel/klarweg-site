@@ -77,10 +77,36 @@
     return out.slice(0, 60);
   }
   function first(e) { return e.m || ''; }
+  /* Ding/Wiktionary label abbreviations -> words a learner understands */
+  var LB = { 'Br.': 'UK', 'Am.': 'US', 'Aus.': 'Australia', 'coll.': 'informal', 'ugs.': 'informal', 'slang': 'slang', 'sl.': 'slang',
+    'poet.': 'poetic', 'geh.': 'formal', 'formal': 'formal', 'fig.': 'figurative', 'übtr.': 'figurative', 'pej.': 'negative', 'hum.': 'humorous',
+    'veraltet': 'old', 'obs.': 'old', 'archaic': 'old', 'old-fashioned': 'old', 'literary': 'literary', 'vulg.': 'vulgar', 'Ös.': 'Austria',
+    'österr.': 'Austria', 'Schw.': 'Switzerland', 'schweiz.': 'Switzerland', 'Süddt.': 'South Germany', 'südd.': 'South Germany', 'Norddt.': 'North Germany',
+    'nordd.': 'North Germany', 'technical': 'technical', 'techn.': 'technical', 'math.': 'maths', 'med.': 'medicine', 'sport': 'sport', 'mus.': 'music',
+    'jur.': 'law', 'econ.': 'economics', 'fin.': 'finance', 'comp.': 'computers', 'chem.': 'chemistry', 'biol.': 'biology', 'bot.': 'botany',
+    'zool.': 'zoology', 'geogr.': 'geography', 'hist.': 'history', 'pol.': 'politics', 'relig.': 'religion', 'ling.': 'grammar', 'phys.': 'physics',
+    'cook.': 'cooking', 'auto': 'cars', 'aviat.': 'aviation', 'naut.': 'sailing', 'mil.': 'military', 'adm.': 'official', 'school': 'school',
+    'electr.': 'electrical', 'geol.': 'geology', 'astron.': 'astronomy', 'philos.': 'philosophy', 'psych.': 'psychology', 'agr.': 'farming',
+    'transp.': 'transport', 'constr.': 'building', 'rare': 'rare', 'US': 'US', 'UK': 'UK', 'informal': 'informal' };
+  function lbName(l) { return LB[l] || LB[l.replace(/\.$/, '')] || null; }
+  function enTerm(t) {                      /* "beauteousness [poet.]" -> text + small tag */
+    var tags = [], txt = String(t).replace(/\s*\[([^\]]+)\]/g, function (_, l) { var n = lbName(l); if (n && tags.indexOf(n) < 0) tags.push(n); return ''; });
+    return esc(txt) + tags.map(function (n) { return ' <span class="kd-tag">' + esc(n) + '</span>'; }).join('');
+  }
+  function tagList(ls) { var o = []; (ls || []).forEach(function (l) { var n = lbName(l); if (n && o.indexOf(n) < 0) o.push(n); }); return o.map(function (n) { return '<span class="kd-tag">' + esc(n) + '</span>'; }).join(' '); }
+  function moreList(items, cls, n) {         /* first n rows, the rest behind a quiet "Show all" */
+    var rows = items.map(function (x, i) { return trRow(x, cls, i >= n); }).join('');
+    return '<ul class="kd-ph">' + rows + '</ul>' + (items.length > n ? '<button type="button" class="kd-all" data-more>Show all ' + items.length + '</button>' : '');
+  }
+  function trRow(x, cls, hidden) {
+    return '<li class="' + cls + '"' + (hidden ? ' hidden' : '') + '><p class="de" lang="de">' + esc(x.de) + (x.lb && x.lb.length ? ' ' + tagList(x.lb) : '') + '</p>' +
+      (x.hg ? '<p class="hg">' + esc(x.hg) + '</p>' : '') + (x.hi ? '<p class="hi" lang="hi">' + esc(x.hi) + '</p>' : '') +
+      (x.en ? '<p class="en">' + enTerm(x.en) + '</p>' : '') + '</li>';
+  }
   /* Full entries live in d/<letter>.json; fetched once per letter when a word is opened. */
-  var SH = {};
+  var SH = {}, HAS = {};
   function shard(k) {
-    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=5').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=6').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     return SH[k];
   }
   function head(e) { return (e.g && ART[e.g] ? '<span class="kd-art">' + ART[e.g] + '</span> ' : '') + '<span class="' + role(e) + '">' + esc(e.w) + '</span>'; }
@@ -102,6 +128,7 @@
     var g = [];
     if (e.pos === 'NOUN' && e.g) g.push('<b>Gender</b> <span class="de"><span class="kd-art">' + ART[e.g] + '</span> ' + esc(e.w) + '</span>');
     var fa = e.fa || {};
+    if (e.cmp) g.push('<b>Comparison</b> <span class="de"><span class="r-adj">' + esc(e.cmp[0]) + '</span> · <span class="r-adj">' + esc(e.cmp[1]) + '</span></span>');
     if (e.npl && !e.pl) g.push('<b>Plural</b> <span class="kd-npl">usually no plural</span>');
     else if (e.pl) g.push('<b>Plural</b> <span class="de"><span class="kd-art">die</span> <span class="r-object">' + esc(e.pl) + '</span></span>' + say(fa[e.pl], 'die ' + e.pl) +
       (e.npl ? ' <span class="kd-npl">rare' + (e.pln ? ': ' + esc(e.pln.charAt(0).toLowerCase() + e.pln.slice(1)) : '') + '</span>' : (e.pln ? ' <span class="kd-npl">' + esc(e.pln) + '</span>' : '')));
@@ -130,17 +157,21 @@
       var hg = (s.hg || []).length ? s.hg : null;
       return '<li><p class="kd-hg">' + esc((hg || s.hi || s.en || []).join(', ')) + (s.p && POS[s.p] ? '<span class="kd-lb kd-pos">' + esc(POS[s.p]) + '</span>' : '') + (s.lb ? '<span class="kd-lb">' + esc(s.lb) + '</span>' : '') + '</p>' +
         (hg && (s.hi || []).length ? '<p class="kd-hi" lang="hi">' + esc(s.hi.join(', ')) + '</p>' : (!hg && (s.hi || []).length ? '' : '')) +
-        ((s.en || []).length ? '<p class="kd-en">' + esc(s.en.join('; ')) + ((s.x || []).length ? '<span class="kd-x">; ' + esc(s.x.join('; ')) + '</span>' : '') + '</p>' : '') +
+        ((s.en || []).length ? '<p class="kd-en">' + s.en.map(enTerm).join('; ') + ((s.x || []).length ? '<span class="kd-x">; ' + s.x.map(enTerm).join('; ') + '</span>' : '') + '</p>' : '') +
         (s.note ? '<p class="kd-note">' + esc(s.note) + '</p>' : '') + ex + lock + '</li>';
     }).join('');
     var cap = function (f) { return e.pos === 'NOUN' ? f.charAt(0).toUpperCase() + f.slice(1) : f; };
     var forms = Array.from(new Set((e.forms || []).map(cap))).filter(function (f) { return f.toLowerCase() !== e.w.toLowerCase(); });
     $('kd-entry').innerHTML =
-      '<div class="kd-head"><h2 lang="de">' + head(e) + '</h2>' + say(e.a, (e.g && ART[e.g] ? ART[e.g] + ' ' : '') + e.w) + '<span class="kd-meta">' + esc(POS[e.pos] || '') + '</span>' +
+      '<div class="kd-head"><h2 lang="de">' + head(e) + '</h2>' + say(e.a, (e.g && ART[e.g] ? ART[e.g] + ' ' : '') + e.w) +
+      (e.ipa ? '<span class="kd-ipa">/' + esc(e.ipa) + '/</span>' : '') + '<span class="kd-meta">' + esc(POS[e.pos] || '') + '</span>' +
       (e.lv ? '<span class="kd-lvl" title="First taught at this level">' + esc(e.lv) + '</span>' : '') + '</div>' +
       (g.length ? '<div class="kd-gram">' + g.join(' · ') + '</div>' : '') +
       '<ol class="kd-senses">' + senses + '</ol>' +
-      ((e.more || []).length ? '<p class="kd-more"><b>More English</b> ' + esc(e.more.join('; ')) + '</p>' : '') + conj +
+      ((e.more || []).length ? '<p class="kd-more"><b>More English</b> ' + e.more.map(enTerm).join('; ') + '</p>' : '') + conj +
+      ((e.ph || []).length ? '<section class="kd-sec" aria-label="Phrases"><h3>Phrases and idioms</h3>' + moreList(e.ph, 'kd-phr', 6) + '</section>' : '') +
+      ((e.dx || []).length ? '<section class="kd-sec" aria-label="More example sentences"><h3>More example sentences</h3>' + moreList(e.dx, 'kd-exr', 3) + '</section>' : '') +
+      ((e.cp || []).length ? '<section class="kd-sec" aria-label="Compounds"><h3>Compounds</h3><p class="kd-cp">' + e.cp.map(function (c) { return HAS[c] ? '<a href="?w=' + encodeURIComponent(c) + '" lang="de">' + esc(c) + '</a>' : '<span lang="de">' + esc(c) + '</span>'; }).join('') + '</p></section>' : '') +
       ((e.ch || []).length ? '<p class="kd-ch">Taught in ' + e.ch.map(chLink).join(', ') + '</p>' : '') +
       (forms.length ? '<p class="kd-forms">Forms: ' + forms.slice(0, 24).map(function (f) { return '<span lang="de">' + esc(f) + '</span>'; }).join(', ') + '</p>' : '');
   }
@@ -152,11 +183,16 @@
   }
   var t;
   $('kd-q').addEventListener('input', function () { clearTimeout(t); var v = this.value; t = setTimeout(function () { run(v); }, 120); });
+  $('kd-entry').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-more]'); if (!b) return;
+    b.previousElementSibling.querySelectorAll('li[hidden]').forEach(function (li) { li.hidden = false; }); b.remove();
+  });
   $('kd-list').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-i]'); if (b) show(+b.dataset.i, true); });
   $('kd-try').innerHTML = 'Try: ' + ['Zug', 'stehen', 'ging', 'ghar', 'घर', 'book', 'Häuser'].map(function (w) { return '<button type="button">' + w + '</button>'; }).join('');
   $('kd-try').addEventListener('click', function (ev) { if (ev.target.tagName === 'BUTTON') { $('kd-q').value = ev.target.textContent; run(ev.target.textContent); } });
 
-  fetch('index.json?v=5').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+  fetch('index.json?v=6').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    d.forEach(function (r) { HAS[r.w] = 1; });
     D = d.map(function (r) { return { w: r.w, pos: r.p, g: r.g, lv: r.lv, forms: r.f, k: r.k, m: r.m, s: r.s, i: r.i }; }); build();
     var lv = D.filter(function (e) { return e.lv; }).length;
     $('kd-stats').textContent = D.length.toLocaleString('en-IN') + ' headwords · ' + lv.toLocaleString('en-IN') + ' with their Klarweg level (A1–C2)';

@@ -124,7 +124,7 @@
   /* Full entries live in d/<letter>.json; fetched once per letter when a word is opened. */
   var SH = {}, HAS = {};
   function shard(k) {
-    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=7').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=8').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     return SH[k];
   }
   function head(e) { return (e.g && ART[e.g] ? '<span class="kd-art">' + ART[e.g] + '</span> ' : '') + '<span class="' + role(e) + '">' + esc(e.w) + '</span>'; }
@@ -141,6 +141,10 @@
     if (push) history.replaceState(null, '', '?w=' + encodeURIComponent(row.w));
     shard(row.s).then(function (rows) { if (cur === i) render(rows[row.i]); })
       .catch(function () { $('kd-entry').innerHTML = '<p class="kd-empty">This entry could not load. Please try again.</p>'; });
+  }
+  function wlink(c) {
+    var k = c.replace(/^(der|die|das)\s+/, '').replace(/\s*\(.*\)$/, '').split(' / ')[0];
+    return HAS[k] ? '<a href="?w=' + encodeURIComponent(k) + '" lang="de">' + esc(c) + '</a>' : '<span lang="de">' + esc(c) + '</span>';
   }
   function render(e) {
     var g = [];
@@ -185,7 +189,17 @@
       (e.ipa ? '<span class="kd-ipa">/' + esc(e.ipa) + '/</span>' : '') + '<span class="kd-meta">' + esc(POS[e.pos] || '') + '</span>' +
       (e.lv ? '<span class="kd-lvl" title="First taught at this level">' + esc(e.lv) + '</span>' : '') + '</div>' +
       (g.length ? '<div class="kd-gram">' + g.join(' · ') + '</div>' : '') +
+      (e.tip ? '<p class="kd-tip"><b>Klarweg tip</b> ' + esc(e.tip) + '</p>' : '') +
       '<ol class="kd-senses">' + senses + '</ol>' +
+      (e.tb || []).map(function (t) {
+        return '<section class="kd-sec kd-tb" aria-label="' + esc(t.title) + '"><h3>' + esc(t.title) + '</h3><div class="kd-tbw"><table><thead><tr>' +
+          t.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          t.rows.map(function (r) { return '<tr>' + r.map(function (c, k) { return k ? '<td lang="de">' + esc(c) + '</td>' : '<th scope="row">' + esc(c) + '</th>'; }).join('') + '</tr>'; }).join('') +
+          '</tbody></table></div></section>';
+      }).join('') +
+      ((e.mk || []).length ? '<section class="kd-sec" aria-label="Common mistakes"><h3>Common mistakes</h3><ul class="kd-mk">' + e.mk.map(function (m) {
+        return '<li><p class="kd-wrong" lang="de"><span aria-hidden="true">✗</span> ' + esc(m.wrong) + '</p><p class="kd-right" lang="de"><span aria-hidden="true">✓</span> ' + esc(m.right) + '</p><p class="kd-why">' + esc(m.hg) + '</p></li>';
+      }).join('') + '</ul></section>' : '') +
       ((e.more || []).length ? '<p class="kd-more"><b>More English</b> ' + e.more.map(enTerm).join('; ') + '</p>' : '') + conj +
       ((e.fr || []).length ? '<section class="kd-sec" aria-label="How to use"><h3>How to use</h3><ul class="kd-ph kd-fr">' + e.fr.map(function (x) {
         return '<li><p class="de" lang="de">' + frame(x.de) + '</p><p class="en">' + enTerm(x.en) + '</p></li>'; }).join('') +
@@ -194,6 +208,9 @@
       ((e.ph || []).length ? '<section class="kd-sec" aria-label="Phrases"><h3>Phrases and idioms</h3>' + moreList(e.ph, 'kd-phr', 6) + '</section>' : '') +
       ((e.dx || []).length ? '<section class="kd-sec" aria-label="More example sentences"><h3>More example sentences</h3>' + moreList(e.dx, 'kd-exr', 3) + '</section>' : '') +
       ((e.cp || []).length ? '<section class="kd-sec" aria-label="Compounds"><h3>Compounds</h3><p class="kd-cp">' + e.cp.map(function (c) { return HAS[c] ? '<a href="?w=' + encodeURIComponent(c) + '" lang="de">' + esc(c) + '</a>' : '<span lang="de">' + esc(c) + '</span>'; }).join('') + '</p></section>' : '') +
+      ((e.fam || []).length || (e.opp || []).length ? '<section class="kd-sec" aria-label="Word family"><h3>Word family</h3>' +
+        ((e.fam || []).length ? '<p class="kd-cp">' + e.fam.map(wlink).join('') + '</p>' : '') +
+        ((e.opp || []).length ? '<p class="kd-opp"><b>Opposite</b> ' + e.opp.map(wlink).join('') + '</p>' : '') + '</section>' : '') +
       ((e.ch || []).length ? '<p class="kd-ch">Taught in ' + e.ch.map(chLink).join(', ') + '</p>' : '') +
       (forms.length ? '<p class="kd-forms">Forms: ' + forms.slice(0, 24).map(function (f) { return '<span lang="de">' + esc(f) + '</span>'; }).join(', ') + '</p>' : '');
   }
@@ -213,7 +230,7 @@
   $('kd-try').innerHTML = 'Try: ' + ['Zug', 'stehen', 'ging', 'ghar', 'घर', 'book', 'Häuser'].map(function (w) { return '<button type="button">' + w + '</button>'; }).join('');
   $('kd-try').addEventListener('click', function (ev) { if (ev.target.tagName === 'BUTTON') { $('kd-q').value = ev.target.textContent; run(ev.target.textContent); } });
 
-  fetch('index.json?v=7').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+  fetch('index.json?v=8').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     d.forEach(function (r) { HAS[r.w] = 1; });
     D = d.map(function (r) { return { w: r.w, pos: r.p, g: r.g, lv: r.lv, forms: r.f, k: r.k, m: r.m, s: r.s, i: r.i }; }); build();
     var lv = D.filter(function (e) { return e.lv; }).length;

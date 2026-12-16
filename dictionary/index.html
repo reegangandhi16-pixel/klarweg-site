@@ -159,6 +159,36 @@
 .kd-syn .kd-dot { color: var(--ink-tertiary); font-style: normal; }
 .kd-src { font: 400 12px/1.5 var(--font-ui); color: var(--ink-tertiary); margin: 8px 0 0; }
 </style>
+<style>
+.kd-tip { margin: 16px 0 8px; padding: 12px 16px; background: rgba(31,78,74,0.06); border-left: 3px solid #1F4E4A; border-radius: 6px; font: 400 15px/1.6 var(--font-ui); color: var(--ink-primary, #0E0E10); }
+.kd-tip b { display: block; font: 600 11px/1.4 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: #1F4E4A; margin-bottom: 4px; }
+.kd-tbw { overflow-x: auto; }
+.kd-tb table { border-collapse: collapse; width: 100%; font: 400 15px/1.5 var(--font-ui); }
+.kd-tb th, .kd-tb td { text-align: left; padding: 8px 12px 8px 0; border-top: 1px solid rgba(14,14,16,0.06); vertical-align: top; }
+.kd-tb thead th { font: 600 11px/1.4 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-tertiary); border-top: 0; }
+.kd-tb tbody th { font-weight: 500; color: var(--ink-secondary); white-space: nowrap; }
+.kd-tb td { font-family: var(--font-german, 'Fraunces', serif); font-style: italic; }
+.kd-mk { list-style: none; margin: 0; padding: 0; }
+.kd-mk li { padding: 12px 0; border-top: 1px solid rgba(14,14,16,0.06); }
+.kd-mk p { margin: 0; }
+.kd-wrong { font: italic 500 16px/1.5 var(--font-german, 'Fraunces', serif); color: var(--ink-tertiary); text-decoration: line-through; text-decoration-color: rgba(220,38,38,0.5); }
+.kd-wrong span { color: #DC2626; text-decoration: none; display: inline-block; font-style: normal; }
+.kd-right { font: italic 500 16px/1.5 var(--font-german, 'Fraunces', serif); color: #1F4E4A; }
+.kd-right span { font-style: normal; }
+.kd-why { font: 400 14px/1.5 var(--font-ui); color: var(--ink-secondary); margin-top: 4px !important; }
+.kd-opp { margin: 12px 0 0; font: 400 14px/1.5 var(--font-ui); color: var(--ink-secondary); }
+.kd-opp b { font-weight: 600; margin-right: 8px; }
+.kd-opp a, .kd-opp span { margin-right: 8px; }
+</style>
+<style>
+#kd-entry, .kd-sec { min-width: 0; max-width: 100%; }
+.kd-tbw { max-width: 100%; }
+@media (max-width: 480px) {
+  .kd-tb table { font-size: 14px; }
+  .kd-tb th, .kd-tb td { padding: 8px 8px 8px 0; }
+  .kd-tb tbody th { white-space: normal; }
+}
+</style>
 <!-- KW-LD:start (scripts/seo-ld.mjs) -->
 <script type="application/ld+json">
 {
@@ -263,7 +293,7 @@
 </section>
 
 </main>
-<script src="dictionary.js?v=7" defer></script>
+<script src="dictionary.js?v=8" defer></script>
 
 <!-- ========== FOOTER (canonical) ========== -->
 

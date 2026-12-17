@@ -226,6 +226,53 @@
       var on = t === b; t.setAttribute('aria-selected', String(on)); document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
   });
+  /* Declension: nouns (4 cases × singular / plural, from the data) and adjective endings (standard grammar, from the
+     attributive stem). Adjective-like nouns (der Deutsche / ein Deutscher) use the adjective endings. */
+  var CASES = [['Nominativ', 'subject · kaun?'], ['Akkusativ', 'object · kisko / kya?'], ['Dativ', 'kisko / kisse? (mit, zu, bei…)'], ['Genitiv', 'kiska?']];
+  var DEF = { m: ['der', 'den', 'dem', 'des'], f: ['die', 'die', 'der', 'der'], n: ['das', 'das', 'dem', 'des'], p: ['die', 'die', 'den', 'der'] };
+  var IND = { m: ['ein', 'einen', 'einem', 'eines'], f: ['eine', 'eine', 'einer', 'einer'], n: ['ein', 'ein', 'einem', 'eines'], p: ['keine', 'keine', 'keinen', 'keiner'] };
+  var END = {
+    weak: { m: ['e', 'en', 'en', 'en'], f: ['e', 'e', 'en', 'en'], n: ['e', 'e', 'en', 'en'], p: ['en', 'en', 'en', 'en'] },
+    mixed: { m: ['er', 'en', 'en', 'en'], f: ['e', 'e', 'en', 'en'], n: ['es', 'es', 'en', 'en'], p: ['en', 'en', 'en', 'en'] },
+    strong: { m: ['er', 'en', 'em', 'en'], f: ['e', 'e', 'er', 'er'], n: ['es', 'es', 'em', 'en'], p: ['e', 'e', 'en', 'er'] }
+  };
+  var caseCell = function (k) { return '<th scope="row"><span class="kd-case">' + CASES[k][0] + '</span><span class="kd-ch">' + CASES[k][1] + '</span></th>'; };
+  var nf = function (art, form) { return (art ? '<span class="kd-art">' + art + '</span> ' : '') + '<span lang="de">' + esc(form) + '</span>'; };
+  function grid(cols, cell) {
+    return '<div class="kd-tbw"><table class="kd-dk"><thead><tr><th></th>' + cols.map(function (c) { return '<th scope="col">' + c + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + CASES.map(function (_, k) { return '<tr>' + caseCell(k) + cols.map(function (_, j) { return '<td>' + cell(j, k) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+  }
+  function declTables(e) {
+    var d = e.dk, body = '', hint = '';
+    if (d && d.adj) {
+      var g = e.g || 'm', S = d.adj, cols = ['with der/die/das', 'with ein/eine'], keys = [['weak', DEF, g], ['mixed', IND, g]];
+      if (g !== 'n') { cols.push('plural'); keys.push(['weak', DEF, 'p']); }
+      hint = 'Ye noun adjective ki tarah badalta hai: <i lang="de">der ' + esc(S) + 'e</i> lekin <i lang="de">ein ' + esc(S) + (g === 'f' ? 'e' : g === 'n' ? 'es' : 'er') + '</i>.';
+      body = grid(cols, function (j, k) { var t = keys[j]; return nf(t[1][t[2]][k], S + END[t[0]][t[2]][k]); });
+    } else if (d) {
+      var c2 = [], fn = [];
+      if (d.sg) { c2.push('Singular'); fn.push(function (k) { return nf(DEF[e.g][k], d.sg[k].join(' / ')); }); }
+      if (d.pl) { c2.push('Plural'); fn.push(function (k) { return nf(DEF.p[k], d.pl[k].join(' / ')); }); }
+      if (d.sg && e.g !== 'f' && d.sg[3][0] !== e.w) hint = 'Genitiv singular mein noun badalta hai: <i lang="de">des ' + esc(d.sg[3][0]) + '</i>.';
+      if (d.sg && d.sg[1][0] !== e.w) hint = '<b>n-Deklination:</b> nominativ ke alawa har case mein <i lang="de">-' + esc(d.sg[1][0].slice(e.w.length)) + '</i> lagta hai: <i lang="de">den ' + esc(d.sg[1][0]) + '</i>.';
+      if (d.pl && d.pl[2][0] !== d.pl[0][0]) hint += (hint ? ' ' : '') + 'Dativ plural mein <i lang="de">-n</i>: <i lang="de">den ' + esc(d.pl[2][0]) + '</i>.';
+      body = grid(c2, function (j, k) { return fn[j](k); });
+    } else return '';
+    return '<section class="kd-decl" aria-label="Declension"><h3>Declension · cases</h3>' + (hint ? '<p class="kd-th">' + hint + '</p>' : '') + body + '</section>';
+  }
+  function adjTables(e) {
+    var S = e.ad, G = ['m', 'f', 'n', 'p'], cols = ['maskulin', 'feminin', 'neutrum', 'plural'];
+    var tabs = [['der/die/das', 'Article ke baad ending chhoti (-e / -en): <i lang="de">der ' + esc(S) + 'e Mann</i>', DEF, 'weak'],
+      ['ein/eine', 'ein ke baad gender dikhana padta hai: <i lang="de">ein ' + esc(S) + 'er Mann</i>', IND, 'mixed'],
+      ['ohne Artikel', 'Article na ho to adjective hi case dikhata hai: <i lang="de">' + esc(S) + 'er Wein</i>', null, 'strong']];
+    var id = 'kd-ad-' + (++CJN);
+    return '<section class="kd-conj kd-decl" aria-label="Adjective endings"><h3>Adjective endings</h3><div class="kd-ctabs" role="tablist">' +
+      tabs.map(function (t, k) { return '<button type="button" role="tab" id="' + id + '-t' + k + '" aria-controls="' + id + '-p' + k + '" aria-selected="' + (k === 0) + '">' + t[0] + '</button>'; }).join('') + '</div>' +
+      tabs.map(function (t, k) {
+        return '<div class="kd-cpanel" role="tabpanel" id="' + id + '-p' + k + '" aria-labelledby="' + id + '-t' + k + '"' + (k ? ' hidden' : '') + '><p class="kd-th">' + t[1] + '</p>' +
+          grid(cols, function (j, c) { return nf(t[2] ? t[2][G[j]][c] : '', S + END[t[3]][G[j]][c]); }) + '</div>';
+      }).join('') + '</section>';
+  }
   function render(e) {
     CUR = e;
     var g = [];
@@ -268,7 +315,7 @@
       ((e.mk || []).length ? '<section class="kd-sec" aria-label="Common mistakes"><h3>Common mistakes</h3><ul class="kd-mk">' + e.mk.map(function (m) {
         return '<li><p class="kd-wrong" lang="de"><span aria-hidden="true">✗</span> ' + esc(m.wrong) + '</p><p class="kd-right" lang="de"><span aria-hidden="true">✓</span> ' + esc(m.right) + '</p><p class="kd-why">' + esc(m.hg) + '</p></li>';
       }).join('') + '</ul></section>' : '') +
-      ((e.more || []).length ? '<p class="kd-more"><b>More English</b> ' + e.more.map(enTerm).join('; ') + '</p>' : '') + conj +
+      ((e.more || []).length ? '<p class="kd-more"><b>More English</b> ' + e.more.map(enTerm).join('; ') + '</p>' : '') + conj + (e.dk ? declTables(e) : '') + (e.ad ? adjTables(e) : '') +
       ((e.fr || []).length ? '<section class="kd-sec" aria-label="How to use"><h3>How to use</h3><ul class="kd-ph kd-fr">' + e.fr.map(function (x) {
         return '<li><p class="de" lang="de">' + frame(x.de) + '</p><p class="en">' + enTerm(x.en) + '</p></li>'; }).join('') +
         '</ul><p class="kd-src"><span class="c-dat">jdm.</span> = jemandem (Dativ) · <span class="c-akk">jdn.</span> = jemanden (Akkusativ) · etw. = etwas</p></section>' : '') +

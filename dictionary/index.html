@@ -219,6 +219,24 @@
 .kd-nf { grid-column: 1 / -1; }
 .kd-conj .kd-nf td.p { width: 140px; font-family: var(--font-ui); font-style: normal; font-size: 13px; color: var(--ink-secondary); }
 </style>
+<style>
+/* noun declension + adjective endings */
+.kd-decl { margin: 24px 0 0; }
+.kd-decl h3 { font: 500 11px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-tertiary); margin: 0 0 8px; }
+.kd-decl .kd-th { font-size: 13px; color: var(--ink-tertiary); margin: 0 0 8px; line-height: 1.45; }
+.kd-dk { border-collapse: collapse; font-size: 15px; min-width: 100%; }
+.kd-dk th, .kd-dk td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--hairline-light); vertical-align: top; }
+.kd-dk thead th { font: 600 12px var(--font-ui); color: var(--ink-secondary); }
+.kd-dk td { font-family: var(--font-german); font-style: italic; font-size: 17px; white-space: nowrap; }
+.kd-dk .kd-case { display: block; font: 600 13px var(--font-ui); color: var(--ink-primary); }
+.kd-dk .kd-ch { display: block; font: 400 12px var(--font-ui); color: var(--ink-tertiary); white-space: nowrap; }
+@media (max-width: 480px) {
+  .kd-dk td { font-size: 15px; }
+  .kd-dk th, .kd-dk td { padding-right: 10px; }
+  .kd-dk .kd-ch { display: none; }
+  .kd-dk tbody th, .kd-dk thead th:first-child { position: sticky; left: 0; background: var(--bg-surface); z-index: 1; }
+}
+</style>
 <!-- KW-LD:start (scripts/seo-ld.mjs) -->
 <script type="application/ld+json">
 {
@@ -323,7 +341,7 @@
 </section>
 
 </main>
-<script src="dictionary.js?v=11" defer></script>
+<script src="dictionary.js?v=12" defer></script>
 
 <!-- ========== FOOTER (canonical) ========== -->
 

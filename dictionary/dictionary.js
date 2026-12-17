@@ -124,7 +124,7 @@
   /* Full entries live in d/<letter>.json; fetched once per letter when a word is opened. */
   var SH = {}, HAS = {};
   function shard(k) {
-    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=8').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=9').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     return SH[k];
   }
   function head(e) { return (e.g && ART[e.g] ? '<span class="kd-art">' + ART[e.g] + '</span> ' : '') + '<span class="' + role(e) + '">' + esc(e.w) + '</span>'; }
@@ -147,6 +147,7 @@
     return HAS[k] ? '<a href="?w=' + encodeURIComponent(k) + '" lang="de">' + esc(c) + '</a>' : '<span lang="de">' + esc(c) + '</span>';
   }
   function render(e) {
+    CUR = e;
     var g = [];
     if (e.pos === 'NOUN' && e.g) g.push('<b>Gender</b> <span class="de"><span class="kd-art">' + ART[e.g] + '</span> ' + esc(e.w) + '</span>');
     var fa = e.fa || {};
@@ -212,6 +213,7 @@
         ((e.fam || []).length ? '<p class="kd-cp">' + e.fam.map(wlink).join('') + '</p>' : '') +
         ((e.opp || []).length ? '<p class="kd-opp"><b>Opposite</b> ' + e.opp.map(wlink).join('') + '</p>' : '') + '</section>' : '') +
       ((e.ch || []).length ? '<p class="kd-ch">Taught in ' + e.ch.map(chLink).join(', ') + '</p>' : '') +
+      '<p class="kd-report"><button type="button" data-report>Found a mistake? Report it</button></p>' +
       (forms.length ? '<p class="kd-forms">Forms: ' + forms.slice(0, 24).map(function (f) { return '<span lang="de">' + esc(f) + '</span>'; }).join(', ') + '</p>' : '');
   }
   function run(q, keep) {
@@ -222,7 +224,18 @@
   }
   var t;
   $('kd-q').addEventListener('input', function () { clearTimeout(t); var v = this.value; t = setTimeout(function () { run(v); }, 120); });
+  /* correction button: loads the shared Klarweg report form (report/kw-report.js) on first use */
+  function reportWord(e, btn) {
+    var go = function () { if (window.KW_Report && window.KW_Report.openWord) window.KW_Report.openWord(e.w, e.lv, e.w + (e.pos ? ' (' + (POS[e.pos] || e.pos) + ')' : ''), btn); };
+    if (window.KW_Report) return go();
+    var sc = document.createElement('script');
+    sc.src = '../report/kw-report.js?v=3'; sc.async = true; sc.onload = go;
+    sc.onerror = function () { btn.textContent = 'Could not open the form. Please try again.'; };
+    document.head.appendChild(sc);
+  }
+  var CUR = null;
   $('kd-entry').addEventListener('click', function (ev) {
+    var r = ev.target.closest('[data-report]'); if (r && CUR) { reportWord(CUR, r); return; }
     var b = ev.target.closest('[data-more]'); if (!b) return;
     b.previousElementSibling.querySelectorAll('li[hidden]').forEach(function (li) { li.hidden = false; }); b.remove();
   });
@@ -230,7 +243,7 @@
   $('kd-try').innerHTML = 'Try: ' + ['Zug', 'stehen', 'ging', 'ghar', 'घर', 'book', 'Häuser'].map(function (w) { return '<button type="button">' + w + '</button>'; }).join('');
   $('kd-try').addEventListener('click', function (ev) { if (ev.target.tagName === 'BUTTON') { $('kd-q').value = ev.target.textContent; run(ev.target.textContent); } });
 
-  fetch('index.json?v=8').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+  fetch('index.json?v=9').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     d.forEach(function (r) { HAS[r.w] = 1; });
     D = d.map(function (r) { return { w: r.w, pos: r.p, g: r.g, lv: r.lv, forms: r.f, k: r.k, m: r.m, s: r.s, i: r.i }; }); build();
     var lv = D.filter(function (e) { return e.lv; }).length;

@@ -648,7 +648,7 @@
     turnstileToken().then(function (token) {
       return submit({
         category: selectedCategory(),
-        description: M.desc.value.trim(),
+        description: (current.prefix || '') + M.desc.value.trim(),
         context: current.context
       }, M.upload || M.file, token);
     }).then(function (res) {
@@ -732,6 +732,9 @@
 
   function open(section, chapter, trigger) {
     build();
+    var sub0 = doc.getElementById('kwr-sub');   // reset text a dictionary report may have changed
+    if (sub0) sub0.textContent = 'Help us improve this lesson. Tell us what went wrong \u2014 we already know which section you are on.';
+    if (M && M.desc) M.desc.placeholder = 'Describe the problem\u2026';
     ensureStyles();
     current = {
       section: section, chapter: chapter, trigger: trigger || null,
@@ -862,6 +865,17 @@
     submit: submit,
     attach: attach,
     open: function (section, chapter, trigger) { try { open(section, chapter, trigger); } catch (e) {} },
+    /* Dictionary: report a word. level = the word's CEFR level (a1…c2), label e.g. "stehen · meaning 3". */
+    openWord: function (word, level, label, trigger) {
+      try {
+        var lv = /^(a1|a2|b1|b2|c1|c2)$/i.test(level || '') ? level.toLowerCase() : 'a1';
+        open({ id: 'word', label: 'Word: ' + label }, { id: lv + '-dictionary', number: null, title: 'Dictionary' }, trigger);
+        if (current) current.prefix = '[Dictionary: ' + label + '] ';
+        var sub = doc.getElementById('kwr-sub');
+        if (sub) sub.textContent = 'Wrong meaning, Hindi, example or grammar? Tell us which one (e.g. meaning 3) and what it should be.';
+        if (M && M.desc) M.desc.placeholder = 'e.g. Meaning 2: the Hindi should be …';
+      } catch (e) {}
+    },
     close: function () { try { close(true); } catch (e) {} },
     _internals: function () { return M; }   // test harness only
   };

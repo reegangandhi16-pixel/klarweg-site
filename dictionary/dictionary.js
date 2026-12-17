@@ -159,6 +159,73 @@
     var k = c.replace(/^(der|die|das)\s+/, '').replace(/\s*\(.*\)$/, '').split(' / ')[0];
     return HAS[k] ? '<a href="?w=' + encodeURIComponent(k) + '" lang="de">' + esc(c) + '</a>' : '<span lang="de">' + esc(c) + '</span>';
   }
+  /* Full verb tables. Simple forms come from the data (by person, with reflexive pronoun, multi-word part and
+     separable particle already in place); compound tenses are built here from aux + participle / infinitive. */
+  var AUX = {
+    haben: { p: ['habe', 'hast', 'hat', 'haben', 'habt', 'haben'], t: ['hatte', 'hattest', 'hatte', 'hatten', 'hattet', 'hatten'],
+      k1: ['habe', 'habest', 'habe', 'haben', 'habet', 'haben'], k2: ['hätte', 'hättest', 'hätte', 'hätten', 'hättet', 'hätten'] },
+    sein: { p: ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], t: ['war', 'warst', 'war', 'waren', 'wart', 'waren'],
+      k1: ['sei', 'seist', 'sei', 'seien', 'seiet', 'seien'], k2: ['wäre', 'wärst', 'wäre', 'wären', 'wärt', 'wären'] },
+    werden: { p: ['werde', 'wirst', 'wird', 'werden', 'werdet', 'werden'], k1: ['werde', 'werdest', 'werde', 'werden', 'werdet', 'werden'],
+      k2: ['würde', 'würdest', 'würde', 'würden', 'würdet', 'würden'] }
+  };
+  var RPS = { mich: 1, dich: 1, sich: 1, uns: 1, euch: 1, mir: 1, dir: 1 };
+  var PRON = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
+  var RP = { acc: ['mich', 'dich', 'sich', 'uns', 'euch', 'sich'], dat: ['mir', 'dir', 'sich', 'uns', 'euch', 'sich'] };
+  var OFTEN = { sein: 1, haben: 1, werden: 1, 'können': 1, 'müssen': 1, wollen: 1, sollen: 1, 'dürfen': 1, 'mögen': 1, wissen: 1 };
+  function conjTables(e, fa) {
+    var c = e.cj, aux = AUX[c.aux], W = AUX.werden, often = OFTEN[c.inf];
+    var mid = function (k) { return [c.refl ? RP[c.refl][k] : '', c.pre].filter(Boolean).join(' '); };
+    var cmp = function (fin, last) { return fin.map(function (a, k) { return [a, mid(k), last].filter(Boolean).join(' '); }); };
+    var auxInf = c.aux;
+    var card = function (title, hint, forms, opt) {
+      opt = opt || {};
+      var pr = opt.pr || PRON;
+      return '<div class="kd-tc"><h4>' + title + (opt.common ? ' <span class="kd-often">common</span>' : '') + '</h4>' +
+        (hint ? '<p class="kd-th">' + hint + '</p>' : '') + '<table><tbody>' + forms.map(function (f, k) {
+          return '<tr><td class="p r-subject" lang="de">' + pr[k] + '</td><td class="f" lang="de">' + f.split(' ').map(function (w) { return '<span class="' + (RPS[w] && c.refl ? 'r-object' : 'r-verb') + '">' + esc(w) + '</span>'; }).join(' ') + (opt.bang ? '!' : '') + '</td><td class="s">' + (opt.audio ? say(fa[f], pr[k].split('/')[0] + ' ' + f) : '') + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    };
+    var tabs = [];
+    tabs.push(['Indikativ',
+      card('Präsens', 'present · abhi / aadat: <i>main karta hoon</i>', c.p, { audio: 1, common: 1 }) +
+      card('Präteritum', often ? 'simple past · is verb ke liye bolne mein bhi common' : 'simple past · zyada likhne mein (kahani, news)', c.t, { audio: 1, common: often }) +
+      card('Perfekt', 'past · bolne mein sabse common: <i>maine kiya</i>', cmp(aux.p, c.pII), { common: !often || c.inf === 'wissen' }) +
+      card('Plusquamperfekt', 'past se pehle ka past: <i>maine kar liya tha</i>', cmp(aux.t, c.pII)) +
+      card('Futur I', 'future: <i>main karunga</i>', cmp(W.p, c.inf)) +
+      card('Futur II', 'future mein poora ho chuka hoga: <i>maine kar liya hoga</i>', cmp(W.p, c.pII + ' ' + auxInf))]);
+    tabs.push(['Konjunktiv',
+      (c.k2 ? card('Konjunktiv II', 'agar / kaash / polite: <i>main karta</i>', c.k2, { common: often }) : '') +
+      card('würde + Infinitiv', 'Konjunktiv II bolchaal mein: <i>main karta (agar…)</i>', cmp(W.k2, c.inf), { common: !often }) +
+      card('Konjunktiv II Plusquamperfekt', 'agar past mein hota: <i>maine kiya hota</i>', cmp(aux.k2, c.pII), { common: 1 }) +
+      card('Konjunktiv I', 'indirect speech (news): <i>usne kaha ki wo karta hai</i>', c.k1) +
+      card('Konjunktiv I Perfekt', 'indirect speech, past: <i>usne kaha ki usne kiya</i>', cmp(aux.k1, c.pII)) +
+      card('Konjunktiv I Futur', 'indirect speech, future', cmp(W.k1, c.inf))]);
+    if (c.imp) tabs.push(['Imperativ', card('Imperativ', 'order / request', c.imp, { pr: ['du', 'ihr', 'Sie'], bang: 1, common: 1 })]);
+    var sich = c.refl ? 'sich ' : '';
+    var nf = [['Infinitiv', sich + [c.pre, c.inf].filter(Boolean).join(' ')], ['Infinitiv Perfekt', sich + [c.pre, c.pII, auxInf].filter(Boolean).join(' ')],
+      ['zu-Infinitiv', sich + c.zu], ['Partizip I', c.pI], ['Partizip II', c.pII]];
+    tabs.push(['Infinitiv & Partizip', '<div class="kd-tc kd-nf"><table><tbody>' + nf.map(function (r) {
+      return '<tr><td class="p">' + r[0] + '</td><td class="f" lang="de"><span class="r-verb">' + esc(r[1]) + '</span></td></tr>';
+    }).join('') + '</tbody></table></div>']);
+    var id = 'kd-cj-' + (++CJN);
+    return '<section class="kd-conj" aria-label="Conjugation"><h3>Conjugation</h3>' +
+      (c.prep ? '<p class="kd-th">Used with <b lang="de">' + esc(c.prep) + '</b>: <i lang="de">ich ' + esc(c.p[0]) + ' ' + esc(c.prep) + ' …</i></p>' : '') +
+      '<div class="kd-ctabs" role="tablist">' + tabs.map(function (t, k) {
+        return '<button type="button" role="tab" id="' + id + '-t' + k + '" aria-controls="' + id + '-p' + k + '" aria-selected="' + (k === 0) + '">' + t[0] + '</button>';
+      }).join('') + '</div>' + tabs.map(function (t, k) {
+        return '<div class="kd-cpanel" role="tabpanel" id="' + id + '-p' + k + '" aria-labelledby="' + id + '-t' + k + '"' + (k ? ' hidden' : '') + '><div class="kd-conj-grid">' + t[1] + '</div></div>';
+      }).join('') +
+      '<p class="kd-src">Forms are built by Klarweg’s grammar rules from the forms taught in the course.</p></section>';
+  }
+  var CJN = 0;
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.kd-ctabs [role=tab]'); if (!b) return;
+    var bar = b.parentNode;
+    bar.querySelectorAll('[role=tab]').forEach(function (t) {
+      var on = t === b; t.setAttribute('aria-selected', String(on)); document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  });
   function render(e) {
     CUR = e;
     var g = [];
@@ -168,21 +235,7 @@
     if (e.npl && !e.pl) g.push('<b>Plural</b> <span class="kd-npl">usually no plural</span>');
     else if (e.pl) g.push('<b>Plural</b> <span class="de"><span class="kd-art">die</span> <span class="r-object">' + esc(e.pl) + '</span></span>' + say(fa[e.pl], 'die ' + e.pl) +
       (e.npl ? ' <span class="kd-npl">rare' + (e.pln ? ': ' + esc(e.pln.charAt(0).toLowerCase() + e.pln.slice(1)) : '') + '</span>' : (e.pln ? ' <span class="kd-npl">' + esc(e.pln) + '</span>' : '')));
-    var conj = '';
-    if (e.cj) {
-      var PR = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
-      var tab = function (title, forms) {
-        return '<table><caption>' + title + '</caption><tbody>' + forms.map(function (f, k) {
-          return '<tr><td class="p r-subject" lang="de">' + PR[k] + '</td><td class="f" lang="de"><span class="r-verb">' + esc(f) + '</span></td><td class="s">' + say(fa[f], PR[k] + ' ' + f) + '</td></tr>';
-        }).join('') + '</tbody></table>';
-      };
-      var pf = e.cj.pf.split(' ');
-      conj = '<section class="kd-conj" aria-label="Conjugation"><h3>Conjugation</h3><div class="kd-conj-grid">' +
-        tab('Präsens · present', e.cj.p) + tab('Präteritum · simple past', e.cj.t) + '</div>' +
-        '<p class="kd-perf"><b>Perfekt</b> <span class="f" lang="de"><span class="r-subject">er</span> <span class="r-verb">' + esc(pf[0]) + '</span> <span class="r-verb">' + esc(pf.slice(1).join(' ')) + '</span></span>' + say(fa[e.cj.pf], 'er ' + e.cj.pf) + '</p>' +
-        (e.cj.src === 'rule' ? '<p class="kd-src">Present and past by person are built by rule from the Klarweg forms (' + esc(e.cj.p[2]) + ', ' + esc(e.cj.t[0]) + ', ' + esc(e.cj.pf) + ').</p>' : '') +
-        '</section>';
-    }
+    var conj = e.cj ? conjTables(e, fa) : '';
     var senses = e.senses.map(function (s) {
       var exs = (s.ex || []).map(function (x) { return { de: x.de, hg: x.hing, en: x.en }; }).concat(s.ai || []);
       var ex = exs.slice(0, 2).map(function (x) {

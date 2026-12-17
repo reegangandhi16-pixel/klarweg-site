@@ -19,10 +19,23 @@
   var say = function (key, label) { return key ? '<button type="button" class="kd-say" data-a="' + esc(key) + '" data-state="idle" aria-label="Listen: ' + esc(label) + '">' + SPK + '</button>' : ''; };
   /* One player; stop before play, never autoplay. Files: /api/media/ (free word audio). */
   var player = null, playingBtn = null;
+  var SLOW = false;
+  try { SLOW = localStorage.getItem('kd-slow') === '1'; } catch (e) {}
+  function speedBtn() {
+    return '<button type="button" class="kd-speed" data-speed aria-pressed="' + SLOW + '" title="Play all audio slower">' +
+      '<span aria-hidden="true">🐢</span> Slow audio</button>';
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-speed]'); if (!b) return;
+    SLOW = !SLOW; try { localStorage.setItem('kd-slow', SLOW ? '1' : '0'); } catch (e) {}
+    document.querySelectorAll('[data-speed]').forEach(function (x) { x.setAttribute('aria-pressed', String(SLOW)); });
+    if (player) player.playbackRate = SLOW ? 0.75 : 1;
+  });
   function stop() { if (player) { player.pause(); player = null; } if (playingBtn) { playingBtn.dataset.state = 'idle'; playingBtn = null; } }
   function play(btn) {
     var same = btn === playingBtn; stop(); if (same) return;
     var a = new Audio('/api/media/' + btn.dataset.a.split('/').map(encodeURIComponent).join('/'));
+    if (SLOW) { a.playbackRate = 0.75; a.preservesPitch = true; }   // same file, slower: for new listeners
     player = a; playingBtn = btn; btn.dataset.state = 'loading';
     a.addEventListener('playing', function () { if (player === a) btn.dataset.state = 'playing'; });
     a.addEventListener('ended', function () { if (player === a) stop(); });
@@ -124,7 +137,7 @@
   /* Full entries live in d/<letter>.json; fetched once per letter when a word is opened. */
   var SH = {}, HAS = {};
   function shard(k) {
-    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=9').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    if (!SH[k]) SH[k] = fetch('d/' + k + '.json?v=10').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     return SH[k];
   }
   function head(e) { return (e.g && ART[e.g] ? '<span class="kd-art">' + ART[e.g] + '</span> ' : '') + '<span class="' + role(e) + '">' + esc(e.w) + '</span>'; }
@@ -173,8 +186,9 @@
     var senses = e.senses.map(function (s) {
       var exs = (s.ex || []).map(function (x) { return { de: x.de, hg: x.hing, en: x.en }; }).concat(s.ai || []);
       var ex = exs.slice(0, 2).map(function (x) {
-        return '<div class="kd-ex"><p class="de" lang="de">' + esc(x.de) + '</p>' + (x.hg ? '<p class="t hg">' + esc(x.hg) + '</p>' : '') +
-          (x.hi ? '<p class="t hi" lang="hi">' + esc(x.hi) + '</p>' : '') + (x.en ? '<p class="t">' + esc(x.en) + '</p>' : '') + '</div>';
+        var au = x.au || {};
+        return '<div class="kd-ex"><p class="de" lang="de">' + esc(x.de) + say(au.de, x.de) + '</p>' + (x.hg ? '<p class="t hg">' + esc(x.hg) + '</p>' : '') +
+          (x.hi ? '<p class="t hi" lang="hi">' + esc(x.hi) + say(au.hi, x.hi) + '</p>' : '') + (x.en ? '<p class="t">' + esc(x.en) + say(au.en, x.en) + '</p>' : '') + '</div>';
       }).join('');
       var lock = (s.locked || []).length ? '<p class="kd-lock">More examples in ' + s.locked.map(chLink).join(', ') + '</p>' : '';
       var hg = (s.hg || []).length ? s.hg : null;
@@ -188,7 +202,7 @@
     $('kd-entry').innerHTML =
       '<div class="kd-head"><h2 lang="de">' + head(e) + '</h2>' + say(e.a, (e.g && ART[e.g] ? ART[e.g] + ' ' : '') + e.w) +
       (e.ipa ? '<span class="kd-ipa">/' + esc(e.ipa) + '/</span>' : '') + '<span class="kd-meta">' + esc(POS[e.pos] || '') + '</span>' +
-      (e.lv ? '<span class="kd-lvl" title="First taught at this level">' + esc(e.lv) + '</span>' : '') + '</div>' +
+      (e.lv ? '<span class="kd-lvl" title="First taught at this level">' + esc(e.lv) + '</span>' : '') + speedBtn() + '</div>' +
       (g.length ? '<div class="kd-gram">' + g.join(' · ') + '</div>' : '') +
       (e.tip ? '<p class="kd-tip"><b>Klarweg tip</b> ' + esc(e.tip) + '</p>' : '') +
       '<ol class="kd-senses">' + senses + '</ol>' +
@@ -243,7 +257,7 @@
   $('kd-try').innerHTML = 'Try: ' + ['Zug', 'stehen', 'ging', 'ghar', 'घर', 'book', 'Häuser'].map(function (w) { return '<button type="button">' + w + '</button>'; }).join('');
   $('kd-try').addEventListener('click', function (ev) { if (ev.target.tagName === 'BUTTON') { $('kd-q').value = ev.target.textContent; run(ev.target.textContent); } });
 
-  fetch('index.json?v=9').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+  fetch('index.json?v=10').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     d.forEach(function (r) { HAS[r.w] = 1; });
     D = d.map(function (r) { return { w: r.w, pos: r.p, g: r.g, lv: r.lv, forms: r.f, k: r.k, m: r.m, s: r.s, i: r.i }; }); build();
     var lv = D.filter(function (e) { return e.lv; }).length;

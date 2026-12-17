@@ -211,6 +211,7 @@
     var id = 'kd-cj-' + (++CJN);
     return '<section class="kd-conj" aria-label="Conjugation"><h3>Conjugation</h3>' +
       (c.prep ? '<p class="kd-th">Used with <b lang="de">' + esc(c.prep) + '</b>: <i lang="de">ich ' + esc(c.p[0]) + ' ' + esc(c.prep) + ' …</i></p>' : '') +
+      (c.note ? '<p class="kd-th" lang="de">' + esc(c.note) + '</p>' : '') +
       '<div class="kd-ctabs" role="tablist">' + tabs.map(function (t, k) {
         return '<button type="button" role="tab" id="' + id + '-t' + k + '" aria-controls="' + id + '-p' + k + '" aria-selected="' + (k === 0) + '">' + t[0] + '</button>';
       }).join('') + '</div>' + tabs.map(function (t, k) {

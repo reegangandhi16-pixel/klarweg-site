@@ -59,7 +59,7 @@
     const s = $('.save span'); if (s) s.textContent = on ? 'Saved' : 'Save word';
     const d = $('.d-save'); if (d) d.textContent = on ? '★ Saved' : '☆ Save';
     const list = (id, xs) => { const ul = document.getElementById(id); if (ul) ul.innerHTML = xs.map((x) => `<li><a href="${x.p}" lang="de"></a></li>`).join(''); if (ul) $$('a', ul).forEach((a, i) => a.textContent = xs[i].w); };
-    list('saved', saved()); list('recent', store.get('kd-recent').filter((x) => x.w !== W).slice(0, 8));
+    list('saved', saved().slice(0, 30)); list('recent', store.get('kd-recent').filter((x) => x.w !== W).slice(0, 8));
   };
   const toast = (t) => { const el = $('.toast'); if (!el) return; el.textContent = t; el.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), 2200); };
   const toggle = (ev) => {
@@ -69,8 +69,9 @@
     toast(had ? 'Removed from your saved words' : `Saved · ${W} is in your saved words`);
   };
   $$('.save,.d-save').forEach((b) => b.onclick = toggle);
-  store.set('kd-recent', [{ w: W, p: page }, ...store.get('kd-recent').filter((x) => x.w !== W)].slice(0, 20));
+  if (W) store.set('kd-recent', [{ w: W, p: page }, ...store.get('kd-recent').filter((x) => x.w !== W)].slice(0, 20));
   paint();
+  const mine = $('#mine'); if (mine && (saved().length || store.get('kd-recent').length)) mine.hidden = false;
 
   /* practice */
   const quiz = $('.quiz');
@@ -135,26 +136,31 @@
     document.head.appendChild(sc);
   });
 
-  /* header search: the dictionary index (index.json, then index-2.json) loads on first focus; results link to word pages */
+  /* search: the dictionary index (index.json, then index-2.json) loads on first use; results link to word pages */
+  const fold = (s) => String(s).toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').trim();
+  let rows = null, loading = null;
+  const ART = { m: 'der', f: 'die', n: 'das' };
+  const load = () => loading || (loading = Promise.all(['index.json?v=13', 'index-2.json?v=1'].map((u) => fetch(u).then((r) => r.json()).catch(() => []))).then(([a, b]) => { rows = a.concat(b); }));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const parts = (k) => String(k).split(/[,;/]/).map((x) => x.replace(/\(.*?\)|\[.*?\]/g, '').replace(/^\s*to\s+/i, '').trim()).filter(Boolean);
+  const find = (v, n = 8) => {
+    const raw = v.trim(), f = fold(v), dev = /[\u0900-\u097F]/.test(v); if (!f) return [];
+    const hit = [];
+    for (const r of rows) {
+      let s = 9;
+      const fw = fold(r.w);
+      if (r.w === raw) s = 0; else if (fw === f) s = 0.2; else if ((r.f || []).some((x) => fold(x) === f)) s = 1;
+      else if ((r.k || []).some((k) => parts(k).some((x) => (dev ? x === raw : fold(x) === f)))) s = 2;
+      else if (fw.startsWith(f)) s = 3;
+      if (s < 9) hit.push([s + (r.lv ? 0 : 0.5) + fw.length / 100, r]);
+    }
+    return hit.sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
+  };
+  const href = (r) => (r.slug ? r.slug : './?w=' + encodeURIComponent(r.w));
+  const POSN = { NOUN: 'noun', VERB: 'verb', ADJ: 'adjective', ADV: 'adverb', ADP: 'preposition', CONJ: 'conjunction', CCONJ: 'conjunction', SCONJ: 'conjunction', PRON: 'pronoun', DET: 'article', NUM: 'number', INTJ: 'interjection', PART: 'particle', PROPN: 'name', PHRASE: 'phrase' };
   const q = $('#q'), sug = $('#sug');
   if (q && sug) {
-    const fold = (s) => String(s).toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').trim();
-    let rows = null, loading = null, sel = -1, items = [];
-    const ART = { m: 'der', f: 'die', n: 'das' };
-    const load = () => loading || (loading = Promise.all(['index.json?v=13', 'index-2.json?v=1'].map((u) => fetch(u).then((r) => r.json()).catch(() => []))).then(([a, b]) => { rows = a.concat(b); }));
-    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const find = (v) => {
-      const f = fold(v), dev = /[\u0900-\u097F]/.test(v); if (!f) return [];
-      const hit = [];
-      for (const r of rows) {
-        let s = 9;
-        if (fold(r.w) === f) s = 0; else if ((r.f || []).some((x) => fold(x) === f)) s = 1; else if (fold(r.w).startsWith(f)) s = 2;
-        else if ((r.k || []).some((k) => (dev ? k.includes(v.trim()) : fold(k.replace(/^to /, '')) === f))) s = 3;
-        if (s < 9) hit.push([s + (r.lv ? 0 : 0.5) + fold(r.w).length / 100, r]);
-      }
-      return hit.sort((a, b) => a[0] - b[0]).slice(0, 8).map((x) => x[1]);
-    };
-    const href = (r) => (r.slug ? r.slug : './?w=' + encodeURIComponent(r.w));
+    let sel = -1, items = [];
     const show = () => {
       const v = q.value; if (!v.trim()) { sug.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
       if (!rows) { load().then(show); return; }
@@ -173,5 +179,39 @@
       else if (ev.key === 'Escape') { sug.hidden = true; q.setAttribute('aria-expanded', 'false'); }
     });
     document.addEventListener('click', (ev) => { if (!ev.target.closest('.find')) { sug.hidden = true; q.setAttribute('aria-expanded', 'false'); } });
+  }
+
+  /* home: big search, ?w= links, word of the day */
+  const hq = $('#hq'), hres = $('#hres');
+  if (hq && hres) {
+    const run = (v, jump) => {
+      if (!v.trim()) { hres.hidden = true; return; }
+      if (!rows) { hres.hidden = false; hres.innerHTML = '<li class="se">Loading the dictionary…</li>'; load().then(() => run(v, jump)); return; }
+      const res = find(v, 12);
+      if (jump && res[0] && res[0].slug && (res[0].w === v.trim() || fold(res[0].w) === fold(v))) { location.replace(res[0].slug); return; }
+      hres.hidden = false;
+      hres.innerHTML = res.length ? res.map((r) => `<li><a href="${esc(href(r))}"><span class="sw" lang="de">${r.g && ART[r.g] ? `<span class="art g-${r.g}">${ART[r.g]}</span> ` : ''}${esc(r.w)}</span><span class="sp">${esc(POSN[r.p] || '')}${r.lv ? ' · ' + r.lv : ''}</span><span class="sm">${esc(r.m)}</span></a></li>`).join('')
+        : `<li class="se">No word found for “${esc(v)}”. Try the German spelling, or English / Hinglish.</li>`;
+    };
+    let t = 0;
+    hq.addEventListener('focus', load, { once: true });
+    hq.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => run(hq.value), 90); });
+    hq.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); const a = $('a', hres); if (a && rows) location.href = a.href; else run(hq.value, true); } });
+    $$('.try button').forEach((b) => b.onclick = () => { hq.value = b.textContent; run(hq.value); hq.focus(); });
+    const w0 = new URLSearchParams(location.search).get('w');
+    if (w0) { hq.value = w0; run(w0, true); }
+  }
+  const wod = $('#wod'), wd = $('#wod-data');
+  if (wod && wd) {
+    try {
+      const F = JSON.parse(wd.textContent), day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), x = F[day % F.length];
+      if (x) {
+        wod.href = x.s;
+        const src = $('source', wod), img = $('img', wod);
+        if (src) src.srcset = x.i + '-800.avif'; if (img) img.src = x.i + '-800.webp';
+        $('.wod-w', wod).innerHTML = (x.g ? `<span class="art g-${x.g}">${ART[x.g]}</span> ` : '') + `<span class="w">${esc(x.w)}</span>`;
+        $('.wod-m', wod).textContent = x.m;
+      }
+    } catch (e) { /* keep the built-in word */ }
   }
 }

@@ -319,8 +319,12 @@
       try { w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); w.clarity('consent', false); } catch (e) {}
     }
   }
-  /* <script type="text/plain" data-kw-consent-src="…"> (AdSense, rewritten at publish) */
+  /* Legacy gated AdSense tags on already-published pages: activate on load
+     (except dictionary, which carries no ads) so review crawlers and visitors
+     see the real tag without a consent click. New publishes emit the normal
+     async tag directly (scripts/add-growth.mjs). */
   function activateConsentScripts() {
+    if (/^\/dictionary(\/|$)/.test(location.pathname)) return;
     var list = d.querySelectorAll('script[data-kw-consent-src]');
     for (var i = 0; i < list.length; i++) {
       var old = list[i], s = d.createElement('script');
@@ -598,7 +602,7 @@
   function start() {
     if (isPrivate || !d.body) return;
     watchAccess();
-    if (consent() === 'granted') activateConsentScripts();
+    activateConsentScripts();
 
     if (isChapter) set(K.chViews, num(K.chViews) + 1);
     set(K.views, num(K.views) + 1);

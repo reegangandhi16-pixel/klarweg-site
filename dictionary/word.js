@@ -140,6 +140,8 @@
   const fold = (s) => String(s).toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').trim();
   let rows = null, loading = null;
   const ART = { m: 'der', f: 'die', n: 'das' };
+  // Search and saved entries keep their original spelling and identity.
+  const nounText = ({ w, g }) => ART[g] && w.startsWith(ART[g] + ' ') ? w.slice(4) : w;
   const load = () => loading || (loading = Promise.all(['index.json?v=13', 'index-2.json?v=1'].map((u) => fetch(u).then((r) => r.json()).catch(() => []))).then(([a, b]) => { rows = a.concat(b); }));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const parts = (k) => String(k).split(/[,;/]/).map((x) => x.replace(/\(.*?\)|\[.*?\]/g, '').replace(/^\s*to\s+/i, '').trim()).filter(Boolean);
@@ -165,7 +167,7 @@
       const v = q.value; if (!v.trim()) { sug.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
       if (!rows) { load().then(show); return; }
       items = find(v); sel = -1;
-      sug.innerHTML = items.length ? items.map((r) => `<li><a role="option" href="${esc(href(r))}"><span class="sw" lang="de">${r.g && ART[r.g] ? ART[r.g] + ' ' : ''}${esc(r.w)}</span><span class="sm">${esc(r.m)}</span></a></li>`).join('')
+      sug.innerHTML = items.length ? items.map((r) => `<li><a role="option" href="${esc(href(r))}"><span class="sw" lang="de">${r.g && ART[r.g] ? ART[r.g] + ' ' : ''}${esc(nounText(r))}</span><span class="sm">${esc(r.m)}</span></a></li>`).join('')
         : `<li class="se">No word found. <a href="./?w=${encodeURIComponent(v)}">Search the full dictionary</a></li>`;
       sug.hidden = false; q.setAttribute('aria-expanded', 'true');
     };
@@ -190,7 +192,7 @@
       const res = find(v, 12);
       if (jump && res[0] && res[0].slug && (res[0].w === v.trim() || fold(res[0].w) === fold(v))) { location.replace(res[0].slug); return; }
       hres.hidden = false;
-      hres.innerHTML = res.length ? res.map((r) => `<li><a href="${esc(href(r))}"><span class="sw" lang="de">${r.g && ART[r.g] ? `<span class="art g-${r.g}">${ART[r.g]}</span> ` : ''}${esc(r.w)}</span><span class="sp">${esc(POSN[r.p] || '')}${r.lv ? ' · ' + r.lv : ''}</span><span class="sm">${esc(r.m)}</span></a></li>`).join('')
+      hres.innerHTML = res.length ? res.map((r) => `<li><a href="${esc(href(r))}"><span class="sw" lang="de">${r.g && ART[r.g] ? `<span class="art g-${r.g}">${ART[r.g]}</span> ` : ''}${esc(nounText(r))}</span><span class="sp">${esc(POSN[r.p] || '')}${r.lv ? ' · ' + r.lv : ''}</span><span class="sm">${esc(r.m)}</span></a></li>`).join('')
         : `<li class="se">No word found for “${esc(v)}”. Try the German spelling, or English / Hinglish.</li>`;
     };
     let t = 0;
@@ -209,7 +211,7 @@
         wod.href = x.s;
         const src = $('source', wod), img = $('img', wod);
         if (src) src.srcset = x.i + '-800.avif'; if (img) img.src = x.i + '-800.webp';
-        $('.wod-w', wod).innerHTML = (x.g ? `<span class="art g-${x.g}">${ART[x.g]}</span> ` : '') + `<span class="w">${esc(x.w)}</span>`;
+        $('.wod-w', wod).innerHTML = (x.g ? `<span class="art g-${x.g}">${ART[x.g]}</span> ` : '') + `<span class="w">${esc(nounText(x))}</span>`;
         $('.wod-m', wod).textContent = x.m;
       }
     } catch (e) { /* keep the built-in word */ }

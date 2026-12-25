@@ -6,9 +6,8 @@
 
    What it shows (never more than ONE prompt on screen at a time):
      1. Cookie banner  — first visit, bottom of the screen.
-        Accept (green) / Reject (outlined, same size: EU law wants
-        both choices equally easy). Analytics (Clarity) and AdSense
-        load only after Accept. Re-asked after 12 months.
+        Accept / Reject controls Microsoft Clarity for 365 days.
+        Google handles advertising preferences separately.
         Any element with [data-kw-cookie-settings] reopens it.
      2. Offer bar      — slim bar above the navigation on marketing
         and guide pages. Dismiss = hidden for 3 days.
@@ -308,36 +307,22 @@
      ============================================================ */
   function consent() {
     var v = get(K.consent);
-    if ((v === 'granted' || v === 'denied') && Date.now() - num(K.consentAt) < 365 * DAY) return v;
+    var age = Date.now() - num(K.consentAt);
+    if ((v === 'granted' || v === 'denied') && age >= 0 && age < 365 * DAY) return v;
     return '';
+  }
+  function notifyConsent(v) {
+    try { w.dispatchEvent(new CustomEvent('kw:consent', { detail: v })); } catch (e) {}
   }
   function setConsent(v) {
     set(K.consent, v); set(K.consentAt, Date.now());
-    try { w.dispatchEvent(new CustomEvent('kw:consent', { detail: v })); } catch (e) {}
-    if (v === 'granted') activateConsentScripts();
-    else if (typeof w.clarity === 'function') {
-      try { w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); w.clarity('consent', false); } catch (e) {}
-    }
-  }
-  /* Legacy gated AdSense tags on already-published pages: activate on load
-     (except dictionary, which carries no ads) so review crawlers and visitors
-     see the real tag without a consent click. New publishes emit the normal
-     async tag directly (scripts/add-growth.mjs). */
-  function activateConsentScripts() {
-    if (/^\/dictionary(\/|$)/.test(location.pathname)) return;
-    var list = d.querySelectorAll('script[data-kw-consent-src]');
-    for (var i = 0; i < list.length; i++) {
-      var old = list[i], s = d.createElement('script');
-      s.async = true; s.src = old.getAttribute('data-kw-consent-src');
-      if (old.getAttribute('crossorigin') != null) s.crossOrigin = old.getAttribute('crossorigin');
-      old.parentNode.replaceChild(s, old);
-    }
+    notifyConsent(v);
   }
   function cookieBanner(force) {
     if (!force && consent()) return false;
     var n = el('div', { 'class': 'kwg kwg-cookie kwg-up', role: 'region', 'aria-label': 'Cookie consent' },
-      '<p><strong>We value your privacy</strong>We use cookies to improve your experience and analyse site traffic. ' +
-      'By clicking “Accept”, you consent to our use of cookies. Read our <a href="/privacy#cookies">Privacy Policy</a>.</p>' +
+      '<p><strong>Allow analytics cookies?</strong>Microsoft Clarity uses cookies, clicks and session replays to help us improve Klarweg. ' +
+      'Google ad choices are separate. <a href="/privacy#cookie-choice">Privacy and settings</a></p>' +
       '<div class="kwg-cookie-btns">' +
         '<button type="button" class="kwg-btn kwg-no" data-a="no">Reject</button>' +
         '<button type="button" class="kwg-btn kwg-yes" data-a="yes">Accept</button>' +
@@ -602,7 +587,15 @@
   function start() {
     if (isPrivate || !d.body) return;
     watchAccess();
-    activateConsentScripts();
+    var analytics = !!d.getElementById('kw-analytics');
+    var choice = consent();
+    if (analytics && choice) notifyConsent(choice);
+    // A withdrawal on the privacy page also applies to open study tabs.
+    if (analytics) w.addEventListener('storage', function (event) {
+      if (event.key === K.consent || event.key === K.consentAt || event.key === null) {
+        notifyConsent(consent() || 'denied');
+      }
+    });
 
     if (isChapter) set(K.chViews, num(K.chViews) + 1);
     set(K.views, num(K.views) + 1);
@@ -617,8 +610,8 @@
       return;
     }
 
-    var asked = !consent();
-    whenTourSettled(function () { cookieBanner(false); });
+    var asked = analytics && !choice;
+    if (asked) whenTourSettled(function () { cookieBanner(false); });
     if (marketing) offerBar();
 
     if (isChapter) {

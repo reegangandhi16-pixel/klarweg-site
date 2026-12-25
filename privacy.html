@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><style id="kw-app-nav">@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
-<script type="speculationrules" id="kw-app-prefetch">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/account/*","/account","/exam/*","/exam","/admin/*","/report/*","/access/*","/api/*","/*\\?*","/*.pdf","/*.zip","/*.mp3"]}},{"not":{"selector_matches":"[download], [target=_blank], [rel~=nofollow], [data-kw-buy]"}}]},"eagerness":"moderate"}]}</script>
+<script type="speculationrules" id="kw-app-prefetch">{"prefetch":[{"where":{"and":[{"href_matches":"/\u002a"},{"not":{"href_matches":["/account/\u002a","/account","/exam/\u002a","/exam","/admin/\u002a","/report/\u002a","/access/\u002a","/api/\u002a","/\u002a\\?\u002a","/\u002a.pdf","/\u002a.zip","/\u002a.mp3"]}},{"not":{"selector_matches":"[download], [target=_blank], [rel~=nofollow], [data-kw-buy]"}}]},"eagerness":"moderate"}]}</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -48,9 +48,8 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#E55A3F">
 <link rel="stylesheet" href="public-design.css?v=3">
-<script id="kw-analytics">(function(w,d,id){function load(){if(w.__kwClarity)return;w.__kwClarity=1;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(w,d,"clarity","script",id);}var ok=false;try{ok=w.localStorage.getItem("kw-consent")==="granted"}catch(e){}if(ok)load();else w.addEventListener("kw:consent",function(e){if(e.detail==="granted")load();});})(window,document,"zqd2s25jwm");</script>
-<script src="/kw-growth.js?v=3" defer id="kw-growth"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4203914253577733" crossorigin="anonymous"></script>
+<script id="kw-analytics">(function(w,d,id){function load(){if(w.__kwClarity)return;w.__kwClarity=1;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(w,d,"clarity","script",id);}w.addEventListener("kw:consent",function(e){if(e.detail==="granted")load();if(w.__kwClarity)w.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:e.detail==="granted"?"granted":"denied"});});})(window,document,"zqd2s25jwm");</script>
+<script src="/kw-growth.js?v=4" defer id="kw-growth"></script>
 </head>
 <body class="kw-public-design kw-design-marketing">
 
@@ -101,7 +100,7 @@
   <div class="container legal-wrap">
     <div class="eyebrow-row"><span class="eyebrow">Legal</span></div>
     <h1 class="display-md">Klarweg Privacy Policy</h1>
-    <p class="legal-meta">Last updated: 11 December 2026 · Applies to klarweg.co (klarweg.in redirects here)</p>
+    <p class="legal-meta">Last updated 25 December 2026 · Applies to klarweg.co (klarweg.in redirects here)</p>
 
     <div class="legal-toc">
       <h2>On this page</h2>
@@ -168,7 +167,7 @@
 
     <h2 id="cookies">5. Cookies and local storage</h2>
     <p>When you log in, Klarweg sets a session cookie that keeps you signed in. It is marked <code>HttpOnly</code> (not readable by page scripts) and <code>Secure</code>, so it is only ever sent over HTTPS. It is also marked <code>SameSite=None</code>, which is required because the site and the API are served from different domains — without it, your signed-in requests to the API wouldn't be authenticated. It carries no personal information itself — it is a reference our server uses to look up your logged-in session. See section 7 for third-party advertising cookies and section 7A for website usage analytics.</p>
-    <p id="cookie-choice"><strong>Your cookie choice.</strong> On your first visit we ask whether you accept cookies. Microsoft Clarity (section 7A) loads only after you press <strong>Accept</strong>; if you press <strong>Reject</strong> or do not answer, it is not loaded. The Google AdSense script (section 7) loads with eligible free learning pages so Google can verify the site and serve ads; where a Google ad privacy message is shown, your choices there control personalised advertising. The session cookie that keeps you signed in is strictly necessary and is not affected. We remember your answer on your device for 12 months. You can change it at any time: <a href="#cookie-choice" data-kw-cookie-settings>Cookie settings</a>.</p>
+    <p id="cookie-choice"><strong>Your analytics choice.</strong> On public pages with analytics, you can accept or reject Microsoft Clarity cookies. Clarity loads only after you accept. You can change your choice in <a href="#cookie-choice" data-kw-cookie-settings>Cookie settings</a>. We remember this choice in your browser and ask again after 365 days. Essential sign-in cookies and Google advertising preferences are separate.</p>
     <p>Separately, your browser's own local storage and IndexedDB are used for convenience and performance, entirely on your device:</p>
     <ul>
       <li>A small local profile object and your current chapter progress (both device-local, not synced to our servers).</li>
@@ -181,21 +180,21 @@
     <p>Saved Words and your review progress are tied to your account and stored on our servers, so they're available whenever you sign in — on any device. Only you can see your own saved words; each request is authenticated against your session and scoped to your account. You can remove an individual saved word at any time from the Saved Words page.</p>
 
     <h2 id="no-tracking">7. Advertising</h2>
-    <p>Eligible free learning pages (for example grammar, practice, vocabulary and course-information pages) use Google AdSense; dictionary word pages, account, checkout and error pages do not carry ads. Google and its advertising partners may use cookies or similar technologies to serve and measure ads and, depending on your choices, personalize ads based on visits to this and other websites. Where offered, you can manage those choices in the ad privacy message. You can also manage personalization in <a href="https://myadcenter.google.com/">Google My Ad Center</a>. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
+    <p>The Google AdSense script loads on eligible free learning pages, including grammar, practice and vocabulary guides. We exclude dictionary entries and search, paid chapters, account and checkout pages, the exam portal, privacy policies, error pages and the German for Kids section. Google and its advertising partners may use cookies or similar technologies to serve and measure ads and, depending on your choices, personalize ads based on visits to this and other websites. Where Google shows an ad privacy message, you can manage your advertising choices there, separately from the analytics banner. You can also manage personalization in <a href="https://myadcenter.google.com/">Google My Ad Center</a>. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
 
     <h2 id="usage-analytics">7A. Website usage analytics (Microsoft Clarity)</h2>
     <p>To understand how people use Klarweg and improve it, our public pages use <strong>Microsoft Clarity</strong>. Clarity records how you interact with a page — clicks, taps, scrolling, mouse movement and how far down a page you read — and shows it to us as heatmaps, scroll-depth figures and anonymised session replays. It also collects technical information such as device type, browser, screen size, approximate country and the pages you visit. Clarity uses cookies to recognise repeat visits.</p>
     <ul>
-      <li><strong>Not on private pages.</strong> Clarity is not loaded on sign-in, account, password, payment, exam, dashboard or admin pages.</li>
+      <li><strong>Not on private pages.</strong> We exclude sign-in, account, password, payment, exam portal, dashboard and admin pages, paid chapters and the German for Kids section from Clarity.</li>
       <li><strong>No identity.</strong> We do not send your name, email address, phone number or account identifier to Clarity. Text you type into form fields is masked before it leaves your browser.</li>
       <li><strong>No advertising.</strong> We use Clarity data only to improve the website, not to show you ads or sell anything.</li>
-      <li><strong>Your choice.</strong> Clarity loads only after you press Accept in our cookie banner, and you can withdraw that at any time in <a href="#cookie-choice" data-kw-cookie-settings>Cookie settings</a>. You can also block or delete Clarity cookies in your browser settings, or use a content blocker. Microsoft processes this data under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>; see also <a href="https://learn.microsoft.com/clarity/setup-and-installation/privacy-disclosure">Clarity's privacy disclosure</a>.</li>
+      <li><strong>Your choice.</strong> You can withdraw your analytics consent at any time in <a href="#cookie-choice" data-kw-cookie-settings>Cookie settings</a>. You can also block or delete Clarity cookies in your browser settings, or use a content blocker. Microsoft processes this data under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>; see also <a href="https://learn.microsoft.com/clarity/setup-and-installation/privacy-disclosure">Clarity's privacy disclosure</a>.</li>
     </ul>
 
     <h2 id="third-parties">8. Third-party services we use</h2>
     <p>Klarweg is built on the following third-party infrastructure, each of which processes some data as part of providing their service to us:</p>
     <ul>
-      <li><strong>Google</strong> — sign-in (see above) and web fonts; Gmail, which holds live-course waitlist requests and our email replies; and Google Meet, which hosts live classes and consultations.</li>
+      <li><strong>Google</strong> — We use AdSense for advertising (section 7), Google sign-in and Google Fonts. Gmail holds live-course waitlist requests and our email replies. Google Meet hosts live classes and consultations.</li>
       <li><strong>WhatsApp</strong> — only if you give us a WhatsApp number and we contact you there about your request.</li>
       <li><strong>Cashfree</strong> — payment processing for self-paced purchases and, once online booking and enrolment open, consultations and live courses (see above).</li>
       <li><strong>Cloudflare</strong> — our backend application and database run on Cloudflare Workers and D1, which process account, order, booking, enrolment and saved-words data on our behalf.</li>
@@ -226,12 +225,13 @@
     <p>You can remove individual saved words yourself at any time from the Saved Words page, without contacting support.</p>
 
     <h2 id="children">11. Children and minors</h2>
-    <p>Klarweg does not currently enforce a minimum age for account creation. If you are a parent or guardian and believe a minor in your care has created an account or provided personal information without your consent, contact us at <a href="mailto:klarwegofficial@gmail.com">klarwegofficial@gmail.com</a> and we will address it. We do not knowingly target advertising at children, and — as noted above — we do not run advertising or tracking of any kind.</p>
+    <p>Klarweg does not currently enforce a minimum age for account creation. If you are a parent or guardian and believe a minor in your care has created an account or provided personal information without your consent, contact us at <a href="mailto:klarwegofficial@gmail.com">klarwegofficial@gmail.com</a> and we will address it. We do not knowingly target advertising at children. Our German for Kids pages do not load Google AdSense or Microsoft Clarity.</p>
     <p>No minimum age has been set for live classes or consultations. They are video calls, and in a group class other learners can see and hear you. If a course has an age requirement, it is stated in the written course terms before you pay.</p>
 
     <h2 id="changes">12. Changes to this policy</h2>
     <p>We may update this policy as Klarweg's features change. We'll update the "last updated" date above when we do. Continued use of Klarweg after a change means you accept the updated policy.</p>
 
+    <nav id="app-policies" aria-label="App privacy policies"><p>Android app privacy policies — <a href="/dictionary-app-privacy">German Dictionary</a> · <a href="/exam-app-privacy">German Exam Prep</a> · <a href="/flashcards-app-privacy">German Flashcards</a></p></nav>
     <h2 id="contact">13. Contact</h2>
     <p>Questions about this policy, or about your data: <a href="mailto:klarwegofficial@gmail.com">klarwegofficial@gmail.com</a>. Klarweg does not currently have a separately designated grievance officer; the address above is the single point of contact for privacy questions and complaints.</p>
 

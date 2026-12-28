@@ -479,3 +479,19 @@ h1 .h1-sub{display:block;margin-top:6px;font:500 13px/1.3 var(--fu);letter-spaci
 .how{margin:0;padding-left:18px;color:var(--ink2);font-size:14px;line-height:1.6}.how li+li{margin-top:6px}
 @media (max-width:980px){.hero.home .stage{max-width:520px}.mine-g{grid-template-columns:1fr}}
 @media (max-width:520px){.big-find input{height:54px;font-size:16px}.pics{grid-template-columns:repeat(2,1fr)}.hero.home h1{font-size:34px}}
+
+/* Static alphabetical lookup, also available without search or JavaScript. */
+.alphabet details{border-bottom:1px solid var(--line)}
+.alphabet summary{cursor:pointer;font:600 20px var(--fd);padding:10px 4px;color:var(--acc)}
+.alphabet .chips{margin:12px 0 20px}
+.ranges,.word-list ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px 16px}
+.ranges a,.word-list li a{display:block;overflow-wrap:anywhere;padding:12px;color:var(--ink);text-decoration:none;border-radius:8px;background:var(--surf);height:100%;border:1px solid var(--line)}
+.ranges span,.word-list strong{font-size:19px;line-height:1.3;color:var(--acc)}
+.ranges a:hover,.word-list li a:hover,.word-list li:target a{background:var(--acc-bg);border-color:var(--acc)}
+.ranges small,.word-list li span{display:block;color:var(--ink2);font-size:14px;margin-top:3px}
+.word-list{max-width:1120px;margin:0 auto;padding:32px max(4vw,16px) 64px;overflow-wrap:anywhere}
+.word-list h1{font:600 clamp(28px,4vw,44px)/1.15 var(--fd);letter-spacing:normal;color:var(--ink);margin:22px 0}
+.word-list ul{padding:0;list-style:none}
+.word-list small{margin-left:8px;color:var(--acc);font-size:12px}
+.range-nav{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;font-size:15px;color:var(--acc)}
+.range-nav a{padding:8px 0;text-underline-offset:4px}

@@ -146,19 +146,29 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const parts = (k) => String(k).split(/[,;/]/).map((x) => x.replace(/\(.*?\)|\[.*?\]/g, '').replace(/^\s*to\s+/i, '').trim()).filter(Boolean);
   const find = (v, n = 8) => {
-    const raw = v.trim(), f = fold(v), dev = /[\u0900-\u097F]/.test(v); if (!f) return [];
+    const raw = v.trim(), lower = raw.toLowerCase(), f = fold(v), dev = /[\u0900-\u097F]/.test(v); if (!f) return [];
     const hit = [];
     for (const r of rows) {
       let s = 9;
       const fw = fold(r.w);
-      if (r.w === raw) s = 0; else if (fw === f) s = 0.2; else if ((r.f || []).some((x) => fold(x) === f)) s = 1;
-      else if ((r.k || []).some((k) => parts(k).some((x) => (dev ? x === raw : fold(x) === f)))) s = 2;
-      else if (fw.startsWith(f)) s = 3;
-      if (s < 9) hit.push([s + (r.lv ? 0 : 0.5) + fw.length / 100, r]);
+      // A literal inflection such as wurde comes before a loose match like Würde.
+      if (r.w === raw) s = 0;
+      else if (r.f?.includes(raw)) s = 1;
+      else if (r.w.toLowerCase() === lower) s = 2;
+      else if (fw === f) s = 3;
+      else if ((r.f || []).some((x) => fold(x) === f)) s = 4;
+      else if ((r.k || []).some((k) => parts(k).some((x) => (dev ? x === raw : fold(x) === f)))) s = 5;
+      else if (fw.startsWith(f)) s = 6;
+      if (s < 9) hit.push([s + (r.lv ? 0 : 0.5) + Math.min(fw.length, 40) / 100, r]);
     }
     return hit.sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
   };
   const href = (r) => (r.slug ? r.slug : './?w=' + encodeURIComponent(r.w));
+  const exactSlug = (v, hits) => {
+    const first = hits[0];
+    if (!first?.slug || first.w !== v.trim()) return null;
+    return hits.some(r => r.w === first.w && r.slug !== first.slug) ? null : first.slug;
+  };
   const POSN = { NOUN: 'noun', VERB: 'verb', ADJ: 'adjective', ADV: 'adverb', ADP: 'preposition', CONJ: 'conjunction', CCONJ: 'conjunction', SCONJ: 'conjunction', PRON: 'pronoun', DET: 'article', NUM: 'number', INTJ: 'interjection', PART: 'particle', PROPN: 'name', PHRASE: 'phrase' };
   const q = $('#q'), sug = $('#sug');
   if (q && sug) {
@@ -168,16 +178,20 @@
       if (!rows) { load().then(show); return; }
       items = find(v); sel = -1;
       sug.innerHTML = items.length ? items.map((r) => `<li><a role="option" href="${esc(href(r))}"><span class="sw" lang="de">${r.g && ART[r.g] ? ART[r.g] + ' ' : ''}${esc(nounText(r))}</span><span class="sm">${esc(r.m)}</span></a></li>`).join('')
-        : `<li class="se">No word found. <a href="./?w=${encodeURIComponent(v)}">Search the full dictionary</a></li>`;
+        : '<li class="se">No word found. Try another spelling or the base form.</li>';
       sug.hidden = false; q.setAttribute('aria-expanded', 'true');
     };
     let t = 0;
     q.addEventListener('focus', load, { once: true });
-    q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(show, 90); });
+    q.addEventListener('input', () => { sel = -1; clearTimeout(t); t = setTimeout(show, 90); });
     q.addEventListener('keydown', (ev) => {
       const as = $$('a[role=option]', sug);
       if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); if (!as.length) return; sel = (sel + (ev.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length; as.forEach((a, i) => a.setAttribute('aria-selected', String(i === sel))); }
-      else if (ev.key === 'Enter') { ev.preventDefault(); const a = as[Math.max(sel, 0)]; location.href = a ? a.href : './?w=' + encodeURIComponent(q.value); }
+      else if (ev.key === 'Enter') {
+        ev.preventDefault();
+        if (sel >= 0 && as[sel]) location.href = as[sel].href;
+        else if (q.value.trim()) location.href = exactSlug(q.value, items) || './?w=' + encodeURIComponent(q.value.trim());
+      }
       else if (ev.key === 'Escape') { sug.hidden = true; q.setAttribute('aria-expanded', 'false'); }
     });
     document.addEventListener('click', (ev) => { if (!ev.target.closest('.find')) { sug.hidden = true; q.setAttribute('aria-expanded', 'false'); } });
@@ -190,7 +204,8 @@
       if (!v.trim()) { hres.hidden = true; return; }
       if (!rows) { hres.hidden = false; hres.innerHTML = '<li class="se">Loading the dictionary…</li>'; load().then(() => run(v, jump)); return; }
       const res = find(v, 12);
-      if (jump && res[0] && res[0].slug && (res[0].w === v.trim() || fold(res[0].w) === fold(v))) { location.replace(res[0].slug); return; }
+      const target = jump && exactSlug(v, res);
+      if (target) { location.replace(target); return; }
       hres.hidden = false;
       hres.innerHTML = res.length ? res.map((r) => `<li><a href="${esc(href(r))}"><span class="sw" lang="de">${r.g && ART[r.g] ? `<span class="art g-${r.g}">${ART[r.g]}</span> ` : ''}${esc(nounText(r))}</span><span class="sp">${esc(POSN[r.p] || '')}${r.lv ? ' · ' + r.lv : ''}</span><span class="sm">${esc(r.m)}</span></a></li>`).join('')
         : `<li class="se">No word found for “${esc(v)}”. Try the German spelling, or English / Hinglish.</li>`;
@@ -198,7 +213,7 @@
     let t = 0;
     hq.addEventListener('focus', load, { once: true });
     hq.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => run(hq.value), 90); });
-    hq.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); const a = $('a', hres); if (a && rows) location.href = a.href; else run(hq.value, true); } });
+    hq.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); clearTimeout(t); run(hq.value, true); } });
     $$('.try button').forEach((b) => b.onclick = () => { hq.value = b.textContent; run(hq.value); hq.focus(); });
     const w0 = new URLSearchParams(location.search).get('w');
     if (w0) { hq.value = w0; run(w0, true); }

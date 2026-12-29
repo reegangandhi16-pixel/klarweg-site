@@ -10,10 +10,12 @@
 /* Layer: chapters use the default (backdrop 80 · popup 81 · speed menu 85).
    A host page whose own chrome sits higher sets --kw-word-pop-z on :root. */
 
-/* Course grammar-colour tokens a popup can show but a host page may lack or
-   define differently (the homepage has no --g-pronoun or B1+ role tokens and
-   its own --g-superlative). Values = chapter.css :root; the parity test keeps them equal. */
+/* Use the chapter palette inside both overlays. The speed menu is mounted
+   on body, so it cannot inherit the popup's colours. */
+:where(.audio-speed-menu),
 :where(.word-pop) {
+  --bg-canvas: #FAFAF7;
+  --bg-elevated: #F4F3EE;
   --g-pronoun: #185FA5;
   --g-futur: #0E7490;
   --g-comparative: #D97706;
@@ -27,6 +29,10 @@
   --g-reflexiv-akk: #0369A1;
   --g-reflexiv-dat: #C2410C;
   --g-connector: #4D7C0F;
+}
+:where(:root[data-theme="dark"] .word-pop, :root[data-theme="dark"] .audio-speed-menu) {
+  --bg-canvas: inherit;
+  --bg-elevated: inherit;
 }
 
 /* German text inside the popup: the course's own .de rule (chapter.css),

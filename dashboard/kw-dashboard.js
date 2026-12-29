@@ -600,7 +600,7 @@
     ['skills',     'Reading, writing, listening', 'Skill practice by level',              null, '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/>'],
     ['exams',      'Exams',                  'Goethe, telc, TestDaF: format and practice', 'german-exam-guidance.html', '<path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/>'],
     ['books',      'Textbooks & answer keys','Netzwerk, Kontext: answers, transcripts',   'netzwerk-answer-keys.html', '<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>'],
-    ['downloads',  'PDFs & worksheets',      'Printable study material',                  'downloads/german-pdf-library.html', '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'],
+    ['downloads',  'PDF study guides',       'Publisher links and practice',              'downloads/german-pdf-library.html', '<path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/>'],
     ['guides',     'Guides & study plans',   'Jobs, Ausbildung, visas, how to study',     'resources.html', '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'],
     ['hindi',      'हिंदी में',               'Klarweg guides written in Hindi',           'hi/index.html', '<path d="M4 5h16M4 12h10M4 19h7"/>']
   ];

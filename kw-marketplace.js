@@ -337,6 +337,22 @@
     }).join('') + '</div>');
 
     var dates = a && !a.paused ? a.dates : [];
+    if (demo.teacher === 'reegan-gandhi') {
+      var available = dates.some(function (d) { return d.slots.length > 0; });
+      var link = doc.querySelector('.picks article:first-of-type a');
+      var enquiry = 'mailto:' + D.contact.email + '?subject=' + encodeURIComponent('Next German demo with Reegan Gandhi')
+        + '&body=' + encodeURIComponent('Hi Klarweg, please let me know when the next demo with Reegan Gandhi opens.\nMy German level: ');
+      if (link) {
+        link.href = available ? '#demo' : enquiry;
+        link.textContent = available ? 'Book a demo · ₹100' : 'Ask about Reegan ↗';
+        link.nextElementSibling.textContent = available ? '20 min on Google Meet · Fri & Sun' : 'Email enquiry · Awaiting demo dates';
+      }
+      if (!available) {
+        html += '<div class="mk-note"><strong>Waiting for new demo times</strong>Ask us about the next 20-minute demo with Reegan. Sending an email does not reserve a slot.</div>'
+          + '<a class="mk-btn mk-btn-primary" href="' + esc(enquiry) + '">Email Klarweg ↗</a>';
+        if (teachers.length === 1) { panel.innerHTML = html; return; }
+      }
+    }
     html += step(2, 'Choose Friday or Sunday', dates.length ? '<div class="mk-options">' + dates.map(function (d) {
       return '<button type="button" class="mk-opt" data-d-date="' + d.date + '" aria-pressed="' + (demo.date === d.date) + '"' + (d.slots.length ? '' : ' disabled') + '>' + esc(dayLabel(d.date)) + '<small>' + (d.slots.length ? d.slots.length + (d.slots.length === 1 ? ' time' : ' times') : 'No times') + '</small></button>';
     }).join('') + '</div>' : '<p class="mk-fine">' + (demo.teacher ? 'This teacher has not opened demo times yet. Please check again soon.' : 'Choose a teacher first.') + '</p>', !demo.teacher);

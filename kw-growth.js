@@ -88,7 +88,7 @@
   var isLifetime = /^\/lifetime\/?$/.test(path);
   var isPrivate = /^\/(account|exam|admin|access|report|checkout)(\/|$)/.test(path);
   var isPolicy = /^\/(privacy|terms|refund-policy|contact)\/?$/.test(path);
-  var marketing = !isChapter && !isDashboard && !isPrivate && !isLifetime && !isPolicy;
+  var marketing = !/^\/live-classes(?:\.html)?\/?$/.test(path) && !isChapter && !isDashboard && !isPrivate && !isLifetime && !isPolicy;
 
   /* ---------- price display (India = ₹, abroad = fixed PayPal $) ---------- */
   function abroad() {

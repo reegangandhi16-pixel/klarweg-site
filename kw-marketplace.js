@@ -139,6 +139,11 @@
 
   /* ---------------- filters ---------------- */
   function initFilters() {
+    doc.querySelectorAll('[data-plan]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        doc.querySelector('input[name="f-format"][value="' + link.dataset.plan + '"]').click();
+      });
+    });
     var sel = doc.getElementById('f-teacher');
     verifiedIds.forEach(function (id) {
       var o = doc.createElement('option'); o.value = id; o.textContent = byId[id].name; sel.appendChild(o);
@@ -175,7 +180,7 @@
     var lv = teacherLevels(id);
     if (!lv.length || teacherFormats(id).indexOf(f) < 0) return '';
     var p = P.prices(id, lv[0], f);
-    return '<div><p class="mk-tp-label">' + FORMAT_LABEL[f] + '</p><p class="mk-tp-price">' + inr(p.discounted) + '<s>' + inr(p.original) + '</s></p><p class="mk-tp-code">with <code>' + p.coupon + '</code></p></div>';
+    return '<div><p class="mk-tp-label">' + FORMAT_LABEL[f] + '</p><p class="mk-tp-price">' + inr(p.original) + '</p></div>';
   }
   function teacherCard(id) {
     var t = byId[id], v = vOf(id);
@@ -223,7 +228,7 @@
     });
     var j = doc.getElementById('joining');
     if (M.showUnverifiedTeachers && unverified.length && state.teacher === 'all') {
-      doc.getElementById('joining-list').innerHTML = unverified.map(function (t) {
+      doc.getElementById('joining-list').innerHTML = unverified.filter(function (t) { return t.id !== 'geetika-dhawan'; }).map(function (t) {
         return '<li><span class="mk-mini-mono" aria-hidden="true">' + esc(initials(t.name)) + '</span><span><strong>' + esc(t.name) + '</strong><span class="mk-j-meta">' + esc(t.title || 'German Language Teacher') + ' · profile in verification</span></span></li>';
       }).join('');
       j.hidden = false;
@@ -258,14 +263,11 @@
   function courseCard(c) {
     var t = byId[c.teacherId], b = leadBatch(c.id);
     var st = b ? b.state : 'awaiting-schedule';
-    var cc = catalogCourse(c.id);
-    var couponActive = !cc || cc.couponActive !== false;
     return '<article class="mk-ccard" data-course="' + esc(c.id) + '">'
       + '<div class="mk-ccard-tags"><span class="mk-tag-level">' + c.level + '</span><span class="mk-tag-format">' + FORMAT_LABEL[c.format] + '</span></div>'
       + '<h3>German ' + c.level + ' · ' + FORMAT_SHORT[c.format] + '</h3>'
       + '<p class="mk-by">with ' + esc(t.name) + '</p>'
-      + '<div class="mk-price">' + (couponActive ? '<strong>' + inr(c.price.discounted) + '</strong><s>' + inr(c.price.original) + '</s><span class="mk-after">after coupon</span>' : '<strong>' + inr(c.price.original) + '</strong>') + '</div>'
-      + (couponActive ? '<div class="mk-coupon-line">Code <code>' + c.price.coupon + '</code> saves ' + inr(c.price.discount) + '<button type="button" class="mk-copy" data-copy="' + c.price.coupon + '" aria-label="Copy coupon code ' + c.price.coupon + '">Copy</button></div>' : '')
+      + '<div class="mk-price"><strong>' + inr(c.price.original) + '</strong></div>'
       + '<dl class="mk-dates"><div><dt>Starts</dt><dd>' + esc(b && b.startDate ? niceDate(b.startDate) : TBA) + '</dd></div><div><dt>Ends</dt><dd>' + esc(b && b.endDate ? niceDate(b.endDate) : TBA) + '</dd></div></dl>'
       + '<span class="mk-state" data-state="' + st + '">' + esc(STATE_TEXT[st](b || {})) + '</span>'
       + '<button type="button" class="mk-btn ' + (st === 'open' ? 'mk-btn-primary' : 'mk-btn-ghost') + ' mk-btn-block" data-choose="' + esc(c.id) + '">' + (st === 'open' ? 'Choose and enrol' : 'View course details') + '</button>'
@@ -277,13 +279,6 @@
     grid.innerHTML = list.map(courseCard).join('');
     doc.getElementById('course-empty').hidden = list.length > 0;
     grid.querySelectorAll('[data-choose]').forEach(function (b) { b.addEventListener('click', function () { openCheckout(b.getAttribute('data-choose')); }); });
-    grid.querySelectorAll('[data-copy]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var code = b.getAttribute('data-copy');
-        var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
-        if (global.navigator.clipboard) global.navigator.clipboard.writeText(code).then(done, done); else done();
-      });
-    });
     var n = doc.getElementById('filter-count');
     var tn = verifiedIds.filter(teacherMatches).length;
     n.textContent = tn + (tn === 1 ? ' teacher' : ' teachers') + ' · ' + list.length + (list.length === 1 ? ' course' : ' courses');
@@ -502,8 +497,8 @@
     if (!c) return;
     var list = batchesOf(courseId);
     var firstOpen = list.filter(function (b) { return b.purchasable; })[0];
-    co = { course: c, batchId: firstOpen ? firstOpen.id : null, coupon: (recall('kw-coupon-' + courseId) || ''), applied: null, quote: null, msg: null, terms: false, busy: false, phone: '' };
-    if (co.coupon) applyCoupon(true);
+    co = { course: c, batchId: firstOpen ? firstOpen.id : null, quote: null, msg: null, terms: false, busy: false, phone: '' };
+    if (serverQuotable()) fetchQuote();
     renderCheckout();
     var dlg = doc.getElementById('checkout');
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
@@ -514,33 +509,12 @@
     return batchesOf(co.course.id).filter(function (b) { return b.id === co.batchId; })[0] || null;
   }
   function serverQuotable() { var b = selectedBatch(); return checkoutOn() && b && b.purchasable && authState().authenticated; }
-  function applyCoupon(silent) {
-    var code = String(co.coupon || '').trim().toUpperCase().replace(/\s+/g, '');
-    co.coupon = code;
-    co.quote = null;
-    if (!code) { co.applied = null; co.msg = silent ? null : { ok: false, text: 'Enter a coupon code.' }; return finishCoupon(); }
-    var cc = catalogCourse(co.course.id);
-    if (code !== 'GROUP3000' && code !== 'PERSONAL7000') { co.applied = null; co.msg = { ok: false, text: 'This coupon code is not valid.' }; return finishCoupon(); }
-    if (code !== co.course.price.coupon) { co.applied = null; co.msg = { ok: false, text: code + ' applies only to ' + (code === 'GROUP3000' ? 'Group classes' : 'One-to-One classes') + '. Use ' + co.course.price.coupon + ' for this course.' }; return finishCoupon(); }
-    if (cc && cc.couponActive === false) { co.applied = null; co.msg = { ok: false, text: 'This coupon is not available at the moment.' }; return finishCoupon(); }
-    co.applied = code;
-    co.msg = { ok: true, text: code + ' applied: ' + inr(co.course.price.discount) + ' off.' };
-    store('kw-coupon-' + co.course.id, code);
-    return finishCoupon();
-  }
-  function finishCoupon() {
-    if (serverQuotable()) return fetchQuote();
-    renderCheckout();
-    return Promise.resolve();
-  }
   function fetchQuote() {
     var q = new URLSearchParams({ course_id: co.course.id, batch_id: co.batchId });
-    if (co.applied) q.set('coupon', co.applied);
     co.quoting = true; renderCheckout();
     return call('/enrol/quote?' + q.toString()).then(function (r) { co.quote = r.quote; co.quoting = false; renderCheckout(); }, function (e) {
       co.quoting = false; co.quote = null;
-      if (/^coupon/.test(e.code)) { co.applied = null; co.msg = { ok: false, text: e.message }; }
-      else co.msg = { ok: false, text: e.message };
+      co.msg = { ok: false, text: e.message };
       renderCheckout();
     });
   }
@@ -549,9 +523,8 @@
     var c = co.course, t = byId[c.teacherId], p = c.price, s = authState();
     var list = batchesOf(c.id), sb = selectedBatch();
     var original = co.quote ? co.quote.originalPaise / 100 : p.original;
-    var discount = co.quote ? co.quote.discountPaise / 100 : (co.applied ? p.discount : 0);
     var credit = co.quote ? co.quote.creditPaise / 100 : 0;
-    var due = co.quote ? co.quote.dueNowPaise / 100 : original - discount;
+    var due = co.quote ? co.quote.dueNowPaise / 100 : original;
     var h = '<header class="mk-co-head"><p class="mk-eyebrow">Course checkout</p><h2 id="co-title">German ' + c.level + ' · ' + FORMAT_LABEL[c.format] + '</h2><p>with ' + esc(t.name) + '</p></header>';
     if (state.catalog && state.catalog.testMode) h += '<div class="mk-note mk-note-test"><strong>Test mode</strong>Payments use Cashfree\'s sandbox. No real money is taken.</div>';
 
@@ -572,13 +545,11 @@
 
     /* price */
     h += '<section class="mk-co-section"><h3>Price</h3>'
-      + '<form class="mk-coupon-form" data-coupon-form><label class="visually-hidden" for="co-coupon">Coupon code</label><input id="co-coupon" placeholder="Coupon code" autocomplete="off" spellcheck="false" value="' + esc(co.coupon) + '" aria-describedby="co-coupon-msg"><button class="mk-btn mk-btn-soft mk-btn-sm" type="submit">Apply</button></form>'
-      + '<p class="mk-coupon-msg" id="co-coupon-msg" aria-live="polite"' + (co.msg ? ' data-ok="' + co.msg.ok + '"' : '') + '>' + (co.msg ? esc(co.msg.text) : 'Use <code>' + p.coupon + '</code> for ' + inr(p.discount) + ' off this course.') + '</p>'
-      + '<dl class="mk-summary" style="margin-top:12px"><dt>Original price</dt><dd>' + inr(original) + '</dd>'
-      + '<dt>Coupon discount' + (co.applied ? ' (' + co.applied + ')' : '') + '</dt><dd>' + (discount ? '− ' + inr(discount) : '—') + '</dd>'
+      + (co.msg ? '<p role="alert">' + esc(co.msg.text) + '</p>' : '')
+      + '<dl class="mk-summary" style="margin-top:12px"><dt>Course fee</dt><dd>' + inr(original) + '</dd>'
       + (credit ? '<dt>₹100 demo adjustment</dt><dd>− ' + inr(credit) + '</dd>' : '')
       + '<div class="mk-total"><dt>Final payable</dt><dd data-final>' + inr(due) + '</dd></div></dl>'
-      + '<p class="mk-fine">' + (co.quoting ? '<span class="mk-spinner"></span>Confirming the amount with Klarweg…' : co.quote ? 'Amount confirmed by Klarweg\'s server for this batch.' : 'Klarweg\'s server confirms the exact amount before payment. One coupon per course; a coupon is not combined with the ₹100 demo adjustment.') + '</p></section>';
+      + '<p class="mk-fine">' + (co.quoting ? '<span class="mk-spinner"></span>Confirming the amount with Klarweg…' : co.quote ? 'Amount confirmed by Klarweg\'s server for this batch.' : 'Klarweg\'s server confirms the exact amount before payment.') + '</p></section>';
 
     /* account + pay */
     var reason = null;
@@ -608,8 +579,6 @@
 
     var body = doc.getElementById('checkout-body');
     body.innerHTML = h;
-    var form = body.querySelector('[data-coupon-form]');
-    form.onsubmit = function (e) { e.preventDefault(); co.coupon = body.querySelector('#co-coupon').value; applyCoupon(false); };
     body.querySelectorAll('input[name="co-batch"]').forEach(function (r) { r.onchange = function () { co.batchId = r.value; co.quote = null; if (serverQuotable()) fetchQuote(); else renderCheckout(); }; });
     var tm = body.querySelector('#co-terms'); tm.onchange = function () { co.terms = tm.checked; renderCheckout(); };
     var sp = body.querySelector('[data-save-phone]');
@@ -630,7 +599,6 @@
     ready.then(function () {
       if (!co.quote) throw Object.assign(new Error('The amount could not be confirmed. Nothing has been charged.'), { code: 'quote' });
       var body = { course_id: co.course.id, batch_id: co.batchId, expected_amount_paise: co.quote.dueNowPaise };
-      if (co.applied) body.coupon = co.applied;
       return call('/enrol/checkout', { method: 'POST', body: body });
     }).then(function (r) { return openPayment(r); }).catch(function (e) {
       co.busy = false;

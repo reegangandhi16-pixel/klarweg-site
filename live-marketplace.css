@@ -276,3 +276,37 @@ code { font-family: var(--font-mono, monospace); font-size: .92em; background: v
   .mk-teachers > .mk-tcard:only-child { grid-template-columns: 1fr; }
   .mk-teachers > .mk-tcard:only-child .mk-tcard-body { display: flex; padding: 24px; }
 }
+
+/* Featured teachers and per-level fees */
+.mk-hero {padding:44px 0}
+.mk-hero-grid {grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px)}
+.fees {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.fees a {background:white;border:1px solid var(--mk-mint-line);padding:20px;border-radius:16px;color:var(--mk-green);font-size:13px;text-decoration:none}
+.fees a:hover {border-color:currentColor;background:var(--mk-mint)}
+.fees strong {display:block;font:500 clamp(25px,3vw,38px)/1.3 Fraunces,serif;margin:4px 0}
+.picks {background:radial-gradient(ellipse at 100% 0,#32645d,transparent 65%),var(--mk-green-deep);border-radius:26px;padding:24px;box-shadow:var(--mk-shadow)}
+.picks .mk-eyebrow {color:#d6f1e4;margin:0 0 16px 4px}
+.picks article {background:#fff;border-radius:16px;padding:22px;display:flex;gap:18px}
+.picks article+article {margin-top:14px;background:#f2f8f4}
+.monogram {background:#d1ebdf;color:#214e45;border-radius:50%;width:60px;height:60px;flex:none;display:grid;place-items:center;font:500 23px Fraunces,serif}
+.picks article+article .monogram {background:#e2e5f5;color:#353f68}
+.picks h2 {font:500 26px/1.2 Fraunces,serif;margin:0 0 4px}
+.picks b,.picks small {font-size:12px;color:var(--mk-green)}
+.picks small {display:block;margin-top:9px}
+.picks article p {font-size:14px;line-height:1.5;color:#474e50;margin:10px 0 14px}
+.picks .mk-btn {min-height:44px;padding:10px 18px;font-size:14px}
+@media(max-width:960px){
+ .mk-hero-grid {grid-template-columns:1fr;gap:22px}
+ .mk-hero {padding:28px 0}
+ .mk-hero .mk-lede {font-size:16px;margin-bottom:18px}
+ .mk-hero .mk-display {margin-bottom:14px}
+}
+@media(max-width:540px){
+ .fees a {padding:13px 10px;font-size:12px}
+ .picks {padding:14px;border-radius:20px}
+ .picks article {padding:16px;gap:10px}
+ .monogram {width:38px;height:38px;font-size:16px}
+ .picks h2 {font-size:22px}
+ .picks .mk-eyebrow {font-size:10px;margin:4px 0 12px}
+ .picks .mk-btn {padding:10px 12px;font-size:13px}
+}

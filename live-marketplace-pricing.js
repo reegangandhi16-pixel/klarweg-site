@@ -6,28 +6,23 @@
   'use strict';
   var LEVELS = Object.freeze(['A1', 'A2', 'B1', 'B2']);
   var FORMATS = Object.freeze(['group', 'individual']);
-  var COUPONS = Object.freeze({ group: 'GROUP3000', individual: 'PERSONAL7000' });
-  var GROUP_DISCOUNT = 3000;
-  var INDIVIDUAL_DISCOUNT = 7000;
   var SPECIAL_TEACHERS = Object.freeze(['reegan-gandhi', 'geetika-dhawan']);
   var fmt = function (amount) { return '₹' + amount.toLocaleString('en-IN'); };
 
   function prices(teacherId, level, format) {
     if (typeof teacherId !== 'string' || !teacherId || !LEVELS.includes(level) || !FORMATS.includes(format)) return null;
-    var preferred = SPECIAL_TEACHERS.includes(teacherId);
-    var original = format === 'group' ? 16000 : 22000;
-    var discount = format === 'group' ? GROUP_DISCOUNT : INDIVIDUAL_DISCOUNT;
-    if (!preferred) original += 5000;
+    var original = format === 'group' ? 15000 : 28000;
+    var discount = 0;
     return Object.freeze({
       teacherId: teacherId, level: level, format: format, original: original,
-      discount: discount, discounted: original - discount, coupon: COUPONS[format],
+      discount: discount, discounted: original - discount, coupon: null,
       label: format === 'group' ? 'Group course' : 'One-to-One classes'
     });
   }
   function quotedPrice(teacherId, level, format, coupon) {
     var offer = prices(teacherId, level, format);
     if (!offer) return null;
-    var applied = typeof coupon === 'string' && coupon.trim().toUpperCase() === offer.coupon;
+    var applied = false;
     return Object.freeze({ original: offer.original, discount: applied ? offer.discount : 0,
       due: offer.original - (applied ? offer.discount : 0), applied: applied, currency: 'INR' });
   }
@@ -56,7 +51,7 @@
     }
     return slots;
   }
-  var api = Object.freeze({ LEVELS: LEVELS, FORMATS: FORMATS, COUPONS: COUPONS,
+  var api = Object.freeze({ LEVELS: LEVELS, FORMATS: FORMATS,
     SPECIAL_TEACHERS: SPECIAL_TEACHERS, prices: prices, quotedPrice: quotedPrice,
     isDemoDay: isDemoDay, futureDemoDates: futureDemoDates, candidateDemoTimes: candidateDemoTimes,
     fmt: fmt, demoFee: 100, timezone: 'Asia/Kolkata', paymentsEnabled: false });

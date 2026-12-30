@@ -320,3 +320,7 @@ code { font-family: var(--font-mono, monospace); font-size: .92em; background: v
 .mk-joining-list {grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:900px){.mk-joining-list {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.mk-joining-list {grid-template-columns:1fr}}
+
+.mk-joining-list li {align-items:flex-start}
+.mk-joining-list .teacher-count {font-size:11px;gap:5px 8px}
+.mk-joining-list .teacher-count strong {display:inline-flex;font-size:12px}

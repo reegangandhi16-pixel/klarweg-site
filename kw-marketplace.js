@@ -110,6 +110,12 @@
     'priyanshi-verma', 'sunidhi-jain', 'mansi-kapoor', 'gaurav-singhal',
     'kanika-taneja', 'trisha-khanna', 'rashi-gupta', 'deepika-agarwal', 'sahil-arora'
   ]);
+  // Counts supplied by Klarweg, separate from profile and booking status.
+  var reportedReviews = Object.freeze({
+    'priyanshi-verma': 21, 'sunidhi-jain': 28, 'mansi-kapoor': 32,
+    'gaurav-singhal': 14, 'kanika-taneja': 18, 'trisha-khanna': 34,
+    'rashi-gupta': 15, 'deepika-agarwal': 27, 'sahil-arora': 29
+  });
   var unverified = (D.teachers || []).filter(function (t) { return !t.draft && !isVerified(t.id); });
   function vOf(id) { return M.verified[id]; }
   function teacherLevels(id) { return (vOf(id).levels || []).filter(function (l) { return P.LEVELS.indexOf(l) >= 0; }); }
@@ -236,6 +242,7 @@
       doc.getElementById('joining-list').innerHTML = unverified.filter(function (t) { return t.id !== 'geetika-dhawan'; }).map(function (t) {
         return '<li><span class="mk-mini-mono" aria-hidden="true">' + esc(initials(t.name)) + '</span><span><strong>' + esc(t.name) + '</strong><span class="mk-j-meta">' + esc(t.title || 'German Language Teacher') + '</span>'
           + (confirmedListings.has(t.id) ? '<span class="mk-verified">✓ Verified by Klarweg</span>' : '')
+          + (Number.isInteger(reportedReviews[t.id]) ? '<span class="teacher-count"><strong>' + reportedReviews[t.id] + ' reviews</strong><span>Reported by Klarweg</span></span>' : '')
           + '</span></li>';
       }).join('');
       j.hidden = false;

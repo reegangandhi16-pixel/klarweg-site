@@ -120,7 +120,7 @@
   function vOf(id) { return M.verified[id]; }
   function teacherLevels(id) { return (vOf(id).levels || []).filter(function (l) { return P.LEVELS.indexOf(l) >= 0; }); }
   function teacherFormats(id) { return (vOf(id).formats || []).filter(function (f) { return P.FORMATS.indexOf(f) >= 0; }); }
-  function demoTeachers() { return verifiedIds.filter(function (id) { return vOf(id).demo === true; }); }
+  function demoTeachers() { return ['reegan-gandhi', 'geetika-dhawan'].filter(function (id) { return byId[id] && availFor(id); }); }
   function courseIdOf(t, l, f) { return 'live-' + t + '-' + l.toLowerCase() + '-' + f; }
   function allCourses() {
     var out = [];
@@ -339,7 +339,13 @@
     if (demo.loading && !demo.avail) { panel.innerHTML = '<p><span class="mk-spinner"></span>Loading available times…</p>'; return; }
     if (demo.error) { panel.innerHTML = '<div class="mk-note mk-note-err"><strong>Available times could not be loaded.</strong>' + esc(demo.error) + '</div><button type="button" class="mk-btn mk-btn-ghost" data-retry>Try again</button>'; panel.querySelector('[data-retry]').onclick = loadAvailability; return; }
     if (!demo.avail || !demo.avail.enabled) { panel.innerHTML = demoClosedPanel(demo.avail && demo.avail.message); return; }
-    if (!demo.teacher && teachers.length === 1) demo.teacher = teachers[0];
+    if (teachers.indexOf(demo.teacher) < 0) {
+      demo.teacher = teachers.find(function (id) {
+        var teacher = availFor(id);
+        return !teacher.paused && teacher.dates.some(function (d) { return d.slots.length; });
+      }) || teachers[0] || null;
+      demo.date = demo.slot = null;
+    }
     var a = demo.teacher ? availFor(demo.teacher) : null;
     var s = authState();
     var html = demo.avail.testMode ? '<div class="mk-note mk-note-test"><strong>Test mode</strong>Payments use Cashfree\'s sandbox. No real money is taken.</div>' : '';
@@ -351,21 +357,10 @@
     }).join('') + '</div>');
 
     var dates = a && !a.paused ? a.dates : [];
-    if (demo.teacher === 'reegan-gandhi') {
-      var available = dates.some(function (d) { return d.slots.length > 0; });
-      var link = doc.querySelector('.picks article:first-of-type a');
-      var enquiry = 'mailto:' + D.contact.email + '?subject=' + encodeURIComponent('Next German demo with Reegan Gandhi')
-        + '&body=' + encodeURIComponent('Hi Klarweg, please let me know when the next demo with Reegan Gandhi opens.\nMy German level: ');
-      if (link) {
-        link.href = available ? '#demo' : enquiry;
-        link.textContent = available ? 'Book a demo · ₹100' : 'Ask about Reegan ↗';
-        link.nextElementSibling.textContent = available ? '20 min on Google Meet · Fri & Sun' : 'Email enquiry · Awaiting demo dates';
-      }
-      if (!available) {
-        html += '<div class="mk-note"><strong>Waiting for new demo times</strong>Ask us about the next 20-minute demo with Reegan. Sending an email does not reserve a slot.</div>'
-          + '<a class="mk-btn mk-btn-primary" href="' + esc(enquiry) + '">Email Klarweg ↗</a>';
-        if (teachers.length === 1) { panel.innerHTML = html; return; }
-      }
+    if (demo.teacher && !dates.some(function (d) { return d.slots.length; })) {
+      var name = byId[demo.teacher].name;
+      var enquiry = 'mailto:' + D.contact.email + '?subject=' + encodeURIComponent('Next German demo with ' + name);
+      html += '<div class="mk-note">No open times for ' + esc(name) + '. <a href="' + esc(enquiry) + '">Ask about upcoming dates</a></div>';
     }
     html += step(2, 'Choose Friday or Sunday', dates.length ? '<div class="mk-options">' + dates.map(function (d) {
       return '<button type="button" class="mk-opt" data-d-date="' + d.date + '" aria-pressed="' + (demo.date === d.date) + '"' + (d.slots.length ? '' : ' disabled') + '>' + esc(dayLabel(d.date)) + '<small>' + (d.slots.length ? d.slots.length + (d.slots.length === 1 ? ' time' : ' times') : 'No times') + '</small></button>';
@@ -708,6 +703,14 @@
     var w = doc.querySelector('[data-demo-what]'); if (w && d.what) w.textContent = d.what;
     var rr = doc.querySelector('[data-demo-rules]'); if (rr && d.rescheduleRule) rr.textContent = d.rescheduleRule + ' ' + (d.refundRule || '');
     renderAll();
+    doc.querySelectorAll('[data-featured-demo]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        demo.teacher = link.dataset.featuredDemo;
+        demo.date = demo.slot = demo.notice = null;
+        demo.terms = false;
+        renderDemo();
+      });
+    });
     var saved = recall('kw-demo-choice');
     if (saved) { demo.teacher = saved.teacher; demo.date = saved.date; demo.slot = saved.slot; }
     var demoRef = qs('demo_ref'), enrolRef = qs('enrol_ref'), course = qs('course');

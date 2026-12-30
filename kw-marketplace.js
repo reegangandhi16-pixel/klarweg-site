@@ -105,6 +105,11 @@
     return !!(t && v && t.tier !== 'listed' && t.consent && (!t.unconfirmed || !t.unconfirmed.length));
   }
   var verifiedIds = Object.keys(M.verified || {}).filter(isVerified);
+  // Owner-confirmed teacher verification is separate from course and demo eligibility.
+  var confirmedListings = new Set([
+    'priyanshi-verma', 'sunidhi-jain', 'mansi-kapoor', 'gaurav-singhal',
+    'kanika-taneja', 'trisha-khanna', 'rashi-gupta', 'deepika-agarwal', 'sahil-arora'
+  ]);
   var unverified = (D.teachers || []).filter(function (t) { return !t.draft && !isVerified(t.id); });
   function vOf(id) { return M.verified[id]; }
   function teacherLevels(id) { return (vOf(id).levels || []).filter(function (l) { return P.LEVELS.indexOf(l) >= 0; }); }
@@ -195,7 +200,7 @@
     return '<article class="mk-tcard" data-teacher="' + esc(id) + '" aria-labelledby="t-' + esc(id) + '">'
       + '<div class="mk-tcard-media">' + media(t) + '</div>'
       + '<div class="mk-tcard-body">'
-      + '<div class="mk-tcard-top"><h3 id="t-' + esc(id) + '">' + esc(t.name) + '</h3><span class="mk-verified"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified profile</span></div>'
+      + '<div class="mk-tcard-top"><h3 id="t-' + esc(id) + '">' + esc(t.name) + '</h3><span class="mk-verified"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified by Klarweg</span></div>'
       + (t.headline ? '<p class="mk-tcard-headline">' + esc(t.headline) + '</p>' : '')
       + '<dl class="mk-facts">'
       + (langs ? '<dt>Teaches in</dt><dd>' + esc(langs) + '</dd>' : '')
@@ -229,7 +234,9 @@
     var j = doc.getElementById('joining');
     if (M.showUnverifiedTeachers && unverified.length && state.teacher === 'all') {
       doc.getElementById('joining-list').innerHTML = unverified.filter(function (t) { return t.id !== 'geetika-dhawan'; }).map(function (t) {
-        return '<li><span class="mk-mini-mono" aria-hidden="true">' + esc(initials(t.name)) + '</span><span><strong>' + esc(t.name) + '</strong><span class="mk-j-meta">' + esc(t.title || 'German Language Teacher') + ' · profile in verification</span></span></li>';
+        return '<li><span class="mk-mini-mono" aria-hidden="true">' + esc(initials(t.name)) + '</span><span><strong>' + esc(t.name) + '</strong><span class="mk-j-meta">' + esc(t.title || 'German Language Teacher') + '</span>'
+          + (confirmedListings.has(t.id) ? '<span class="mk-verified">✓ Verified by Klarweg</span>' : '')
+          + '</span></li>';
       }).join('');
       j.hidden = false;
     } else j.hidden = true;
@@ -281,7 +288,7 @@
     grid.querySelectorAll('[data-choose]').forEach(function (b) { b.addEventListener('click', function () { openCheckout(b.getAttribute('data-choose')); }); });
     var n = doc.getElementById('filter-count');
     var tn = verifiedIds.filter(teacherMatches).length;
-    n.textContent = tn + (tn === 1 ? ' teacher' : ' teachers') + ' · ' + list.length + (list.length === 1 ? ' course' : ' courses');
+    n.textContent = tn + (tn === 1 ? ' course teacher' : ' course teachers') + ' · ' + list.length + (list.length === 1 ? ' course' : ' courses');
   }
   function renderAll() { renderTeachers(); renderCourses(); }
 

@@ -314,3 +314,9 @@ code { font-family: var(--font-mono, monospace); font-size: .92em; background: v
 .teacher-count {display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;margin-top:10px;font-size:12px;color:#50625f}
 .teacher-count strong {display:inline-flex;align-items:center;gap:6px;background:#e2f0e8;border-radius:20px;color:#17493d;padding:4px 10px;font-size:13px;font-weight:600}
 .teacher-count strong::before {content:"";width:13px;height:13px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 77%,47% 77%,15% 100%,15% 77%,0 77%)}
+
+.picks .mk-verified, .mk-joining-list .mk-verified {margin-top:6px;font-size:11px;padding:4px 9px}
+.picks article b, .mk-joining-list span.mk-j-meta {display:block;margin-top:5px;color:var(--mk-green)}
+.mk-joining-list {grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.mk-joining-list {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.mk-joining-list {grid-template-columns:1fr}}
